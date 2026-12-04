@@ -61,7 +61,13 @@ export function DecisionModal() {
 
   return (
     <div className="modal-backdrop">
-      <div className="modal">
+      <div
+        className={`modal${
+          d.type === 'reversalChoice' || d.type === 'reversalPlayed' || d.type === 'overturnCards'
+            ? ' modal-landscape'
+            : ''
+        }`}
+      >
         {d.type === 'chooseTarget' && (
           <ChooseTarget
             decision={d}
@@ -165,80 +171,94 @@ function ReversalChoice({ decision, onResolve }: { decision: Extract<PendingDeci
 
   return (
     <>
-      <h3>Ventana de Reversal</h3>
-      {isMulti && (
-        <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-          {game?.players.map((pl, i) => {
-            if (i === game.resolution?.attacker) return null
-            const passed = decision.reversedPlayers?.includes(i)
-            const isMe = i === myPlayerIdx
-            return (
-              <span
-                key={i}
-                className={`stat-chip ${isMe && amEligible ? 'badge-fort' : ''}`}
-                style={{ opacity: passed ? 0.4 : 1 }}
-              >
-                {pl.name} {isMe ? '(vos)' : ''} {passed ? '✓' : ''}
-              </span>
-            )
-          })}
-        </div>
-      )}
-      <p className="muted">
-        <b>{attacker?.name}</b> jugó <b>{played?.name ?? ''}</b>.
-        {amEligible ? ' Elegí cartas para revertir:' : isMulti ? ' Esperandodecisiones...' : ''}
-      </p>
-      <p className="muted" style={{ margin: '4px 0 8px' }}>
-        Carta de <b>mano</b> → va a tu <b>Ring Area</b>. Carta de <b>Backlash</b> → va a tu zona <b>Mid-match</b>.
-      </p>
-      {played && (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, margin: '12px 0' }}>
-          <CardFace id={played.id} size="lg" />
-          <div className="row" style={{ gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <span className="stat-chip">Fortitude <b>{played.fortitude}F</b></span>
-            <span className="stat-chip">Daño <b>{played.damage}D</b></span>
-            {played.traits && played.traits.length > 0 && (
-              <span className="stat-chip">{played.traits.join(' · ')}</span>
-            )}
-          </div>
-          <p className="muted" style={{ textAlign: 'center', margin: 0, maxWidth: 420 }}>{played.text}</p>
-        </div>
-      )}
-      {amEligible && (
-        <>
-          <div className="big-label" style={{ marginTop: 8 }}>Tu mano</div>
-          <div className="hand" style={{ maxHeight: 200, overflowY: 'auto', flexWrap: 'wrap' }}>
-            {defender?.hand.map((id, idx) => {
-              const key = `hand:${idx}:${id}`
+      {/* Header stays pinned: title, context and the yes/no buttons are all
+          visible without scrolling the window down. */}
+      <div className="landscape-head">
+        <h3>Ventana de Reversal</h3>
+        {isMulti && (
+          <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
+            {game?.players.map((pl, i) => {
+              if (i === game.resolution?.attacker) return null
+              const passed = decision.reversedPlayers?.includes(i)
+              const isMe = i === myPlayerIdx
               return (
-                <CardFace key={key} id={id} size="sm" playable selected={sel.includes(key)} onClick={() => toggle(key)} />
+                <span
+                  key={i}
+                  className={`stat-chip ${isMe && amEligible ? 'badge-fort' : ''}`}
+                  style={{ opacity: passed ? 0.4 : 1 }}
+                >
+                  {pl.name} {isMe ? '(vos)' : ''} {passed ? '✓' : ''}
+                </span>
               )
             })}
-            {(!defender || defender.hand.length === 0) && <span className="muted">Sin cartas en mano.</span>}
           </div>
-          {defender && defender.backlashMid.length > 0 && (
-            <>
-              <div className="big-label" style={{ marginTop: 8 }}>Backlash (Mid-match)</div>
-              <div className="hand" style={{ maxHeight: 160, overflowY: 'auto', flexWrap: 'wrap' }}>
-                {defender.backlashMid.map((id, idx) => {
-                  const key = `backlashMid:${idx}:${id}`
-                  return (
-                    <CardFace key={key} id={id} size="sm" playable selected={sel.includes(key)} onClick={() => toggle(key)} />
-                  )
-                })}
-              </div>
-            </>
-          )}
-          <div className="row" style={{ marginTop: 12, gap: 8 }}>
-            <button className="primary" onClick={handlePass} style={{ flex: 1 }}>
+        )}
+        <p className="muted">
+          <b>{attacker?.name}</b> jugó <b>{played?.name ?? ''}</b>.
+          {amEligible ? ' Elegí cartas para revertir:' : isMulti ? ' Esperando decisiones…' : ''}
+        </p>
+        <p className="muted">
+          Carta de <b>mano</b> → va a tu <b>Ring Area</b>. Carta de <b>Backlash</b> → va a tu zona <b>Mid-match</b>.
+        </p>
+        {amEligible && (
+          <div className="modal-actions">
+            <button className="primary" onClick={handlePass}>
               No revertir (tomar el daño)
             </button>
-            <button className="primary" disabled={sel.length === 0} onClick={handleReverse} style={{ flex: 1 }}>
+            <button className="primary" disabled={sel.length === 0} onClick={handleReverse}>
               Revertir {sel.length > 0 ? `(${sel.length})` : ''}
             </button>
           </div>
-        </>
-      )}
+        )}
+      </div>
+      {/* Card area fills whatever height is left: played card on the left,
+          your hand and Backlash on the right, each scrolling on its own. */}
+      <div className={`landscape-grid${amEligible ? ' cols-2' : ''}`}>
+        <div className="landscape-col center">
+          {played && (
+            <>
+              <CardFace id={played.id} size="hero" />
+              <div className="row" style={{ gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+                <span className="stat-chip">Fortitude <b>{played.fortitude}F</b></span>
+                <span className="stat-chip">Daño <b>{played.damage}D</b></span>
+                {played.traits && played.traits.length > 0 && (
+                  <span className="stat-chip">{played.traits.join(' · ')}</span>
+                )}
+              </div>
+              <p className="muted landscape-text" style={{ textAlign: 'center', margin: 0, maxWidth: 460 }}>
+                {played.text}
+              </p>
+            </>
+          )}
+        </div>
+        {amEligible && (
+          <div className="landscape-col">
+            <div className="big-label">Tu mano</div>
+            <div className="hand hand-compact landscape-scroll">
+              {defender?.hand.map((id, idx) => {
+                const key = `hand:${idx}:${id}`
+                return (
+                  <CardFace key={key} id={id} size="sm" playable selected={sel.includes(key)} onClick={() => toggle(key)} />
+                )
+              })}
+              {(!defender || defender.hand.length === 0) && <span className="muted">Sin cartas en mano.</span>}
+            </div>
+            {defender && defender.backlashMid.length > 0 && (
+              <>
+                <div className="big-label">Backlash (Mid-match)</div>
+                <div className="hand hand-compact landscape-scroll hand-cap">
+                  {defender.backlashMid.map((id, idx) => {
+                    const key = `backlashMid:${idx}:${id}`
+                    return (
+                      <CardFace key={key} id={id} size="sm" playable selected={sel.includes(key)} onClick={() => toggle(key)} />
+                    )
+                  })}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </>
   )
 }
@@ -260,35 +280,39 @@ function ReversalPlayed({ decision, onContinue }: { decision: Extract<PendingDec
 
   return (
     <>
-      <h3>Reversal aplicado</h3>
-      <p className="muted">
-        <b>{attacker?.name}</b>, tu oponente revirtió tu jugada con{' '}
-        <b>{displayIds.length === 1 ? getCardSafe(displayIds[0]!).name : `${displayIds.length} cartas`}</b>.
-      </p>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, margin: '12px 0' }}>
-        <div className="row" style={{ gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
-          {cardIds.map((ref, i) => {
-            const cardId = parseCardRef(ref)?.cardId ?? ref
-            const card = getCardSafe(cardId)
-            return (
-              <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                <CardFace id={card.id} size="lg" />
-                <div className="row" style={{ gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
-                  {card.fortitude > 0 && <span className="stat-chip">F{card.fortitude}</span>}
-                  {card.damage > 0 && <span className="stat-chip">D{card.damage}</span>}
-                </div>
-              </div>
-            )
-          })}
+      <div className="landscape-head">
+        <h3>Reversal aplicado</h3>
+        <p className="muted">
+          <b>{attacker?.name}</b>, tu oponente revirtió tu jugada con{' '}
+          <b>{displayIds.length === 1 ? getCardSafe(displayIds[0]!).name : `${displayIds.length} cartas`}</b>.
+        </p>
+        <div className="modal-actions">
+          <button className="ghost" onClick={handleUndo}>
+            Volver (elegir otras cartas)
+          </button>
+          <button className="primary" onClick={onContinue}>
+            Continuar
+          </button>
         </div>
       </div>
-      <div className="row" style={{ marginTop: 12, gap: 8 }}>
-        <button className="ghost" onClick={handleUndo} style={{ flex: 1 }}>
-          Volver (elegir otras cartas)
-        </button>
-        <button className="primary" onClick={onContinue} style={{ flex: 1 }}>
-          Continuar
-        </button>
+      <div className="landscape-grid">
+        <div className="landscape-col center" style={{ justifyContent: 'center' }}>
+          <div className="row" style={{ gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+            {cardIds.map((ref, i) => {
+              const cardId = parseCardRef(ref)?.cardId ?? ref
+              const card = getCardSafe(cardId)
+              return (
+                <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                  <CardFace id={card.id} size="hero" />
+                  <div className="row" style={{ gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
+                    {card.fortitude > 0 && <span className="stat-chip">F{card.fortitude}</span>}
+                    {card.damage > 0 && <span className="stat-chip">D{card.damage}</span>}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </>
   )
@@ -309,67 +333,61 @@ function OverturnCards({ decision, onFlip, onStop }: { decision: Extract<Pending
 
   return (
     <>
-      <h3>Daño — Voluntario (vos decidís cuánto tomás)</h3>
-      <p className="muted">
-        {attacked?.name} imprime <b>{printed} de daño</b>, pero el juego no lo impone: <b>{payerName}</b> elige
-        cuántas cartas voltear (contra <b>{foe?.name}</b>). Podés seguir mientras quieras o parar en cualquier momento.
-      </p>
-      <p className="muted">
-        Cada carta que voltees queda boca arriba en tu Ringside. Leé su texto: si aparece una reversión
-        que puedas pagar, aplicá la regla de mesa a mano.
-      </p>
-      <div className="row" style={{ marginTop: 8, gap: 10, alignItems: 'center' }}>
-        <span className="stat-chip badge-fort mono">Daño tomado {flipped}</span>
-        <span className="stat-chip mono">Arsenal {p.arsenal.length}</span>
-        {p.ringside.length > 0 && (
-          <span className="stat-chip mono">Ringside {p.ringside.length}</span>
+      {/* Title, context and the buttons are pinned at the top of the window:
+          you never scroll to reach "Parar" or "Voltear". */}
+      <div className="landscape-head">
+        <h3>Daño — Voluntario (vos decidís cuánto tomás)</h3>
+        <p className="muted">
+          <b>{attacked?.name}</b> imprime <b>{printed} de daño</b>, pero el juego no lo impone: <b>{payerName}</b>{' '}
+          elige cuántas cartas voltear (contra <b>{foe?.name}</b>). Podés seguir mientras quieras o parar en cualquier
+          momento. Cada carta queda boca arriba en tu Ringside: si aparece una reversión que puedas pagar, aplicá la
+          regla de mesa a mano.
+        </p>
+        <div className="modal-actions">
+          <button
+            className="primary"
+            onClick={onStop}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, borderRadius: 4, background: '#d02020', color: '#fff', fontWeight: 900, fontSize: 13, lineHeight: 1 }}>⛔</span>
+              Parar (dejar de recibir daño)
+            </span>
+          </button>
+          <button className="primary" disabled={p.arsenal.length === 0} onClick={onFlip}>
+            Voltear siguiente carta
+          </button>
+        </div>
+        {p.arsenal.length === 0 && (
+          <p className="muted" style={{ marginTop: 6 }}>
+            Arsenal vacío: no podés seguir volteando. Tocá "Parar" para terminar.
+          </p>
         )}
       </div>
-      {flipped > 0 && (
-        <>
-          <div className="big-label" style={{ marginTop: 10 }}>
-            Cartas volteadas (última arriba)
+      {/* The flipped pile takes every remaining pixel of the window, newest
+          card first so the card that just cleared is on screen right away. */}
+      <div className="landscape-grid">
+        <div className="landscape-col">
+          <div className="big-label row" style={{ justifyContent: 'space-between' }}>
+            <span>Cartas volteadas (última arriba)</span>
+            <span className="row" style={{ gap: 8 }}>
+              <span className="stat-chip badge-fort mono">Daño tomado {flipped}</span>
+              <span className="stat-chip mono">Arsenal {p.arsenal.length}</span>
+              {p.ringside.length > 0 && <span className="stat-chip mono">Ringside {p.ringside.length}</span>}
+            </span>
           </div>
-          <div className="hand" style={{ maxHeight: 210, overflowY: 'auto', flexWrap: 'wrap' }}>
-            {p.ringside
-              .slice(-flipped)
-              .map((id, i) => (
-                <CardFace
-                  key={id}
-                  id={id}
-                  size="sm"
-                  playable
-                  selected={i === flipped - 1}
-                />
-              ))}
+          <div className="hand landscape-scroll">
+            {flipped > 0
+              ? p.ringside
+                  .slice(-flipped)
+                  .map((id, i) => ({ id, newest: i === flipped - 1 }))
+                  .reverse()
+                  .map(({ id, newest }) => (
+                    <CardFace key={id} id={id} size="sm" playable selected={newest} />
+                  ))
+              : <span className="muted">Todavía no volteaste cartas.</span>}
           </div>
-        </>
-      )}
-      <div className="row" style={{ marginTop: 12, justifyContent: 'flex-end', gap: 8 }}>
-        <button
-          className="primary"
-          onClick={onStop}
-          style={{ fontSize: 15, padding: '10px 18px', position: 'relative' }}
-        >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, borderRadius: 4, background: '#d02020', color: '#fff', fontWeight: 900, fontSize: 13, lineHeight: 1 }}>⛔</span>
-            Parar (dejar de recibir daño)
-          </span>
-        </button>
-        <button
-          className="primary"
-          disabled={p.arsenal.length === 0}
-          onClick={onFlip}
-          style={{ fontSize: 15, padding: '10px 18px' }}
-        >
-          Voltear siguiente carta
-        </button>
+        </div>
       </div>
-      {p.arsenal.length === 0 && (
-        <p className="muted" style={{ marginTop: 6 }}>
-          Arsenal vacío: no podés seguir volteando. Tocá "Parar" para terminar.
-        </p>
-      )}
     </>
   )
 }

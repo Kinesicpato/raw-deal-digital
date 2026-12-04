@@ -3,7 +3,8 @@ import { getCardSafe } from '../store/useAppStore'
 import type { ManualZone } from '../engine/game'
 import { setDrag } from './DragState'
 
-export type CardSize = 'lg' | 'md' | 'sm' | 'xs'
+/** `hero` = a slightly reduced `lg`, used by the landscape decision windows. */
+export type CardSize = 'hero' | 'lg' | 'md' | 'sm' | 'xs'
 
 export function cardTypeLabel(c: CardDef): string {
   const parts: string[] = [c.type]
