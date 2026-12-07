@@ -16,3 +16,4 @@ scripts/generated
 scripts/__pycache__
 *.pyc
 .vercel
+.env*
