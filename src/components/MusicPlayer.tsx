@@ -11,19 +11,10 @@ interface Item {
   id: string
   title: string
   url: string
-  pathname?: string
-  size?: number
-  radio?: boolean
+  pathname: string
+  size: number
 }
 
-const RADIO: Item = {
-  id: 'radio',
-  title: 'Radio Metalcore · laut.fm',
-  url: 'https://metalcore.stream.laut.fm/metalcore',
-  radio: true,
-}
-
-const PIN_KEY = 'rawdeal-music-pin'
 const AUDIO_RE = /\.(mp3|m4a|mp4|ogg|oga|opus|wav|flac)$/i
 
 function trackTitle(pathname: string): string {
@@ -67,6 +58,10 @@ interface UploadRow {
   error?: string
 }
 
+/**
+ * Reproductor de la biblioteca compartida: todo lo que sube cualquier jugador
+ * desde cualquier equipo queda en la nube y lo escuchan todos.
+ */
 export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const endedRef = useRef<() => void>(() => {})
@@ -74,7 +69,7 @@ export function MusicPlayer() {
 
   const [tracks, setTracks] = useState<Track[]>([])
   const [listState, setListState] = useState<'loading' | 'ready' | 'error'>('loading')
-  const [currentId, setCurrentId] = useState('radio')
+  const [currentId, setCurrentId] = useState('')
   const [playing, setPlaying] = useState(false)
   const [volume, setVolume] = useState(30)
   const [time, setTime] = useState(0)
@@ -82,29 +77,25 @@ export function MusicPlayer() {
   const [minimized, setMinimized] = useState(false)
   const [open, setOpen] = useState(false)
   const [showUpload, setShowUpload] = useState(false)
-  const [pin, setPin] = useState('')
-  const [unlocked, setUnlocked] = useState(false)
   const [busy, setBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [uploads, setUploads] = useState<UploadRow[]>([])
   const [notice, setNotice] = useState<string | null>(null)
 
   const items = useMemo<Item[]>(
-    () => [
-      RADIO,
-      ...tracks.map((t) => ({
+    () =>
+      tracks.map((t) => ({
         id: t.pathname,
         title: trackTitle(t.pathname),
         url: t.url,
         pathname: t.pathname,
         size: t.size,
       })),
-    ],
     [tracks],
   )
-  const current = items.find((i) => i.id === currentId) ?? items[0]
+  const current = items.find((i) => i.id === currentId) ?? items[0] ?? null
   const currentIndex = current ? items.findIndex((i) => i.id === current.id) : -1
-  const seekable = !current?.radio && duration > 0 && Number.isFinite(duration)
+  const seekable = duration > 0 && Number.isFinite(duration)
   const progress = seekable ? Math.min(100, (time / duration) * 100) : 0
 
   /* ---------- audio element ---------- */
@@ -168,19 +159,21 @@ export function MusicPlayer() {
     void refresh()
   }, [refresh])
 
-  // Si la canción que estaba sonando se borró, volvemos a la radio.
+  // Si lo que sonaba ya no está en la biblioteca, nos quedamos con la primera
+  // canción (o vacío si todavía no subieron nada).
   useEffect(() => {
     if (items.some((i) => i.id === currentId)) return
     audioRef.current?.pause()
     setPlaying(false)
-    setCurrentId('radio')
+    setTime(0)
+    setDuration(0)
+    setCurrentId(items[0]?.id ?? '')
   }, [items, currentId])
 
   const playItem = useCallback((item: Item) => {
     const a = audioRef.current
     if (!a) return
     setCurrentId(item.id)
-    a.crossOrigin = item.radio ? 'anonymous' : null
     a.src = item.url
     a.load()
     setTime(0)
@@ -193,18 +186,18 @@ export function MusicPlayer() {
 
   const toggle = useCallback(() => {
     const a = audioRef.current
-    if (!a) return
+    const first = current ?? items[0]
+    if (!a || !first) return
     if (playing) {
       a.pause()
       return
     }
     if (!a.src) {
-      const first = items[0]
-      if (first) playItem(first)
+      playItem(first)
       return
     }
     a.play().catch(() => setPlaying(false))
-  }, [playing, items, playItem])
+  }, [playing, current, items, playItem])
 
   const step = useCallback(
     (delta: number) => {
@@ -216,12 +209,13 @@ export function MusicPlayer() {
     [currentIndex, items, playItem],
   )
 
-  // Al terminar una canción, seguimos con la siguiente (si la hay).
+  // Al terminar una canción seguimos con la siguiente; al terminar la última,
+  // volvemos a la primera (la biblioteca queda sonando en bucle).
   useEffect(() => {
     endedRef.current = () => {
-      const next = currentIndex >= 0 ? items[currentIndex + 1] : undefined
+      if (items.length === 0) return
+      const next = currentIndex >= 0 ? items[(currentIndex + 1) % items.length] : items[0]
       if (next) playItem(next)
-      else setPlaying(false)
     }
   })
 
@@ -241,56 +235,7 @@ export function MusicPlayer() {
     setTime(target)
   }
 
-  /* ---------- PIN y subida ---------- */
-  const verifyPin = useCallback(async (value: string): Promise<boolean> => {
-    if (!value) {
-      setNotice('Escribí el PIN para subir o borrar')
-      return false
-    }
-    try {
-      const res = await fetch('/api/music', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ pin: value }),
-      })
-      if (res.ok) {
-        setUnlocked(true)
-        try {
-          sessionStorage.setItem(PIN_KEY, value)
-        } catch {
-          /* sin storage: se vuelve a pedir el PIN en la próxima sesión */
-        }
-        return true
-      }
-      setNotice('PIN incorrecto')
-      return false
-    } catch {
-      setNotice('No se pudo comprobar el PIN')
-      return false
-    }
-  }, [])
-
-  // Recuperamos el PIN de esta sesión para no pedirlo en cada acción.
-  useEffect(() => {
-    let stored: string | null
-    try {
-      stored = sessionStorage.getItem(PIN_KEY)
-    } catch {
-      stored = null
-    }
-    if (!stored) return
-    setPin(stored)
-    void verifyPin(stored)
-  }, [verifyPin])
-
-  const ensurePin = useCallback(
-    async (value: string): Promise<boolean> => {
-      if (unlocked && value === pin) return true
-      return verifyPin(value)
-    },
-    [unlocked, pin, verifyPin],
-  )
-
+  /* ---------- subida y borrado ---------- */
   const runUploads = useCallback(
     async (fileList: FileList | File[]) => {
       const files = Array.from(fileList).filter((f) => AUDIO_RE.test(f.name))
@@ -298,7 +243,6 @@ export function MusicPlayer() {
         setNotice('Solo se pueden subir archivos de audio (mp3, m4a, ogg, wav, flac)')
         return
       }
-      if (!(await ensurePin(pin))) return
 
       // El SDK de subida pesa bastante: lo cargamos solo cuando hace falta.
       const { upload } = await import('@vercel/blob/client')
@@ -311,7 +255,6 @@ export function MusicPlayer() {
           await upload(pathname, file, {
             access: 'public',
             handleUploadUrl: '/api/music',
-            clientPayload: pin,
             multipart: true,
             onUploadProgress: ({ percentage }) => {
               setUploads((prev) =>
@@ -331,17 +274,16 @@ export function MusicPlayer() {
       await refresh()
       setNotice('Música subida a la nube')
     },
-    [ensurePin, pin, refresh],
+    [refresh],
   )
 
   const remove = useCallback(
     async (trackUrl: string) => {
-      if (!(await ensurePin(pin))) return
       try {
         const res = await fetch('/api/music', {
           method: 'DELETE',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ pin, url: trackUrl }),
+          body: JSON.stringify({ url: trackUrl }),
         })
         if (!res.ok) {
           const data = (await res.json().catch(() => ({}))) as { error?: string }
@@ -354,18 +296,14 @@ export function MusicPlayer() {
         setNotice('No se pudo borrar')
       }
     },
-    [ensurePin, pin, refresh],
+    [refresh],
   )
 
   /* ---------- vista ---------- */
   if (minimized) {
     return (
       <div className="music-player mp-min">
-        <button
-          className="mp-btn"
-          title="Abrir reproductor"
-          onClick={() => setMinimized(false)}
-        >
+        <button className="mp-btn" title="Abrir reproductor" onClick={() => setMinimized(false)}>
           ♪
         </button>
       </div>
@@ -375,10 +313,10 @@ export function MusicPlayer() {
   return (
     <div className={`music-player${open ? ' mp-open' : ''}`}>
       <div className="mp-now">
-        <span className={`mp-title${playing ? ' mp-live' : ''}`}>{current?.title ?? 'Radio'}</span>
-        <span className="mp-time">
-          {current?.radio ? 'EN VIVO' : `${formatTime(time)} / ${formatTime(duration)}`}
+        <span className={`mp-title${playing ? ' mp-live' : ''}`}>
+          {current?.title ?? 'Sin canciones todavía'}
         </span>
+        <span className="mp-time">{current ? `${formatTime(time)} / ${formatTime(duration)}` : '—:—'}</span>
       </div>
 
       <div
@@ -391,13 +329,18 @@ export function MusicPlayer() {
       </div>
 
       <div className="mp-controls">
-        <button className="mp-btn" title="Anterior" onClick={() => step(-1)}>
+        <button className="mp-btn" title="Anterior" onClick={() => step(-1)} disabled={!current}>
           ⏮
         </button>
-        <button className="mp-btn mp-play" title={playing ? 'Pausar' : 'Reproducir'} onClick={toggle}>
+        <button
+          className="mp-btn mp-play"
+          title={playing ? 'Pausar' : 'Reproducir'}
+          onClick={toggle}
+          disabled={!current}
+        >
           {playing ? '❚❚' : '▶'}
         </button>
-        <button className="mp-btn" title="Siguiente" onClick={() => step(1)}>
+        <button className="mp-btn" title="Siguiente" onClick={() => step(1)} disabled={!current}>
           ⏭
         </button>
 
@@ -438,7 +381,7 @@ export function MusicPlayer() {
       {open && (
         <div className="mp-panel">
           <div className="mp-panel-head">
-            <strong>Biblioteca</strong>
+            <strong>Biblioteca compartida</strong>
             <span className="mp-count">
               {listState === 'loading'
                 ? 'cargando…'
@@ -451,23 +394,6 @@ export function MusicPlayer() {
 
           {showUpload && (
             <div className="mp-upload">
-              <div className="mp-pin">
-                <input
-                  type="password"
-                  inputMode="numeric"
-                  placeholder="PIN de administración"
-                  value={pin}
-                  aria-label="PIN de administración"
-                  onChange={(e) => setPin(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') void verifyPin(pin)
-                  }}
-                />
-                <button onClick={() => void verifyPin(pin)} disabled={busy}>
-                  {unlocked ? '✓' : 'Entrar'}
-                </button>
-              </div>
-
               <label
                 className={`mp-drop${dragging ? ' mp-drop-on' : ''}`}
                 onDragOver={(e) => {
@@ -529,21 +455,17 @@ export function MusicPlayer() {
             {items.map((item, i) => (
               <li key={item.id} className={item.id === current?.id ? 'mp-item-current' : ''}>
                 <button className="mp-item-play" onClick={() => select(item)}>
-                  <span className="mp-item-idx">{item.radio ? '📻' : i}</span>
+                  <span className="mp-item-idx">{i + 1}</span>
                   <span className="mp-item-title">{item.title}</span>
                 </button>
-                <span className="mp-item-meta">
-                  {item.radio ? 'en vivo' : formatSize(item.size ?? 0)}
-                </span>
-                {item.pathname && unlocked && (
-                  <button
-                    className="mp-btn mp-del"
-                    title="Borrar"
-                    onClick={() => void remove(item.url)}
-                  >
-                    🗑
-                  </button>
-                )}
+                <span className="mp-item-meta">{formatSize(item.size)}</span>
+                <button
+                  className="mp-btn mp-del"
+                  title="Borrar"
+                  onClick={() => void remove(item.url)}
+                >
+                  🗑
+                </button>
               </li>
             ))}
           </ul>

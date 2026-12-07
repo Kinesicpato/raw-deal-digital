@@ -1614,6 +1614,10 @@ input:focus {
 .mp-btn:hover {
   background: rgba(255, 255, 255, 0.08);
 }
+.mp-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 .mp-btn.mp-active {
   background: rgba(255, 255, 255, 0.16);
   border-color: var(--gold);
@@ -1683,37 +1687,6 @@ input:focus {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 8px 0;
-}
-.mp-pin {
-  display: flex;
-  gap: 6px;
-}
-.mp-pin input {
-  flex: 1 1 auto;
-  min-width: 0;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--text);
-  padding: 5px 8px;
-  font-size: 12px;
-}
-.mp-pin input:focus {
-  outline: none;
-  border-color: var(--gold);
-}
-.mp-pin button {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--gold);
-  padding: 0 10px;
-  cursor: pointer;
-  font-size: 12px;
-}
-.mp-pin button:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 .mp-drop {
   position: relative;

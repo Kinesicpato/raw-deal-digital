@@ -4,15 +4,17 @@ import { handleUpload } from '@vercel/blob/client'
 import type { HandleUploadBody } from '@vercel/blob/client'
 
 /**
- * Biblioteca de música compartida.
+ * Biblioteca de música compartida de todos los jugadores.
  *
- *  GET    → lista las canciones subidas (público: la ve todo el que abre la partida)
- *  POST   → valida el PIN y entrega un token para subir desde el navegador
+ *  GET    → lista las canciones subidas (público: la ve todo el que abre la partida,
+ *           sin importar desde qué equipo entre)
+ *  POST   → emite el token que permite subir un archivo desde el navegador
  *           (también recibe los eventos internos de @vercel/blob/client)
- *  DELETE → borra una canción (solo con PIN)
+ *  DELETE → borra una canción
  *
- * El PIN vive en MUSIC_PIN (variable de entorno de Vercel) y jamás llega al
- * navegador: solo se compara aquí, en el servidor.
+ * No hay PIN: sube y borra cualquiera. Por eso acá se validan los límites que
+ * sí importan: que sea audio, que pese lo razonable y que vaya a la carpeta
+ * "music/" del almacén.
  */
 
 const PREFIX = 'music/'
@@ -37,17 +39,6 @@ type Track = {
   uploadedAt: Date
 }
 
-/** Comparación en tiempo constante para no filtrar el PIN por tiempos de respuesta. */
-function pinMatches(value: unknown): boolean {
-  const expected = process.env.MUSIC_PIN
-  if (!expected || typeof value !== 'string' || value.length !== expected.length) return false
-  let diff = 0
-  for (let i = 0; i < expected.length; i += 1) {
-    diff |= expected.charCodeAt(i) ^ value.charCodeAt(i)
-  }
-  return diff === 0
-}
-
 async function listAllTracks(): Promise<Track[]> {
   const tracks: Track[] = []
   let cursor: string | undefined
@@ -57,7 +48,7 @@ async function listAllTracks(): Promise<Track[]> {
     if (!page.hasMore || !page.cursor) break
     cursor = page.cursor
   }
-  // Las más recientes primero: lo último que subiste aparece arriba.
+  // Las más recientes primero: lo último que subió alguien aparece arriba.
   return tracks.sort((a, b) => (a.uploadedAt < b.uploadedAt ? 1 : -1))
 }
 
@@ -71,11 +62,7 @@ export default async function handler(req: MusicRequest, res: MusicResponse): Pr
     }
 
     if (req.method === 'DELETE') {
-      const body = (req.body ?? {}) as { pin?: unknown; url?: unknown }
-      if (!pinMatches(body.pin)) {
-        res.status(401).json({ error: 'PIN incorrecto' })
-        return
-      }
+      const body = (req.body ?? {}) as { url?: unknown }
       if (typeof body.url !== 'string' || !body.url.startsWith('https://')) {
         res.status(400).json({ error: 'Canción no válida' })
         return
@@ -87,26 +74,16 @@ export default async function handler(req: MusicRequest, res: MusicResponse): Pr
 
     if (req.method === 'POST') {
       const body = (req.body ?? {}) as Record<string, unknown>
-      const isBlobEvent = typeof body.type === 'string' && body.type.startsWith('blob.')
-
-      // 1) Comprobación de PIN antes de empezar a subir nada.
-      if (!isBlobEvent) {
-        if (!pinMatches(body.pin)) {
-          res.status(401).json({ error: 'PIN incorrecto' })
-          return
-        }
-        res.status(200).json({ ok: true })
+      if (typeof body.type !== 'string' || !body.type.startsWith('blob.')) {
+        res.status(400).json({ error: 'Petición no válida' })
         return
       }
 
-      // 2) El SDK pide el token que permitirá subir un archivo concreto.
+      // El SDK pide el token que permitirá subir un archivo concreto.
       const result = await handleUpload({
         request: req,
         body: body as unknown as HandleUploadBody,
-        onBeforeGenerateToken: async (pathname, clientPayload) => {
-          if (!pinMatches(clientPayload)) {
-            throw new Error('PIN incorrecto')
-          }
+        onBeforeGenerateToken: async (pathname) => {
           if (!pathname.startsWith(PREFIX) || !AUDIO_EXT.test(pathname)) {
             throw new Error('Solo se pueden subir archivos de audio')
           }
