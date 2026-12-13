@@ -1,8 +1,8 @@
-import type { GameState, PlayKind } from '../engine/types'
+import type { GameState, ManualZone, PlayKind } from '../engine/types'
 import { getCardSafe } from '../store/useAppStore'
 
 /** How each kind of play is worded in one summary line. */
-function playVerb(kind: PlayKind | undefined): string {
+function playVerb(kind: PlayKind | 'move' | undefined): string {
   switch (kind) {
     case 'reversal':
       return 'revirtió'
@@ -10,6 +10,8 @@ function playVerb(kind: PlayKind | undefined): string {
       return 'jugó acción'
     case 'prematch':
       return 'jugó pre-match'
+    case 'midmatch':
+      return 'jugó mid match'
     case 'maneuver':
       return 'jugó maniobra'
     default:
@@ -18,9 +20,27 @@ function playVerb(kind: PlayKind | undefined): string {
 }
 
 /**
+ * Zone names as they read inside a sentence of the summary. Deliberately
+ * lowercase and short: the box is only 228px wide.
+ */
+const ZONE_LABEL: Record<ManualZone, string> = {
+  hand: 'mano',
+  arsenal: 'arsenal',
+  ring: 'ring',
+  ringside: 'ringside',
+  midmatch: 'mid match',
+  backlashMid: 'backlash mid',
+  out: 'fuera del juego',
+}
+
+/**
  * Play-by-play summary: a tall, narrow box docked to the right edge of the
  * screen that recites every play in one line —
  * "Jugador 1 jugó Golpe Estrella, F:5, D:10" — newest first.
+ *
+ * Zone movements get their own line ("Jugador 1 movió 2 cartas: mano →
+ * arsenal") that NEVER names the cards, so the opponent only learns that a
+ * move happened, not what moved.
  *
  * It can be minimized to a slim tab on the edge, so it never covers (nor
  * reflows) the actual game screens.
@@ -59,21 +79,40 @@ export function PlaySummary({
       </div>
 
       <div className="ps-list">
-        {entries.length === 0 && <div className="ps-empty">Todavía no se jugó ninguna carta.</div>}
+        {entries.length === 0 && <div className="ps-empty">Todavía no hubo jugadas.</div>}
         {entries
           .slice()
           .reverse()
           .map((e) => {
-            const card = getCardSafe(e.cardId)
             const player = game.players[e.playerIdx]
+            const who = player?.name ?? `Jugador ${e.playerIdx + 1}`
+            const turn = (
+              <span className="ps-turn mono" title={`Turno ${e.turn}`}>
+                T{e.turn}
+              </span>
+            )
+
+            // A movement names no cards on purpose: only the action is shown.
+            if (e.kind === 'move' && e.move) {
+              const { count, from, to } = e.move
+              return (
+                <div key={e.id} className="ps-line ps-line-move">
+                  {turn}
+                  <span className="ps-text">
+                    <b>{who}</b> movió {count} {count === 1 ? 'carta' : 'cartas'}: {ZONE_LABEL[from]} →{' '}
+                    {ZONE_LABEL[to]}
+                  </span>
+                </div>
+              )
+            }
+
+            const card = e.cardId ? getCardSafe(e.cardId) : null
             return (
               <div key={e.id} className="ps-line">
-                <span className="ps-turn mono" title={`Turno ${e.turn}`}>
-                  T{e.turn}
-                </span>
+                {turn}
                 <span className="ps-text">
-                  <b>{player?.name ?? `Jugador ${e.playerIdx + 1}`}</b> {playVerb(e.kind)} {card.name}, F:
-                  {e.fortitude}, D:{e.damage}
+                  <b>{who}</b> {playVerb(e.kind)} {card ? card.name : 'carta'}
+                  {card ? `, F:${e.fortitude ?? card.fortitude}, D:${e.damage ?? card.damage}` : ''}
                 </span>
               </div>
             )

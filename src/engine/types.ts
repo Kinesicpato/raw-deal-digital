@@ -115,23 +115,33 @@ export interface PendingEffects {
  * One line of the play-by-play summary box, in the syntax
  * "Jugador 1 jugó [Carta], F:5, D:10". Written by the engine when a card is
  * actually played (a reversal logs its own line too).
+ *
+ * `prematch` / `midmatch` say WHICH Backlash pile the card came from; the
+ * other kinds say how it was played.
  */
-export type PlayKind = 'maneuver' | 'action' | 'reversal' | 'prematch'
+export type PlayKind = 'maneuver' | 'action' | 'reversal' | 'prematch' | 'midmatch'
 
 export interface PlayLogEntry {
   /** Monotonic id, so React keys stay unique for the whole match. */
   id: number
-  /** Seat of the player who played the card. */
+  /** Seat of the player who played (or moved) the cards. */
   playerIdx: number
-  cardId: string
-  /** How the card was played: the summary words it differently for each. */
-  kind: PlayKind
-  /** The card's own Fortitude box. */
-  fortitude: number
-  /** The card's own Damage box. */
-  damage: number
+  /**
+   * The card that was played. Absent on movement lines (`kind: 'move'`):
+   * those deliberately never name a card, so the opponent only learns that
+   * a move happened — not what moved.
+   */
+  cardId?: string
+  /** How the card was played; `'move'` for a zone-to-zone movement. */
+  kind: PlayKind | 'move'
+  /** The card's own Fortitude box (absent on movement lines). */
+  fortitude?: number
+  /** The card's own Damage box (absent on movement lines). */
+  damage?: number
   /** Turn in which the play happened. */
   turn: number
+  /** Set only on `kind: 'move'`: how many cards went from where to where. */
+  move?: { count: number; from: ManualZone; to: ManualZone }
 }
 
 export interface GameState {

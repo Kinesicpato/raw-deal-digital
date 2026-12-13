@@ -1,6 +1,6 @@
 import { getCard, getSuperstar } from '../data/cards'
 import type { CardDef } from '../data/types'
-import type { GameState, PlayerState, PendingDecision, Resolution, ManualZone, PlayKind } from './types'
+import type { GameState, PlayerState, PendingDecision, Resolution, ManualZone, PlayKind, PlayLogEntry } from './types'
 import { computeFortitude, drawCards, dealDamage, shuffled } from './rules'
 import { eliminate, resolveNextEffect } from './effects'
 
@@ -28,6 +28,14 @@ function trackCardPlay(player: PlayerState, cardId: string): void {
 /** How many lines the play-by-play summary keeps (oldest are dropped). */
 const MAX_PLAY_LOG = 200
 
+/** Appends one already-built line to the play-by-play summary box. */
+function pushLogEntry(state: GameState, entry: Omit<PlayLogEntry, 'id'>): void {
+  const log = (state.playLog ??= [])
+  const last = log[log.length - 1]
+  log.push({ ...entry, id: last ? last.id + 1 : 1 })
+  if (log.length > MAX_PLAY_LOG) log.splice(0, log.length - MAX_PLAY_LOG)
+}
+
 /**
  * Appends one line to the play-by-play summary box:
  * "Jugador 1 jugó [Carta], F:5, D:10". Called only once the card has really
@@ -35,10 +43,7 @@ const MAX_PLAY_LOG = 200
  */
 function logPlay(state: GameState, playerIdx: number, cardId: string, kind: PlayKind): void {
   const card = getCard(cardId)
-  const log = (state.playLog ??= [])
-  const last = log[log.length - 1]
-  log.push({
-    id: last ? last.id + 1 : 1,
+  pushLogEntry(state, {
     playerIdx,
     cardId,
     kind,
@@ -46,7 +51,29 @@ function logPlay(state: GameState, playerIdx: number, cardId: string, kind: Play
     damage: card.damage,
     turn: state.turnNumber,
   })
-  if (log.length > MAX_PLAY_LOG) log.splice(0, log.length - MAX_PLAY_LOG)
+}
+
+/**
+ * Appends a zone-movement line to the play-by-play summary box:
+ * "Jugador 1 movió 2 cartas: mano → arsenal".
+ *
+ * The cards themselves are NEVER named here — the opponent may see that a
+ * move happened and how many cards it took, but not what moved.
+ */
+function logMove(
+  state: GameState,
+  playerIdx: number,
+  from: ManualZone,
+  to: ManualZone,
+  count: number,
+): void {
+  if (count <= 0) return
+  pushLogEntry(state, {
+    playerIdx,
+    kind: 'move',
+    move: { count, from, to },
+    turn: state.turnNumber,
+  })
 }
 
 export const PREMATCH_STAGES = ['Venue', 'Feud', 'Stipulation', 'Manager', 'Event'] as const
@@ -518,9 +545,18 @@ export function playCard(
   }
 
   const mode: Resolution['mode'] = card.type === 'Action' ? 'action' : 'maneuver'
-  // How the summary box words this play. A Pre-match card counts as such even
-  // though those cards are typed Action.
-  const kind: PlayKind = src === 'prematch' ? 'prematch' : mode === 'action' ? 'action' : 'maneuver'
+  // How the summary box words this play: a card from either Backlash pile
+  // says so ("jugó pre-match" / "jugó mid match") — a Pre-match card counts
+  // as such even though those cards are typed Action. The rest are worded by
+  // their own card type.
+  const kind: PlayKind =
+    src === 'prematch' || card.backlash === 'Pre-match'
+      ? 'prematch'
+      : src === 'midmatch' || card.backlash === 'Mid-match'
+        ? 'midmatch'
+        : mode === 'action'
+          ? 'action'
+          : 'maneuver'
 
   if (cardNeedsTarget(card) && state.players.length > 2) {
     const target = pickDefaultTarget(state, playerIdx)
@@ -758,14 +794,18 @@ export function undoReversal(state: GameState, defenderIdx: number, reversalIds:
   defender.fortitude = computeFortitude([...defender.midmatchPlayed, ...defender.ring], getCard)
 
   // The reversal never happened: drop the summary lines it just added.
+  // Movement lines can sit on top of them (a manual move is possible while
+  // the undo window is open), so those are skipped instead of stopping the
+  // scan — and they never name a card, so they can never match anyway.
   const log = state.playLog
   if (log) {
     const wanted = new Set(reversalIds.map((r) => parseCardRef(r)?.cardId ?? r))
     let removed = 0
-    while (removed < reversalIds.length && log.length > 0) {
-      const last = log[log.length - 1]!
-      if (last.playerIdx !== defenderIdx || !wanted.has(last.cardId)) break
-      log.pop()
+    for (let i = log.length - 1; i >= 0 && removed < reversalIds.length; i--) {
+      const entry = log[i]!
+      if (entry.kind === 'move') continue
+      if (entry.playerIdx !== defenderIdx || !entry.cardId || !wanted.has(entry.cardId)) break
+      log.splice(i, 1)
       removed++
     }
   }
@@ -1247,6 +1287,7 @@ export function manualMoveCards(
   if (from === 'ring' || to === 'ring' || from === 'midmatch' || to === 'midmatch') {
     p.fortitude = computeFortitude([...p.midmatchPlayed, ...p.ring], getCard)
   }
+  logMove(state, playerIdx, from, to, ids.length)
   return null
 }
 
@@ -1265,6 +1306,7 @@ export function manualRingToArsenal(
     if (i >= 0) p.ringside.splice(i, 1)
   }
   p.arsenal.push(...ids)
+  logMove(state, playerIdx, 'ringside', 'arsenal', ids.length)
   return null
 }
 
@@ -1286,6 +1328,7 @@ export function manualZoneToArsenal(
   }
   p.arsenal.push(...ids)
   if (zone === 'ring') p.fortitude = computeFortitude([...p.midmatchPlayed, ...p.ring], getCard)
+  logMove(state, playerIdx, zone, 'arsenal', ids.length)
   return null
 }
 
@@ -1300,6 +1343,7 @@ export function manualDrawFromArsenal(state: GameState, playerIdx: number, count
     const c = p.arsenal.shift()
     if (c) p.hand.push(c)
   }
+  logMove(state, playerIdx, 'arsenal', 'hand', n)
   return null
 }
 
@@ -1310,7 +1354,9 @@ export function manualOverturn(state: GameState, playerIdx: number, count: numbe
   if (!p) return 'No player.'
   if (!Number.isInteger(count) || count < 1) return 'Invalid number of cards to overturn.'
   if (p.arsenal.length === 0) return 'Arsenal is empty.'
-  dealDamage(p, Math.min(count, p.arsenal.length))
+  const n = Math.min(count, p.arsenal.length)
+  dealDamage(p, n)
+  logMove(state, playerIdx, 'arsenal', 'ringside', n)
   return null
 }
 
@@ -1401,5 +1447,6 @@ export function manualRemoveFromZone(
   }
   p.outOfGame.push(...ids)
   if (zone === 'ring') p.fortitude = computeFortitude([...p.midmatchPlayed, ...p.ring], getCard)
+  logMove(state, playerIdx, zone, 'out', ids.length)
   return null
 }

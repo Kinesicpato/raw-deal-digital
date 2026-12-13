@@ -1961,6 +1961,16 @@ input:focus {
   color: var(--gold);
   font-weight: 600;
 }
+/* Movimientos entre zonas: solo la acción, nunca las cartas. Se ven más
+   apagadas que una jugada para distinguirlas de un vistazo. */
+.ps-line-move .ps-text {
+  color: var(--text-dim);
+  font-style: italic;
+}
+.ps-line-move .ps-text b {
+  color: var(--gold);
+  font-style: normal;
+}
 .ps-empty {
   color: var(--text-dim);
   text-align: center;
