@@ -25,6 +25,29 @@ function trackCardPlay(player: PlayerState, cardId: string): void {
   } catch { /* unknown card — ignore */ }
 }
 
+/** How many lines the play-by-play summary keeps (oldest are dropped). */
+const MAX_PLAY_LOG = 200
+
+/**
+ * Appends one line to the play-by-play summary box:
+ * "Jugador 1 jugó [Carta], F:5, D:10". Called only once the card has really
+ * left the player's hand/Backlash pile, so failed plays never show up.
+ */
+function logPlay(state: GameState, playerIdx: number, cardId: string): void {
+  const card = getCard(cardId)
+  const log = (state.playLog ??= [])
+  const last = log[log.length - 1]
+  log.push({
+    id: last ? last.id + 1 : 1,
+    playerIdx,
+    cardId,
+    fortitude: card.fortitude,
+    damage: card.damage,
+    turn: state.turnNumber,
+  })
+  if (log.length > MAX_PLAY_LOG) log.splice(0, log.length - MAX_PLAY_LOG)
+}
+
 export const PREMATCH_STAGES = ['Venue', 'Feud', 'Stipulation', 'Manager', 'Event'] as const
 
 /**
@@ -258,6 +281,7 @@ export function playPrematchCard(state: GameState, playerIdx: number, cardId: st
   p.backlashPre = p.backlashPre.filter((id) => id !== cardId)
   p.ring.push(cardId)
   p.fortitude = computeFortitude([...p.midmatchPlayed, ...p.ring], getCard)
+  logPlay(state, playerIdx, cardId)
   advancePrematch(state, playerIdx)
   return null
 }
@@ -519,11 +543,13 @@ export function playCard(
         source: src,
       }
       state.pendingDecision = { type: 'chooseTarget', playerIdx, cardId }
+      logPlay(state, playerIdx, cardId)
       return null
     }
     state.resolution = makeResolution(playerIdx, target, cardId, mode, src)
     state.players[target]!.lastAttackerIdx = playerIdx
     openReversalWindow(state, target)
+    logPlay(state, playerIdx, cardId)
     return null
   }
 
@@ -531,6 +557,7 @@ export function playCard(
   state.resolution = makeResolution(playerIdx, target, cardId, mode, src)
   state.players[target]!.lastAttackerIdx = playerIdx
   openReversalWindow(state, target)
+  logPlay(state, playerIdx, cardId)
   return null
 }
 
@@ -677,6 +704,9 @@ export function playReversal(
   attacker.reversedLastTurn = true
   defender.reversedLastTurn = false
 
+  // One summary line per reversal card played.
+  for (const ref of refs) logPlay(state, defenderIdx, ref.cardId)
+
   state.pendingDecision = { type: 'reversalPlayed', attackerIdx: res.attacker, reversalCardIds: reversalIds }
   state.pendingEffects = null
   state.phase = 'main'
@@ -722,6 +752,19 @@ export function undoReversal(state: GameState, defenderIdx: number, reversalIds:
   }
 
   defender.fortitude = computeFortitude([...defender.midmatchPlayed, ...defender.ring], getCard)
+
+  // The reversal never happened: drop the summary lines it just added.
+  const log = state.playLog
+  if (log) {
+    const wanted = new Set(reversalIds.map((r) => parseCardRef(r)?.cardId ?? r))
+    let removed = 0
+    while (removed < reversalIds.length && log.length > 0) {
+      const last = log[log.length - 1]!
+      if (last.playerIdx !== defenderIdx || !wanted.has(last.cardId)) break
+      log.pop()
+      removed++
+    }
+  }
 
   // Reset to the reversalChoice decision so the player can pick again.
   const isMulti = state.players.length > 2

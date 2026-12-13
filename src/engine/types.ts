@@ -111,6 +111,25 @@ export interface PendingEffects {
   index: number
 }
 
+/**
+ * One line of the play-by-play summary box, in the syntax
+ * "Jugador 1 jugó [Carta], F:5, D:10". Written by the engine when a card is
+ * actually played (a reversal logs its own line too).
+ */
+export interface PlayLogEntry {
+  /** Monotonic id, so React keys stay unique for the whole match. */
+  id: number
+  /** Seat of the player who played the card. */
+  playerIdx: number
+  cardId: string
+  /** The card's own Fortitude box. */
+  fortitude: number
+  /** The card's own Damage box. */
+  damage: number
+  /** Turn in which the play happened. */
+  turn: number
+}
+
 export interface GameState {
   players: PlayerState[]
   activeIndex: number
@@ -137,6 +156,11 @@ export interface GameState {
   _prematchActed: number[]
   /** Players who already chose (kept) their opening hand. */
   _openingKept: number[]
+  /**
+   * Play-by-play summary, oldest first (the box shows it reversed). Optional
+   * so states built before this field existed still load.
+   */
+  playLog?: PlayLogEntry[]
   /**
    * Manual house-rule: card(s) being shown to a specific opponent, from a
    * specific zone. In the viewer's snapshot the granted cards stay face-up,

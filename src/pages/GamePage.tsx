@@ -12,6 +12,7 @@ import { AppBanner } from '../components/Branding'
 import { Toast } from '../components/Toast'
 import { buildClientView } from '../online/types'
 import { MusicPlayer } from '../components/MusicPlayer'
+import { PlaySummary } from '../components/PlaySummary'
 import { JoinRequestsPanel } from '../components/JoinRequestsPanel'
 import { ArsenalPositionPicker } from '../components/ArsenalPositionPicker'
 import type { ArsenalPosition } from '../engine/game'
@@ -57,6 +58,11 @@ export function GamePage() {
   const [zoom, setZoom] = useState<string | null>(null)
   const [tools, setTools] = useState<{ player: number; zone?: ManualZone } | null>(null)
   const [playConfirm, setPlayConfirm] = useState<{ id: string; zone?: 'hand' | 'midmatch' | 'prematch' } | null>(null)
+  // The play-by-play box lives in its own right-hand column: open where
+  // there's room for it, minimized to an edge tab on narrow screens.
+  const [summaryOpen, setSummaryOpen] = useState(
+    () => typeof window === 'undefined' || window.matchMedia('(min-width: 901px)').matches,
+  )
 
   // Clear the corner zoom as soon as a playable card resolves (the hovered
   // card either left the hand or is no longer the active play), so it doesn't
@@ -136,7 +142,7 @@ export function GamePage() {
         }
       />
 
-      <div className="game-layout" style={{ marginTop: 12 }}>
+      <div className={`game-layout${summaryOpen ? ' has-summary' : ''}`} style={{ marginTop: 12 }}>
         <div className="game-main">
           <div className="opponents">
             {displayGame.players.map((p, i) => (
@@ -196,6 +202,10 @@ export function GamePage() {
               Terminar turno
             </button>
           )}
+        </div>
+
+        <div className="game-side">
+          <PlaySummary game={displayGame} open={summaryOpen} onOpenChange={setSummaryOpen} />
         </div>
       </div>
 
