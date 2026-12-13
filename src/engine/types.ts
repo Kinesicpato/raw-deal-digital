@@ -116,12 +116,16 @@ export interface PendingEffects {
  * "Jugador 1 jugó [Carta], F:5, D:10". Written by the engine when a card is
  * actually played (a reversal logs its own line too).
  */
+export type PlayKind = 'maneuver' | 'action' | 'reversal' | 'prematch'
+
 export interface PlayLogEntry {
   /** Monotonic id, so React keys stay unique for the whole match. */
   id: number
   /** Seat of the player who played the card. */
   playerIdx: number
   cardId: string
+  /** How the card was played: the summary words it differently for each. */
+  kind: PlayKind
   /** The card's own Fortitude box. */
   fortitude: number
   /** The card's own Damage box. */

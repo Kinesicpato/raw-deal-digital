@@ -1,5 +1,21 @@
-import type { GameState } from '../engine/types'
+import type { GameState, PlayKind } from '../engine/types'
 import { getCardSafe } from '../store/useAppStore'
+
+/** How each kind of play is worded in one summary line. */
+function playVerb(kind: PlayKind | undefined): string {
+  switch (kind) {
+    case 'reversal':
+      return 'revirtió'
+    case 'action':
+      return 'jugó acción'
+    case 'prematch':
+      return 'jugó pre-match'
+    case 'maneuver':
+      return 'jugó maniobra'
+    default:
+      return 'jugó'
+  }
+}
 
 /**
  * Play-by-play summary: a tall, narrow box docked to the right edge of the
@@ -56,8 +72,8 @@ export function PlaySummary({
                   T{e.turn}
                 </span>
                 <span className="ps-text">
-                  <b>{player?.name ?? `Jugador ${e.playerIdx + 1}`}</b> jugó {card.name}, F:{e.fortitude}, D:
-                  {e.damage}
+                  <b>{player?.name ?? `Jugador ${e.playerIdx + 1}`}</b> {playVerb(e.kind)} {card.name}, F:
+                  {e.fortitude}, D:{e.damage}
                 </span>
               </div>
             )

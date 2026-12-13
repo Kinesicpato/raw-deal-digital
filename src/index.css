@@ -850,7 +850,7 @@ h3 {
    cuadro de jugadas en su propia columna derecha: no tapa ningún control.
    En pantallas angostas se vuelve a apilar en una sola columna. */
 .game-layout.has-summary {
-  grid-template-columns: minmax(0, 1fr) 268px;
+  grid-template-columns: minmax(0, 1fr) 228px;
 }
 /* .game-layout alinea todo arriba (align-items: start): sin este estirado la
    columna no tendría altura y el cuadro no podría quedarse pegado al hacer
@@ -1877,7 +1877,7 @@ input:focus {
   /* Pegado arriba a la derecha mientras el tablero se desplaza. */
   position: sticky;
   top: 84px;
-  width: 268px;
+  width: 228px;
   max-width: 100%;
   /* En la banda apilada (pantallas angostas) queda pegada a la derecha. */
   margin-left: auto;
@@ -2007,7 +2007,7 @@ input:focus {
 
 @media (max-width: 700px) {
   .ps-box {
-    width: min(268px, calc(100vw - 20px));
+    width: min(228px, calc(100vw - 20px));
     right: 10px;
   }
 }

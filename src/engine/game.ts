@@ -1,6 +1,6 @@
 import { getCard, getSuperstar } from '../data/cards'
 import type { CardDef } from '../data/types'
-import type { GameState, PlayerState, PendingDecision, Resolution, ManualZone } from './types'
+import type { GameState, PlayerState, PendingDecision, Resolution, ManualZone, PlayKind } from './types'
 import { computeFortitude, drawCards, dealDamage, shuffled } from './rules'
 import { eliminate, resolveNextEffect } from './effects'
 
@@ -33,7 +33,7 @@ const MAX_PLAY_LOG = 200
  * "Jugador 1 jugó [Carta], F:5, D:10". Called only once the card has really
  * left the player's hand/Backlash pile, so failed plays never show up.
  */
-function logPlay(state: GameState, playerIdx: number, cardId: string): void {
+function logPlay(state: GameState, playerIdx: number, cardId: string, kind: PlayKind): void {
   const card = getCard(cardId)
   const log = (state.playLog ??= [])
   const last = log[log.length - 1]
@@ -41,6 +41,7 @@ function logPlay(state: GameState, playerIdx: number, cardId: string): void {
     id: last ? last.id + 1 : 1,
     playerIdx,
     cardId,
+    kind,
     fortitude: card.fortitude,
     damage: card.damage,
     turn: state.turnNumber,
@@ -281,7 +282,7 @@ export function playPrematchCard(state: GameState, playerIdx: number, cardId: st
   p.backlashPre = p.backlashPre.filter((id) => id !== cardId)
   p.ring.push(cardId)
   p.fortitude = computeFortitude([...p.midmatchPlayed, ...p.ring], getCard)
-  logPlay(state, playerIdx, cardId)
+  logPlay(state, playerIdx, cardId, 'prematch')
   advancePrematch(state, playerIdx)
   return null
 }
@@ -517,6 +518,9 @@ export function playCard(
   }
 
   const mode: Resolution['mode'] = card.type === 'Action' ? 'action' : 'maneuver'
+  // How the summary box words this play. A Pre-match card counts as such even
+  // though those cards are typed Action.
+  const kind: PlayKind = src === 'prematch' ? 'prematch' : mode === 'action' ? 'action' : 'maneuver'
 
   if (cardNeedsTarget(card) && state.players.length > 2) {
     const target = pickDefaultTarget(state, playerIdx)
@@ -543,13 +547,13 @@ export function playCard(
         source: src,
       }
       state.pendingDecision = { type: 'chooseTarget', playerIdx, cardId }
-      logPlay(state, playerIdx, cardId)
+      logPlay(state, playerIdx, cardId, kind)
       return null
     }
     state.resolution = makeResolution(playerIdx, target, cardId, mode, src)
     state.players[target]!.lastAttackerIdx = playerIdx
     openReversalWindow(state, target)
-    logPlay(state, playerIdx, cardId)
+    logPlay(state, playerIdx, cardId, kind)
     return null
   }
 
@@ -557,7 +561,7 @@ export function playCard(
   state.resolution = makeResolution(playerIdx, target, cardId, mode, src)
   state.players[target]!.lastAttackerIdx = playerIdx
   openReversalWindow(state, target)
-  logPlay(state, playerIdx, cardId)
+  logPlay(state, playerIdx, cardId, kind)
   return null
 }
 
@@ -705,7 +709,7 @@ export function playReversal(
   defender.reversedLastTurn = false
 
   // One summary line per reversal card played.
-  for (const ref of refs) logPlay(state, defenderIdx, ref.cardId)
+  for (const ref of refs) logPlay(state, defenderIdx, ref.cardId, 'reversal')
 
   state.pendingDecision = { type: 'reversalPlayed', attackerIdx: res.attacker, reversalCardIds: reversalIds }
   state.pendingEffects = null
