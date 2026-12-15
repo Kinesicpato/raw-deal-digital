@@ -4828,4 +4828,7 @@ export const BELTS: BeltDef[] = [
   { id: 'wwf-winged-eagle', name: 'WWF Winged Eagle Championship', image: '/belts/belt-6.png' },
   { id: 'wwe-world', name: 'WWE World Heavyweight Championship', image: '/belts/belt-7.png' },
   { id: 'intercontinental-classic', name: 'Intercontinental Classic', image: '/belts/belt-8.png' },
+  // No es un cinturón sino la corona del torneo: se maneja igual que los
+  // demás títulos (se defiende en la sala y el admin decide quién la lleva).
+  { id: 'king-of-the-ring', name: 'King of the Ring', image: '/belts/crown.png' },
 ]

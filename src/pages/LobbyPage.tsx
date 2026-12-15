@@ -381,9 +381,9 @@ export function LobbyPage() {
 
         {online.role === 'host' && (
           <div style={{ marginTop: 16 }}>
-            <div className="big-label">Cinturón (opcional)</div>
+            <div className="big-label">Título (opcional)</div>
             <div className="muted" style={{ fontSize: 12, marginBottom: 8 }}>
-              Elegí un cinturón para el campeón. No es obligatorio. Si el campeón no está en la sala, ese cinturón queda bloqueado.
+              Elegí un título (cinturón o la corona King of the Ring) para el campeón. No es obligatorio. Si el campeón no está en la sala, ese título queda bloqueado.
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               <div
@@ -433,7 +433,7 @@ export function LobbyPage() {
 
         {online.role !== 'host' && belt && (
           <div style={{ marginTop: 16 }}>
-            <div className="big-label">Cinturón en juego</div>
+            <div className="big-label">Título en juego</div>
             <div className="row" style={{ gap: 10, alignItems: 'center', marginTop: 4 }}>
               <img src={belt.image} alt={belt.name} style={{ height: 44, objectFit: 'contain' }} />
               <div>

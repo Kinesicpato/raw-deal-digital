@@ -1,6 +1,6 @@
 import { getSupabase } from './supabase'
 import type { GameState } from '../engine/types'
-import { BELTS } from '../data/cards'
+import { BELTS, type BeltDef } from '../data/cards'
 
 export interface GameResult {
   id: string
@@ -452,4 +452,34 @@ export async function deleteAllStats(): Promise<void> {
   const supabase = await getSupabase()
   await supabase.from('superstar_match_stats').delete().neq('id', '00000000-0000-0000-0000-000000000000')
   await supabase.from('game_results').delete().neq('id', '00000000-0000-0000-0000-000000000000')
+}
+
+/**
+ * Admin: hands a title (a belt, or the King of the Ring crown) to a superstar.
+ *
+ * The holder of a title is nothing but the winner of the most recent result
+ * row that named it, so a fresh title-change row is how a title moves to
+ * somebody else — no schema, no separate table. `player_names` stays empty on
+ * purpose: this is not a match, so it must not count as a game (or a win) for
+ * anybody's player stats, and `win_type: 'title'` is what the history uses to
+ * read the row as a title change instead of a result.
+ */
+export async function setBeltHolder(belt: BeltDef, superstarId: string): Promise<void> {
+  const supabase = await getSupabase()
+  const { error } = await supabase.from('game_results').insert({
+    winner_name: null,
+    winner_superstar: superstarId,
+    loser_names: [],
+    win_type: 'title',
+    turns: 1,
+    player_count: 1,
+    game_mode: 'rumble',
+    belt_won: true,
+    belt_name: belt.name,
+    player_names: [],
+    player_superstars: [],
+  })
+  // supabase-js resolves with the error instead of throwing: without this the
+  // admin would see the old champion still in place and think it was saved.
+  if (error) throw new Error(error.message)
 }

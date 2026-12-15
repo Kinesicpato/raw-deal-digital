@@ -123,7 +123,7 @@ export function GamePage() {
             })()}
             {displayGame.beltId && displayGame.beltChampionId && (
               <span className="stat-chip">
-                {displayGame.beltDefending ? '🛡 Defensa de título' : 'Cinturón en juego'}
+                {displayGame.beltDefending ? '🛡 Defensa de título' : 'Título en juego'}
               </span>
             )}
             {displayGame.gameMode === 'winner-takes-all' && (

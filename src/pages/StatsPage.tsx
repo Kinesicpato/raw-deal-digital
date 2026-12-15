@@ -12,6 +12,7 @@ import {
   getBeltOwners,
   deleteGameResult,
   insertGameResultManual,
+  setBeltHolder,
   deleteAllStats,
   type GameResult,
   type PlayerStats,
@@ -85,6 +86,9 @@ export function StatsPage() {
   const [showAddForm, setShowAddForm] = useState(false)
   const [manual, setManual] = useState<ManualResult>(EMPTY_RESULT)
   const [saving, setSaving] = useState(false)
+  /** Belt id whose new champion is being written, so the row can't be double-sent. */
+  const [savingTitle, setSavingTitle] = useState<string | null>(null)
+  const [titleError, setTitleError] = useState<string | null>(null)
 
   const reload = useCallback(() => {
     setLoading(true)
@@ -177,6 +181,21 @@ export function StatsPage() {
     reload()
   }
 
+  /** Admin: moves a title (belt or the King of the Ring crown) to a superstar. */
+  async function handleSetHolder(belt: BeltDef, superstarId: string) {
+    if (!superstarId || superstarId === beltOwners[belt.id]) return
+    setSavingTitle(belt.id)
+    setTitleError(null)
+    try {
+      await setBeltHolder(belt, superstarId)
+      reload()
+    } catch (err) {
+      setTitleError(`No pude guardar ${belt.name}: ${(err as Error)?.message ?? err}`)
+    } finally {
+      setSavingTitle(null)
+    }
+  }
+
   return (
     <div className="page">
       <AppBanner
@@ -214,6 +233,54 @@ export function StatsPage() {
           </div>
         ) : (
           <>
+            {/* ─── ADMIN: QUIÉN LLEVA CADA TÍTULO ─── */}
+            {admin && (
+              <div className="card" style={{ marginBottom: 10, padding: '10px 14px' }}>
+                <div style={{ fontWeight: 600, marginBottom: 2 }}>Títulos</div>
+                <div className="muted" style={{ fontSize: 12, marginBottom: 8 }}>
+                  Elegí quién lleva cada título ahora. Se guarda como un cambio de título y queda en el historial.
+                </div>
+                {BELTS.map((b) => {
+                  const owner = beltOwners[b.id] ?? null
+                  const busy = savingTitle === b.id
+                  return (
+                    <div
+                      key={b.id}
+                      className="row"
+                      style={{ gap: 8, alignItems: 'center', padding: '5px 0', borderBottom: '1px solid var(--border, #222)' }}
+                    >
+                      <img
+                        src={b.image}
+                        alt={b.name}
+                        style={{ height: 26, width: 56, objectFit: 'contain', flexShrink: 0 }}
+                      />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 600 }}>{b.name}</div>
+                        <div className="muted" style={{ fontSize: 11 }}>
+                          {owner ? `Campeón: ${superstarsName(owner)}` : 'Sin campeón'}
+                        </div>
+                      </div>
+                      <select
+                        value={owner ?? ''}
+                        disabled={busy}
+                        onChange={(e) => handleSetHolder(b, e.target.value)}
+                        style={{ maxWidth: 170, fontSize: 12 }}
+                      >
+                        {/* Sin campeón solo como estado inicial: el cambio se hace hacia una superestrella. */}
+                        {!owner && <option value="">{busy ? 'Guardando…' : 'Sin campeón'}</option>}
+                        {SUPERSTARS.map((s) => (
+                          <option key={s.id} value={s.id}>{s.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )
+                })}
+                {titleError && (
+                  <div style={{ color: 'var(--red-bright, #f44336)', fontSize: 12, marginTop: 6 }}>{titleError}</div>
+                )}
+              </div>
+            )}
+
             {/* ─── TAB: HISTORIAL ─── */}
             {tab === 'history' && (
               <>
@@ -340,24 +407,33 @@ export function StatsPage() {
                       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontWeight: 600, fontSize: 14 }}>
-                            {r.winner_name
-                              ? `${r.winner_name} (${superstarsName(r.winner_superstar)})`
-                              : 'Empate'}
+                            {r.win_type === 'title'
+                              ? `👑 ${superstarsName(r.winner_superstar)} se lleva ${r.belt_name ?? 'el título'}`
+                              : r.winner_name
+                                ? `${r.winner_name} (${superstarsName(r.winner_superstar)})`
+                                : 'Empate'}
                           </div>
                           <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-                            vs {r.loser_names.length > 0 ? r.loser_names.join(', ') : '—'}
+                            {r.win_type === 'title'
+                              ? 'Cambio de título'
+                              : `vs ${r.loser_names.length > 0 ? r.loser_names.join(', ') : '—'}`}
                           </div>
                         </div>
                         <div style={{ textAlign: 'right', flexShrink: 0, marginLeft: 10 }}>
                           <div style={{ fontSize: 12, fontWeight: 600 }}>
+                            {r.win_type === 'title' && 'Campeón nuevo'}
                             {r.win_type === 'pin' && 'Pinfall'}
                             {r.win_type === 'countout' && 'Count Out'}
                             {r.win_type === 'draw' && 'Empate'}
                           </div>
                           <div className="muted" style={{ fontSize: 11 }}>
-                            {r.turns} turnos · {r.player_count}J
-                            {r.player_count > 2 && ` · ${r.game_mode === 'rumble' ? 'Rumble' : 'Winner Takes All'}`}
-                            {r.belt_won && ` · 🏆 ${r.belt_name}${r.belt_defending ? ' · 🛡 defensa' : ''}`}
+                            {r.win_type !== 'title' && (
+                              <>
+                                {r.turns} turnos · {r.player_count}J
+                                {r.player_count > 2 && ` · ${r.game_mode === 'rumble' ? 'Rumble' : 'Winner Takes All'}`}
+                                {r.belt_won && ` · 🏆 ${r.belt_name}${r.belt_defending ? ' · 🛡 defensa' : ''}`}
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>
