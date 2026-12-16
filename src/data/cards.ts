@@ -4965,7 +4965,7 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'show-me-something',
     name: 'Show Me Something!',
     type: 'Action',
-    subtypes: ['Action'],
+    subtypes: ['Grapple'],
     traits: ['Throwback'],
     backlash: 'Mid-match',
     fortitude: 0,
