@@ -4996,7 +4996,7 @@ export const CHYNA_CARDS: CardDef[] = [
     fortitude: 0,
     damage: 0,
     backlash: 'Pre-match',
-    text: 'When this card is in your Ring area, before your Draw Segment, if your Fortitude Rating is greater than your opponent\'s Fortitude Rating, he overturns 1 card. When this card is in your Ring area, if your Fortitude Rating is less than your opponent's Fortitude Rating, you may remove it from the game to reverse any non Trademark Finisher maneuver played from his hand and end his turn. He may put 1 of his cards that has been removed from the game into his hand.',
+    text: 'When this card is in your Ring area, before your Draw Segment, if your Fortitude Rating is greater than your opponent\'s Fortitude Rating, he overturns 1 card. When this card is in your Ring area, if your Fortitude Rating is less than your opponent\'s Fortitude Rating, you may remove it from the game to reverse any non Trademark Finisher maneuver played from his hand and end his turn. He may put 1 of his cards that has been removed from the game into his hand.',
     notes: 'Valores F/D provisionales del OCR; verificar.',
     set: 'PDF',
   }),
