@@ -772,7 +772,7 @@ export const KURT_BACKLASH_CARDS: CardDef[] = [
   }),
   card({
     id: 'kurt-hold-on',
-    name: 'Hold On',
+    name: 'Hold On a Second Mister',
     type: 'Action',
     traits: ['Feud'],
     backlash: 'Pre-match',
@@ -4791,6 +4791,19 @@ export const CHYNA_CARDS: CardDef[] = [
     damage: 0,
     text: 'As an action, put 1 other card from your Ring area into your hand, put 1 card from your opponent\'s Ring area into his Ringside pile, and end your turn.',
     set: 'Kurt Angle',
+  }),
+  card({
+    id: 'would-you-please-shut-the-hell-up-ss3',
+    name: 'Would You Please...Shut the Hell Up!',
+    type: 'Action',
+    traits: ['Event', 'Unique'],
+    superstar: ['Jericho'],
+    fortitude: 0,
+    damage: 0,
+    backlash: 'Pre-match',
+    text: 'When this card is in your Ring area and you use Chris Jericho\'s Superstar ability, you may randomly choose the card(s) that your opponent is to discard',
+    notes: 'Valores F/D provisionales del OCR; verificar.',
+    set: 'PDF',
   }),
     ]
 
