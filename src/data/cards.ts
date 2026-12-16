@@ -4818,6 +4818,19 @@ export const CHYNA_CARDS: CardDef[] = [
     notes: 'Valores F/D provisionales del OCR; verificar.',
     set: 'PDF',
   }),
+  card({
+    id: 'vince-mcmahon-guest-ringside-announcer',
+    name: 'Vince McMahon, Guest Ringside Announcer',
+    type: 'Action',
+    traits: ['Event', 'Unique'],
+    superstar: ['Jericho'],
+    fortitude: 0,
+    damage: 0,
+    backlash: 'Pre-match',
+    text: 'Cannot be packed by Vince McMahon. Blank 1 Stipulation card in your opponent\'s Ring area.When this card is in your Ring area, as a Run-in, you may put it into your Ringside pile to completely reverse any Multi card and end your opponent\'s turn.',
+    notes: 'Valores F/D provisionales del OCR; verificar.',
+    set: 'PDF',
+  }),
     ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS].map((c) => applyVerifiedStats(c))
