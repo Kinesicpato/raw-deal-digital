@@ -4831,6 +4831,32 @@ export const CHYNA_CARDS: CardDef[] = [
     notes: 'Valores F/D provisionales del OCR; verificar.',
     set: 'PDF',
   }),
+  card({
+    id: 'im-better-than-you-tb-ss3',
+    name: 'I\'m Better Than You!',
+    type: 'Action',
+    traits: ['Feud', 'Unique'],
+    superstar: ['Jericho'],
+    fortitude: 0,
+    damage: 0,
+    backlash: 'Pre-match',
+    text: 'Pre-match Feud. Once during each of your turns, when you have fewer cards in your hand than your opponent, you may draw 1 card. Permanent',
+    notes: 'Valores F/D provisionales del OCR; verificar.',
+    set: 'PDF',
+  }),
+  card({
+    id: 'you-should-cover-your-eyes',
+    name: 'You Should Cover Your Eyes',
+    type: 'Action',
+    traits: ['Event', 'Unique'],
+    superstar: ['Jericho'],
+    fortitude: 0,
+    damage: 0,
+    backlash: 'Pre-match',
+    text: 'When your opponent is a Female Superstar, his Starting Hand Size is -3.',
+    notes: 'Valores F/D provisionales del OCR; verificar.',
+    set: 'PDF',
+  }),
     ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS].map((c) => applyVerifiedStats(c))
