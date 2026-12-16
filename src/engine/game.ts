@@ -206,8 +206,12 @@ export function newGame(cfg: NewGameConfig): GameState {
     drawCards(p, p.handSize ?? ss.handSize, getCard)
   })
 
-  // Skip the opening hand confirmation: start the match immediately.
-  startMatch(state)
+  // The opening-hand confirmation stays skipped: the match opens straight
+  // into the Pre-match phase, where every player — in start order — decides
+  // to play or pass on each of the five stages before the first turn.
+  state.phase = 'prematch'
+  state.prematchStage = 0
+  state._prematchActed = []
 
   return state
 }
@@ -315,7 +319,22 @@ export function playPrematchCard(state: GameState, playerIdx: number, cardId: st
 }
 
 export function passPrematch(state: GameState): void {
+  if (state.phase !== 'prematch') return
+  logPass(state, state.activeIndex, state.prematchStage)
   advancePrematch(state, state.activeIndex)
+}
+
+/**
+ * Summary line for a pass on a Pre-match stage: "Juan pasó la etapa Feud".
+ * Nothing is named beyond the stage itself — a pass reveals no card.
+ */
+function logPass(state: GameState, playerIdx: number, stage: number): void {
+  pushLogEntry(state, {
+    playerIdx,
+    kind: 'pass',
+    stage: PREMATCH_STAGES[stage] ?? 'Event',
+    turn: state.turnNumber,
+  })
 }
 
 function advancePrematch(state: GameState, actorIdx: number): void {

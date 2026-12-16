@@ -106,6 +106,18 @@ export function PlaySummary({
               )
             }
 
+            // A pass names no cards either: only the stage that was passed.
+            if (e.kind === 'pass') {
+              return (
+                <div key={e.id} className="ps-line ps-line-move">
+                  {turn}
+                  <span className="ps-text">
+                    <b>{who}</b> pasó la etapa {e.stage ?? 'de Pre-match'}
+                  </span>
+                </div>
+              )
+            }
+
             const card = e.cardId ? getCardSafe(e.cardId) : null
             return (
               <div key={e.id} className="ps-line">

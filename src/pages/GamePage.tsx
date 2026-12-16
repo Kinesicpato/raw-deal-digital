@@ -6,6 +6,7 @@ import { CardZoomPreview } from '../components/CardZoom'
 import { DecisionModal } from '../components/DecisionModal'
 import { PlayerToolsModal } from '../components/PlayerTools'
 import type { ManualZone } from '../engine/game'
+import { PREMATCH_STAGES, canPlayPrematchCard } from '../engine/game'
 import { computeFortitude } from '../engine/rules'
 import { CardTypeTabs, classifyCard, type CardClassFilter } from '../components/CardTypeTabs'
 import { AppBanner } from '../components/Branding'
@@ -130,7 +131,11 @@ export function GamePage() {
               <span className="stat-chip">Winner Takes All</span>
             )}
             <span className="stat-chip">Turno {displayGame.turnNumber}</span>
-            <span className="stat-chip">{phaseLabel[displayGame.phase] ?? displayGame.phase}</span>
+            <span className="stat-chip">
+              {displayGame.phase === 'prematch'
+                ? `Pre-match · Etapa ${Math.min(displayGame.prematchStage + 1, PREMATCH_STAGES.length)}/${PREMATCH_STAGES.length} · ${PREMATCH_STAGES[displayGame.prematchStage] ?? 'Event'}`
+                : (phaseLabel[displayGame.phase] ?? displayGame.phase)}
+            </span>
             {displayGame.phase !== 'gameover' && displayActive && (
               <span className="stat-chip">Juega {displayActive.name}</span>
             )}
@@ -163,6 +168,18 @@ export function GamePage() {
           </div>
 
           <RingZone game={displayGame} onCardClick={setDetail} onCardHover={setZoom} />
+
+          {displayGame.phase === 'prematch' && (
+            <PrematchZone
+              game={displayGame}
+              canAct={showHandControls}
+              onCardClick={(id) => {
+                setZoom(null)
+                setPlayConfirm({ id, zone: 'prematch' })
+              }}
+              onCardHover={setZoom}
+            />
+          )}
 
           {displayGame.resolution?.overturning && displayGame.pendingDecision?.type === 'overturnCards' && (
             <OverturnBanner game={displayGame} />
@@ -256,6 +273,7 @@ export function GamePage() {
 
 const phaseLabel: Record<string, string> = {
   opening: 'Elegí tu mano inicial',
+  prematch: 'Pre-match',
   start: 'Inicio de turno',
   draw: 'Draw Segment',
   main: 'Main Segment',
@@ -683,6 +701,73 @@ function RingZone({ game, onCardClick, onCardHover }: { game: GameState; onCardC
   )
 }
 
+/**
+ * Pre-match phase: one player at a time decides, stage by stage (Venue →
+ * Feud → Stipulation → Manager → Event), whether to put a Pre-match card
+ * from their Backlash into the Ring or to pass. The order walks every alive
+ * player once per stage, so it works the same for two players or more.
+ */
+function PrematchZone({
+  game,
+  canAct,
+  onCardClick,
+  onCardHover,
+}: {
+  game: GameState
+  canAct: boolean
+  onCardClick: (id: string) => void
+  onCardHover: (id: string | null) => void
+}) {
+  const actor = game.players[game.activeIndex]
+  const trait = PREMATCH_STAGES[game.prematchStage] ?? 'Event'
+  const pile = actor?.backlashPre ?? []
+
+  return (
+    <div className="card" style={{ marginBottom: 8 }}>
+      <div className="row" style={{ alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <span className="stat-chip" style={{ background: 'var(--gold)', color: '#221a05' }}>
+          Pre-match · Etapa {game.prematchStage + 1}/{PREMATCH_STAGES.length}
+        </span>
+        <span className="stat-chip">{trait}</span>
+        {actor && <span className="stat-chip">Le toca a {actor.name}</span>}
+        <div className="spacer" />
+        {canAct && (
+          <button className="primary" onClick={() => useAppStore.getState().passPrematchAction()}>
+            Pasar
+          </button>
+        )}
+      </div>
+      <div className="muted" style={{ fontSize: 12, margin: '6px 0' }}>
+        {canAct
+          ? `Jugá una carta ${trait} de tu pila Pre-match (máx. 5 Pre-match en tu Ring) o pasá: después le toca al siguiente jugador.`
+          : `Esperando que ${actor?.name ?? 'el otro jugador'} juegue o pase…`}
+      </div>
+      {canAct &&
+        (pile.length > 0 ? (
+          <div className="hand">
+            {pile.map((id, i) => {
+              // Illegal cards stay visible but say why they can't be played.
+              const reason = canPlayPrematchCard(game, game.activeIndex, id)
+              return (
+                <CardFace
+                  key={`${id}-${i}`}
+                  id={id}
+                  size="sm"
+                  playable={!reason}
+                  onClick={() => (reason ? useAppStore.getState().setLastError(reason) : onCardClick(id))}
+                  onMouseEnter={() => onCardHover(id)}
+                  onMouseLeave={() => onCardHover(null)}
+                />
+              )
+            })}
+          </div>
+        ) : (
+          <span className="muted">No te quedan cartas Pre-match: pasá la etapa.</span>
+        ))}
+    </div>
+  )
+}
+
 function HandZone({
   player,
   playerIdx,
@@ -724,9 +809,9 @@ function HandZone({
         <CardTypeTabs value={filter} onChange={setFilter} />
       </div>
       <div className="hand">
-        {shown.map((id) => (
+        {shown.map((id, i) => (
           <CardFace
-            key={id}
+            key={`${id}-${i}`}
             id={id}
             size="sm"
             playable
@@ -744,9 +829,9 @@ function HandZone({
         <>
           <div className="big-label">Mid-match (Backlash)</div>
           <div className="hand">
-            {player.backlashMid.map((id) => (
+            {player.backlashMid.map((id, i) => (
               <CardFace
-                key={id}
+                key={`${id}-${i}`}
                 id={id}
                 size="sm"
                 playable
@@ -765,9 +850,9 @@ function HandZone({
         <>
           <div className="big-label">Pre-match (Backlash)</div>
           <div className="hand">
-            {player.backlashPre.map((id) => (
+            {player.backlashPre.map((id, i) => (
               <CardFace
-                key={id}
+                key={`${id}-${i}`}
                 id={id}
                 size="sm"
                 playable

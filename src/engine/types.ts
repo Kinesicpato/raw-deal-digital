@@ -132,8 +132,8 @@ export interface PlayLogEntry {
    * a move happened — not what moved.
    */
   cardId?: string
-  /** How the card was played; `'move'` for a zone-to-zone movement. */
-  kind: PlayKind | 'move'
+  /** How the card was played; `'move'` for a zone-to-zone movement, `'pass'` for a passed Pre-match stage. */
+  kind: PlayKind | 'move' | 'pass'
   /** The card's own Fortitude box (absent on movement lines). */
   fortitude?: number
   /** The card's own Damage box (absent on movement lines). */
@@ -142,6 +142,8 @@ export interface PlayLogEntry {
   turn: number
   /** Set only on `kind: 'move'`: how many cards went from where to where. */
   move?: { count: number; from: ManualZone; to: ManualZone }
+  /** Set only on `kind: 'pass'`: which Pre-match stage was passed. */
+  stage?: string
 }
 
 export interface GameState {

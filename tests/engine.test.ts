@@ -5,8 +5,8 @@ import { buildClientView } from '../src/online/types'
 import {
   newGame,
   startMatch,
-  keepOpeningHand,
   playCard,
+  playPrematchCard,
   passPrematch,
   applyDecision,
   endTurn,
@@ -264,15 +264,63 @@ describe('win conditions', () => {
 })
 
 describe('pre-match phase', () => {
-  it('passes through stages and starts the match', () => {
+  it('opens the match in the Pre-match and runs every player through each stage', () => {
     const g = make2p([], [])
-    expect(g.phase).toBe('opening')
-    // Both players confirm their opening hand.
-    keepOpeningHand(g, g.activeIndex)
-    keepOpeningHand(g, g.activeIndex)
     expect(g.phase).toBe('prematch')
+    expect(g.prematchStage).toBe(0)
+    // 2 players × 5 stages = one pass each until the match starts.
     for (let i = 0; i < 10; i++) passPrematch(g)
     expect(g.phase).not.toBe('prematch')
+  })
+
+  it('gives every player one action per stage, in start order, with 3 players', () => {
+    const cfg: NewGameConfig = {
+      players: [
+        { name: 'A', superstarId: 'kurt-angle', arsenal: [], backlashPre: [], backlashMid: [] },
+        { name: 'B', superstarId: 'mankind', arsenal: [], backlashPre: [], backlashMid: [] },
+        { name: 'C', superstarId: 'kane', arsenal: [], backlashPre: [], backlashMid: [] },
+      ],
+    }
+    const g = newGame(cfg)
+    expect(g.phase).toBe('prematch')
+    const order: number[] = []
+    for (let stage = 0; stage < 5; stage++) {
+      const seen: number[] = []
+      while (g.prematchStage === stage && g.phase === 'prematch') {
+        seen.push(g.activeIndex)
+        passPrematch(g)
+      }
+      expect(seen).toHaveLength(3)
+      expect(new Set(seen).size).toBe(3)
+      order.push(...seen)
+    }
+    expect(g.phase).not.toBe('prematch')
+    // Each stage starts with whoever follows the player that closed the last one.
+    expect(order[3]).toBe((order[2]! + 1) % 3)
+  })
+
+  it('only accepts the current stage trait and logs the play and the pass', () => {
+    const g = make2p([], [])
+    const idx = g.activeIndex
+    g.players[idx]!.backlashPre = ['kurt-hold-on'] // Pre-match Feud
+    // Stage 1 is Venue: a Feud card is refused and nothing moves.
+    expect(playPrematchCard(g, idx, 'kurt-hold-on')).toContain('Venue')
+    expect(g.prematchStage).toBe(0)
+    // On the Feud stage it goes to the Ring and the next player acts.
+    g.prematchStage = 1
+    expect(playPrematchCard(g, idx, 'kurt-hold-on')).toBeNull()
+    expect(g.players[idx]!.ring).toContain('kurt-hold-on')
+    expect(g.players[idx]!.backlashPre).not.toContain('kurt-hold-on')
+    expect(g.activeIndex).toBe(1 - idx)
+    const played = g.playLog![g.playLog!.length - 1]!
+    expect(played.kind).toBe('prematch')
+    expect(played.cardId).toBe('kurt-hold-on')
+    // A pass is its own summary line and names no card.
+    passPrematch(g)
+    const passed = g.playLog![g.playLog!.length - 1]!
+    expect(passed.kind).toBe('pass')
+    expect(passed.cardId).toBeUndefined()
+    expect(passed.stage).toBe('Feud')
   })
 })
 

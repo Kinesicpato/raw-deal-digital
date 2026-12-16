@@ -5,6 +5,8 @@ import { getCard, getSuperstar } from '../data/cards'
 import {
   newGame,
   playCard,
+  playPrematchCard,
+  passPrematch,
   endTurn,
   activateRingCard,
   applyDecision,
@@ -105,6 +107,10 @@ interface AppState {
 
   startGame: (cfg: NewGameConfig) => boolean
   playCardAction: (cardId: string, source?: 'hand' | 'midmatch' | 'prematch') => void
+  /** Pre-match phase: put a Pre-match card from your Backlash into the Ring. */
+  playPrematchAction: (cardId: string) => void
+  /** Pre-match phase: pass on the current stage (the next player then acts). */
+  passPrematchAction: () => void
   endTurnAction: () => void
   activateRingAction: (cardId: string) => void
   resolvePending: (payload: unknown) => void
@@ -254,6 +260,13 @@ export const useAppStore = create<AppState>()(
         },
 
         playCardAction: (cardId, source = 'hand') => {
+          // During the Pre-match phase a card from the Pre-match pile is its
+          // own action (not a Main Segment play), so it goes through the
+          // Pre-match rules — on the wire it is a `playPrematchAction`.
+          if (source === 'prematch' && get().game?.phase === 'prematch') {
+            get().playPrematchAction(cardId)
+            return
+          }
           if (route('playCardAction', [cardId, source])) return
           const s = get()
           if (!s.game) return
@@ -262,6 +275,26 @@ export const useAppStore = create<AppState>()(
             set({ lastError: err })
             return
           }
+          refreshGame(set, get)
+        },
+
+        playPrematchAction: (cardId) => {
+          if (route('playPrematchAction', [cardId])) return
+          const s = get()
+          if (!s.game) return
+          const err = playPrematchCard(s.game, s.game.activeIndex, cardId)
+          if (err) {
+            set({ lastError: err })
+            return
+          }
+          refreshGame(set, get)
+        },
+
+        passPrematchAction: () => {
+          if (route('passPrematchAction', [])) return
+          const s = get()
+          if (!s.game) return
+          passPrematch(s.game)
           refreshGame(set, get)
         },
 
