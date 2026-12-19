@@ -1535,7 +1535,7 @@ export const HHH_CARDS: CardDef[] = [
   }),
   card({
     id: 'hhh-shyster-interferes',
-    name: 'Shyster Interferes',
+    name: 'Chyna Interferes',
     type: 'Reversal',
     traits: ['Special'],
     fortitude: 0,
@@ -1622,7 +1622,7 @@ export const HHH_CARDS: CardDef[] = [
   }),
   card({
     id: 'hhh-the-games-keeper',
-    name: "The Game's Keeper",
+    name: "The Game\'s Sleeper",
     type: 'Maneuver',
     subtypes: ['Grapple'],
     fortitude: 0,
