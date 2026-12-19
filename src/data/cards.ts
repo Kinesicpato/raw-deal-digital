@@ -5190,7 +5190,7 @@ export const CHYNA_CARDS: CardDef[] = [
     traits: [],
     fortitude: 0,
     damage: 2,
-    reverses: { maneuverTypes: ['Action'] },
+    reverses: { maneuverTypes: ['High Risk'] },
     effect: [{ kind: 'searchArsenalToHand', filter: 'any', amount: 1 }],
     text: 'As an action, this card is -2D, discard this card and search your Arsenal for 1 Volley card, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. As a reversal, if you randomly remove # cards in your Ringside pile from the game, where # is equal to the Fortitude of the Action card played by your opponent, reverse that card and end his turn. During your next turn the only cards you can play are Maneuver cards from your hand.',
     notes: '"End turn" del modo acción se aplica.',
