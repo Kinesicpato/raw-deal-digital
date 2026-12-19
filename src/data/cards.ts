@@ -5182,6 +5182,20 @@ export const CHYNA_CARDS: CardDef[] = [
     notes: 'Valores F/D provisionales del OCR; verificar.',
     set: 'PDF',
   }),
+   card({
+    id: 'volley-this',
+    name: 'Volley This!',
+    type: 'Hybrid',
+    extraTypes: ['Action'],
+    traits: [],
+    fortitude: 0,
+    damage: 2,
+    reverses: { maneuverTypes: ['Action'] },
+    effect: [{ kind: 'searchArsenalToHand', filter: 'any', amount: 1 }],
+    text: 'As an action, this card is -2D, discard this card and search your Arsenal for 1 Volley card, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. As a reversal, if you randomly remove # cards in your Ringside pile from the game, where # is equal to the Fortitude of the Action card played by your opponent, reverse that card and end his turn. During your next turn the only cards you can play are Maneuver cards from your hand.',
+    notes: '"End turn" del modo acción se aplica.',
+    set: 'Unforgiven',
+  }),
     ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS].map((c) => applyVerifiedStats(c))
