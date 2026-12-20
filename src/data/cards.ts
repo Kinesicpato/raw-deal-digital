@@ -5083,7 +5083,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Divas Overload',
   }),
   card({
-    id: 'managed-by-stephanie-mcmahon-helmsley',
+    id: 'managed-by-stephanie-mcmahon-helmsley-summerslam',
     name: 'Managed by Stephanie McMahon-Helmsley',
     type: 'Action',
     traits: ['Manager', 'Universally Unique'],
@@ -5095,7 +5095,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'SummerSlam',
   }),
   card({
-    id: 'managed-by-theodore-long',
+    id: 'managed-by-theodore-long-ss3',
     name: 'Managed by Theodore Long',
     type: 'Action',
     traits: ['Manager', 'Universally Unique', 'Ace'],
@@ -5143,7 +5143,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Backlash',
   }),
   card({
-    id: 'managed-by-terri-runnels',
+    id: 'managed-by-terri-runnels-summerslam',
     name: 'Managed by Terri Runnels',
     type: 'Action',
     traits: ['Manager', 'Heel', 'Universally Unique'],
@@ -5167,7 +5167,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Backlash',
   }),
   card({
-    id: 'managed-by-william-regal',
+    id: 'managed-by-william-regal-nm',
     name: 'Managed by William Regal',
     type: 'Action',
     traits: ['Manager', 'Universally Unique'],
