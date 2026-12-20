@@ -5119,8 +5119,8 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Survivor Series 3',
   }),
   card({
-    id: 'jr-style-clubberin',
-    name: "J.R. Style Clubberin'",
+    id: 'jr-style-clubberin-summerslam-mp',
+    name: "J.R. Style Clubberin",
     type: 'Action',
     traits: ['Event'],
     backlash: 'Pre-match',
