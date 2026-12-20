@@ -4839,7 +4839,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Lethal Library',
   }),
   card({
-    id: 'im-better-than-you',
+    id: 'im-better-than-you-tb-ss3',
     name: "I'm Better Than You!",
     type: 'Action',
     traits: ['Feud', 'Throwback', 'Unique', 'Permanent'],
@@ -4890,7 +4890,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Armageddon',
   }),
   card({
-    id: 'backed-by-mr-mcmahon',
+    id: 'backed-by-mr-mcmahon-tb-ss3',
     name: 'Backed by Mr. McMahon',
     type: 'Action',
     traits: ['Event', 'Heel', 'Throwback', 'Unique'],
@@ -4902,7 +4902,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Survivor Series 3',
   }),
   card({
-    id: 'managed-by-vince-mcmahon',
+    id: 'managed-by-vince-mcmahon-tb',
     name: 'Managed by Vince McMahon',
     type: 'Action',
     traits: ['Manager', 'Universally Unique'],
