@@ -4852,7 +4852,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Survivor Series 3',
   }),
   card({
-    id: 'would-you-please-shut-the-hell-up',
+    id: 'would-you-please-shut-the-hell-up-ss3',
     name: 'Would You Please…Shut the Hell Up!',
     type: 'Action',
     traits: ['Event', 'Active'],
