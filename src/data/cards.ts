@@ -1571,7 +1571,7 @@ export const HHH_CARDS: CardDef[] = [
     type: 'Maneuver',
     subtypes: ['Strike'],
     fortitude: 0,
-    damage: 15,
+    damage: 0,
     text: 'Strike. When successfully played, your opponent discards 1 card.',
     notes: 'OCR: Ive Got Two Words for Yal / Fortitude / 15. Valores F/D provisionales.',
     set: 'PDF',
@@ -1771,7 +1771,7 @@ export const HHH_CARDS: CardDef[] = [
     backlash: 'Mid-match',
     fortitude: 0,
     damage: 0,
-    text: 'Mid-match Grapple. When successfully played, your opponent discards 1 card.',
+    text: 'This card is -10F when played by Triple H. When this card is in your Ring area, during your turn you may put this card into your Ringside pile and then put 1 Maneuver card from your Ringside pile into your hand. When this card is in your Ringside pile, during your turn you may discard 3 cards and then put this card into your Backlash deck',
     notes: 'OCR: ABeating YouillNeverForget / Mid-match / Heel. Valores F/D provisionales.',
     set: 'PDF',
   }),
@@ -4839,7 +4839,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Lethal Library',
   }),
   card({
-    id: 'im-better-than-you',
+    id: 'im-better-than-you-tb-ss3',
     name: "I'm Better Than You!",
     type: 'Action',
     traits: ['Feud', 'Throwback', 'Unique', 'Permanent'],
@@ -4852,7 +4852,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Survivor Series 3',
   }),
   card({
-    id: 'would-you-please-shut-the-hell-up',
+    id: 'would-you-please-shut-the-hell-up-ss3',
     name: 'Would You Please…Shut the Hell Up!',
     type: 'Action',
     traits: ['Event', 'Active'],
@@ -4890,7 +4890,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Armageddon',
   }),
   card({
-    id: 'backed-by-mr-mcmahon',
+    id: 'backed-by-mr-mcmahon-tb-ss3',
     name: 'Backed by Mr. McMahon',
     type: 'Action',
     traits: ['Event', 'Heel', 'Throwback', 'Unique'],
@@ -4902,7 +4902,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Survivor Series 3',
   }),
   card({
-    id: 'managed-by-vince-mcmahon',
+    id: 'managed-by-vince-mcmahon-tb',
     name: 'Managed by Vince McMahon',
     type: 'Action',
     traits: ['Manager', 'Universally Unique'],
@@ -4985,7 +4985,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Velocity',
   }),
   card({
-    id: 'inferno-match',
+    id: 'inferno-match-tb',
     name: 'Inferno Match',
     type: 'Action',
     traits: ['Stipulation', 'Throwback', 'Unique', 'Permanent'],
@@ -5083,7 +5083,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Divas Overload',
   }),
   card({
-    id: 'managed-by-stephanie-mcmahon-helmsley',
+    id: 'managed-by-stephanie-mcmahon-helmsley-summerslam',
     name: 'Managed by Stephanie McMahon-Helmsley',
     type: 'Action',
     traits: ['Manager', 'Universally Unique'],
@@ -5095,7 +5095,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'SummerSlam',
   }),
   card({
-    id: 'managed-by-theodore-long',
+    id: 'managed-by-theodore-long-ss3',
     name: 'Managed by Theodore Long',
     type: 'Action',
     traits: ['Manager', 'Universally Unique', 'Ace'],
@@ -5119,8 +5119,8 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Survivor Series 3',
   }),
   card({
-    id: 'jr-style-clubberin',
-    name: "J.R. Style Clubberin'",
+    id: 'jr-style-clubberin-summerslam-mp',
+    name: "J.R. Style Clubberin",
     type: 'Action',
     traits: ['Event'],
     backlash: 'Pre-match',
@@ -5143,7 +5143,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Backlash',
   }),
   card({
-    id: 'managed-by-terri-runnels',
+    id: 'managed-by-terri-runnels-summerslam',
     name: 'Managed by Terri Runnels',
     type: 'Action',
     traits: ['Manager', 'Heel', 'Universally Unique'],
@@ -5167,7 +5167,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Backlash',
   }),
   card({
-    id: 'managed-by-william-regal',
+    id: 'managed-by-william-regal-nm',
     name: 'Managed by William Regal',
     type: 'Action',
     traits: ['Manager', 'Universally Unique'],
