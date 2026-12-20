@@ -4,6 +4,7 @@ import { SUPERSTARS } from '../data/cards'
 import { buildDefaultDeck } from '../data/defaultDeck'
 import { AppBanner } from '../components/Branding'
 import { CardFace } from '../components/CardView'
+import { PrematchPrompt } from '../components/PrematchPrompt'
 import type { NewGameConfig } from '../engine/game'
 
 interface PlayerSlot {
@@ -21,6 +22,7 @@ export function SetupPage() {
   const startGame = useAppStore((s) => s.startGame)
 
   const [count, setCount] = useState(2)
+  const [pendingCfg, setPendingCfg] = useState<NewGameConfig | null>(null)
   const [slots, setSlots] = useState<PlayerSlot[]>(
     defaultNames.map((name) => ({
       name,
@@ -78,7 +80,14 @@ export function SetupPage() {
         }
       }),
     }
-    if (startGame(cfg)) setView('game')
+    setPendingCfg(cfg)
+  }
+
+  // The starter answers the Pre-match question; only then does the match begin.
+  const begin = (skipPrematch: boolean) => {
+    const cfg = pendingCfg
+    setPendingCfg(null)
+    if (cfg && startGame({ ...cfg, skipPrematch })) setView('game')
   }
 
   return (
@@ -169,6 +178,13 @@ export function SetupPage() {
         </button>
         {!allSuperstarsChosen && <span className="muted">Todos los jugadores deben elegir su Superestrella.</span>}
       </div>
+
+      {pendingCfg && (
+        <PrematchPrompt
+          onCancel={() => setPendingCfg(null)}
+          onChoose={begin}
+        />
+      )}
     </div>
   )
 }

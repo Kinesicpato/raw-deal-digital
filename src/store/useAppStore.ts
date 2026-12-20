@@ -146,7 +146,7 @@ interface AppState {
   setBeltId: (beltId: string | null) => void
   setBeltOwners: (owners: Record<string, string>) => void
   answerBeltDefense: (defending: boolean) => void
-  startOnlineGame: () => void
+  startOnlineGame: (skipPrematch?: boolean) => void
   applyRemoteState: (game: GameState) => void
   /** Host: admit a client that asked to join (creates the seat if needed). */
   approveJoin: (senderId: string) => void
@@ -782,7 +782,7 @@ export const useAppStore = create<AppState>()(
           }
         },
 
-        startOnlineGame: () => {
+        startOnlineGame: (skipPrematch) => {
           const st = get()
           if (st.online.role !== 'host' || !st.online.roster.length) return
           const players = st.online.roster
@@ -821,6 +821,7 @@ export const useAppStore = create<AppState>()(
             beltId: st.online.beltId ?? null,
             beltChampionId: owner,
             beltDefending: owner ? st.online.beltDefending : null,
+            skipPrematch,
           }
           const game = newGame(cfg)
           hostSetGameStarted(true)

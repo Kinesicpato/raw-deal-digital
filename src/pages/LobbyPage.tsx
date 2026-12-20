@@ -7,6 +7,7 @@ import { AppBanner } from '../components/Branding'
 import { CardFace } from '../components/CardView'
 import { Toast } from '../components/Toast'
 import { JoinRequestsPanel } from '../components/JoinRequestsPanel'
+import { PrematchPrompt } from '../components/PrematchPrompt'
 import type { GameMode } from '../online/types'
 
 function starName(id: string): string {
@@ -27,6 +28,9 @@ export function LobbyPage() {
   const [code, setCode] = useState('')
   const [gameMode, setGameMode] = useState<GameMode>('rumble')
   const [ownersLoaded, setOwnersLoaded] = useState(false)
+  // The room creator is asked whether to play the Pre-match phase before the
+  // match starts (only shown when they press "Comenzar partida").
+  const [askPrematch, setAskPrematch] = useState(false)
 
   useEffect(() => {
     getBeltOwners()
@@ -479,7 +483,7 @@ export function LobbyPage() {
               className="primary"
               style={{ fontSize: 16, padding: '10px 22px' }}
               disabled={!canStart}
-              onClick={() => store.startOnlineGame()}
+              onClick={() => setAskPrematch(true)}
             >
               Comenzar partida
             </button>
@@ -495,6 +499,16 @@ export function LobbyPage() {
               </span>
             )}
           </div>
+        )}
+
+        {askPrematch && online.role === 'host' && (
+          <PrematchPrompt
+            onCancel={() => setAskPrematch(false)}
+            onChoose={(skipPrematch) => {
+              setAskPrematch(false)
+              store.startOnlineGame(skipPrematch)
+            }}
+          />
         )}
       </div>
 

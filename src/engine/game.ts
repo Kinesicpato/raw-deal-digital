@@ -112,6 +112,11 @@ export interface NewGameConfig {
   beltId?: string | null
   beltDefending?: boolean | null
   beltChampionId?: string | null
+  /**
+   * The starter declined the Pre-match phase: hands are dealt as usual and
+   * the match opens directly on the first turn's Draw Segment.
+   */
+  skipPrematch?: boolean
 }
 
 /**
@@ -209,9 +214,18 @@ export function newGame(cfg: NewGameConfig): GameState {
   // The opening-hand confirmation stays skipped: the match opens straight
   // into the Pre-match phase, where every player — in start order — decides
   // to play or pass on each of the five stages before the first turn.
-  state.phase = 'prematch'
-  state.prematchStage = 0
-  state._prematchActed = []
+  //
+  // Whoever starts the match can decline the Pre-match (skipPrematch): the
+  // opening hand is already dealt, so the match then opens straight on the
+  // first turn's Draw Segment — exactly the state a finished Pre-match
+  // hands over to startMatch().
+  if (cfg.skipPrematch) {
+    startMatch(state)
+  } else {
+    state.phase = 'prematch'
+    state.prematchStage = 0
+    state._prematchActed = []
+  }
 
   return state
 }
