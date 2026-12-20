@@ -1571,7 +1571,7 @@ export const HHH_CARDS: CardDef[] = [
     type: 'Maneuver',
     subtypes: ['Strike'],
     fortitude: 0,
-    damage: 15,
+    damage: 0,
     text: 'Strike. When successfully played, your opponent discards 1 card.',
     notes: 'OCR: Ive Got Two Words for Yal / Fortitude / 15. Valores F/D provisionales.',
     set: 'PDF',
