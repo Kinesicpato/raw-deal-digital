@@ -4985,7 +4985,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     set: 'Velocity',
   }),
   card({
-    id: 'inferno-match',
+    id: 'inferno-match-tb',
     name: 'Inferno Match',
     type: 'Action',
     traits: ['Stipulation', 'Throwback', 'Unique', 'Permanent'],
