@@ -772,7 +772,7 @@ export const KURT_BACKLASH_CARDS: CardDef[] = [
   }),
   card({
     id: 'kurt-hold-on',
-    name: 'Hold On',
+    name: 'Hold On a Second Mister',
     type: 'Action',
     traits: ['Feud'],
     backlash: 'Pre-match',
@@ -1535,7 +1535,7 @@ export const HHH_CARDS: CardDef[] = [
   }),
   card({
     id: 'hhh-shyster-interferes',
-    name: 'Shyster Interferes',
+    name: 'Chyna Interferes',
     type: 'Reversal',
     traits: ['Special'],
     fortitude: 0,
@@ -1622,7 +1622,7 @@ export const HHH_CARDS: CardDef[] = [
   }),
   card({
     id: 'hhh-the-games-keeper',
-    name: "The Game's Keeper",
+    name: "The Game's Sleeper",
     type: 'Maneuver',
     subtypes: ['Grapple'],
     fortitude: 0,
@@ -4791,6 +4791,20 @@ export const CHYNA_CARDS: CardDef[] = [
     damage: 0,
     text: 'As an action, put 1 other card from your Ring area into your hand, put 1 card from your opponent\'s Ring area into his Ringside pile, and end your turn.',
     set: 'Kurt Angle',
+  }),
+   card({
+    id: 'volley-this',
+    name: 'Volley This!',
+    type: 'Hybrid',
+    extraTypes: ['Action'],
+    traits: [],
+    fortitude: 0,
+    damage: 2,
+    reverses: { maneuverTypes: ['High Risk'] },
+    effect: [{ kind: 'searchArsenalToHand', filter: 'any', amount: 1 }],
+    text: 'As an action, this card is -2D, discard this card and search your Arsenal for 1 Volley card, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. As a reversal, if you randomly remove # cards in your Ringside pile from the game, where # is equal to the Fortitude of the Action card played by your opponent, reverse that card and end his turn. During your next turn the only cards you can play are Maneuver cards from your hand.',
+    notes: '"End turn" del modo acción se aplica.',
+    set: 'Unforgiven',
   }),
     ]
 
