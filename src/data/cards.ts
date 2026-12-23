@@ -5325,6 +5325,19 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Action. Draw 1 card, look at your opponent's hand, and your next maneuver played this turn is +6D.",
     set: "Survivor Series 3",
   }),
+  card({
+    id: "get-ready-your-candy-a-is-next",
+    name: "Get Ready...Your Candy A%$ is Next!",
+    type: "Action",
+    subtypes: [],
+    traits: ["Throwback", "Unique"],
+    superstar: ["the-rock"],
+    fortitude: 8,
+    damage: 0,
+    copiesLimit: 1,
+    text: "Action. Draw 1 card. Your next card played this turn can only be reversed from your opponent's Arsenal.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
