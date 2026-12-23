@@ -5234,6 +5234,16 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     damage: 0,
     text: "Action. Search your Arsenal for up to 3 cards and reveal them to your opponent. He chooses 1 card. Put that card into your hand, and the rest into your Ringside pile. This card can not be reversed if played by The Rock.",
   }),
+  card({
+    id: "watching-my-back",
+    name: "Watching My Back",
+    type: "Action",
+    subtypes: [],
+    traits: [],
+    fortitude: 20,
+    damage: 0,
+    text: "Action. You may look at your opponent's Backlash deck. Select any 1 card and place it in his Ringside pile. Then select any 1 card in your Backlash deck and place it in your Ringside pile.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
