@@ -5298,6 +5298,20 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     reverses: { maneuverTypes: ["Grapple"] },
     text: "Action / Reversal: Grapple. As an action, search your Arsenal for 1 card, put it into your hand, and shuffle your Arsenal. As a reversal, this card is -10F, reverse any Grapple maneuver and end your opponent's turn. When this card is in your Ring area, during your turn you may overturn 3 cards and discard 3 cards, put this card into your hand, and then end your turn. When the card titled Evolution is a Mystery is in your Ring area, instead overturn 1 and discard 1.",
   }),
+  card({
+    id: "it-doesnt-matter-what-your-name-is",
+    name: "It Doesn't Matter What Your Name Is!",
+    type: "Action",
+    subtypes: [],
+    traits: ["Unique", "Survivor Series"],
+    brand: "SmackDown",
+    superstar: ["the-rock"],
+    fortitude: 6,
+    damage: 0,
+    copiesLimit: 1,
+    text: "Action. Draw up to 2 cards. If your opponent has a Superstar Value of 2 or less, you may draw up to an additional 3 cards.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
