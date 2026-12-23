@@ -5224,6 +5224,16 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Reversal: Action: Face. When played from your hand, reverse any Action card if it is not the first action played this turn and end your opponent's turn. Your opponent reveals his hand and discards all Action cards. When successfully played by The Rock, draw 1 card.",
     set: "Survivor Series 2",
   }),
+  card({
+    id: "do-you-like-pie",
+    name: "Do You Like Pie?",
+    type: "Action",
+    subtypes: [],
+    traits: [],
+    fortitude: 11,
+    damage: 0,
+    text: "Action. Search your Arsenal for up to 3 cards and reveal them to your opponent. He chooses 1 card. Put that card into your hand, and the rest into your Ringside pile. This card can not be reversed if played by The Rock.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
