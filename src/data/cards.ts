@@ -5189,6 +5189,17 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     notes: 'Búsqueda de 3 cartas y elección del oponente al final del Pre-match no automatizadas; requisito de Superstar Value solo en notas.',
     set: 'Armageddon',
   }),
+  card({
+    id: "sharpshooter",
+    name: "Sharpshooter",
+    type: "Maneuver",
+    subtypes: ["Submission"],
+    traits: ["Survivor Series"],
+    fortitude: 16,
+    damage: 8,
+    text: "Submission. When played by The Rock, this card is -2F. When successfully played, search your Arsenal for the card titled Maintain Hold, reveal it to your opponent, put it into your hand, shuffle your Arsenal, and you may put 1 card from your opponent's Ring area into his Ringside pile. When successfully played by The Rock, you may draw 1 card.",
+    set: "Survivor Series 2",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
