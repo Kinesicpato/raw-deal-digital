@@ -5381,6 +5381,21 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Mid-match Action. Can only be played after a successfully played card or if you reversed a card to end your opponent's last turn and this is your first card played this turn. Your opponent cannot play Reversal cards from his hand for the rest of the turn. When this card is in your Ring area, before your Draw Segment, you may overturn 1 card and then put this card into your Backlash deck.",
     set: "Survivor Series 3",
   }),
+  card({
+    id: "the-peoples-kip-up",
+    name: "The People's Kip-up",
+    type: "Reversal",
+    subtypes: [],
+    traits: ["Special", "Unique"],
+    brand: "SmackDown",
+    superstar: ["the-rock"],
+    backlash: "Mid-match",
+    fortitude: 0,
+    damage: 0,
+    copiesLimit: 1,
+    reverses: { maneuverTypes: ["*"], cardKinds: ["Action", "Unique", "Heat", "Multi", "Chain"] },
+    text: "Mid-match Reversal: Special. Reverse any card played after a 5D or greater maneuver and end your opponent's turn. The first card you play on your next turn cannot be reversed. When this card is in your Ring area, your cards titled Patented Rock Footstomp are -5F.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
