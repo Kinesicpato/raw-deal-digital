@@ -5257,6 +5257,20 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     copiesLimit: 1,
     text: "Mid-match Action. Cannot be reversed when played by The Rock or The People's Champ. Search your Arsenal for up to 2 non-unique Maneuver or Action cards with the Smackdown logo, reveal them to your opponent, put them into your hand, and shuffle your Arsenal.",
   }),
+  card({
+    id: "take-that-move-shine-it-up-real-nice-turn-that-sumb-tch-sideways-and-s",
+    name: "Take That Move, Shine It Up Real Nice, Turn That Sumb*tch Sideways, and Stick It Straight Up Your Roody Poo Candy A%$!",
+    type: "Reversal",
+    subtypes: [],
+    traits: ["Special", "Unique"],
+    superstar: ["the-rock"],
+    fortitude: 4,
+    damage: 0,
+    copiesLimit: 1,
+    reverses: { maneuverTypes: ["Strike", "Grapple", "Submission"] },
+    text: "Reversal: Special. Reverse any Strike, Grapple, or Submission maneuver and end your opponent's turn. Shuffle up to 5 cards from your Ringside pile into your Arsenal.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
