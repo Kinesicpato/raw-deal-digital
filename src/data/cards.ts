@@ -5396,6 +5396,20 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     reverses: { maneuverTypes: ["*"], cardKinds: ["Action", "Unique", "Heat", "Multi", "Chain"] },
     text: "Mid-match Reversal: Special. Reverse any card played after a 5D or greater maneuver and end your opponent's turn. The first card you play on your next turn cannot be reversed. When this card is in your Ring area, your cards titled Patented Rock Footstomp are -5F.",
   }),
+  card({
+    id: "the-peeps-champ",
+    name: "the peeps champ",
+    type: "Action",
+    subtypes: [],
+    traits: ["Heel", "Unique"],
+    superstar: ["the-rock"],
+    backlash: "Mid-match",
+    fortitude: 0,
+    damage: 0,
+    copiesLimit: 1,
+    packRestrictions: { female: "forbidden" },
+    text: "When this card is in your Ring area, your Superstar Value is +3 and you opponent´s Superstar Value is -3. When your fortitude Rating and Superstar Valueare grater than you opponents Fortitude Rating and Superstar Value, you opponent cannot play Superstar-specific cards.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
