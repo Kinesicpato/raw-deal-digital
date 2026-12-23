@@ -5200,6 +5200,18 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Submission. When played by The Rock, this card is -2F. When successfully played, search your Arsenal for the card titled Maintain Hold, reveal it to your opponent, put it into your hand, shuffle your Arsenal, and you may put 1 card from your opponent's Ring area into his Ringside pile. When successfully played by The Rock, you may draw 1 card.",
     set: "Survivor Series 2",
   }),
+  card({
+    id: "spine-buster1",
+    name: "Spine Buster",
+    type: "Maneuver",
+    extraTypes: ["Reversal"],
+    subtypes: ["Grapple"],
+    traits: [],
+    fortitude: 10,
+    damage: 6,
+    reverses: { maneuverTypes: ["Grapple"] },
+    text: "Grapple / Reversal: Grapple. Reverse any Grapple maneuver and end your opponent's turn. When successfully played, opponent must discard 1 card. If successfully played by the Rock, look through your Ringside pile and then search your Arsenal for the card titled The People's Elbow, show it to opponent, put that card in your hand, then shuffle your Arsenal. When this card is in your Ring area, you may play the card titled The People's Elbow.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
