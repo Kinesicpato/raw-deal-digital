@@ -5350,6 +5350,23 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     copiesLimit: 1,
     text: "Action. Draw up to 2 cards. Your next card played this turn can only be reversed from your opponent's Arsenal.",
   }),
+  card({
+    id: "the-peoples-ddt",
+    name: "The People's DDT",
+    type: "Maneuver",
+    extraTypes: ["Reversal"],
+    subtypes: ["Grapple"],
+    traits: ["Unique"],
+    brand: "SmackDown",
+    superstar: ["the-rock"],
+    fortitude: 12,
+    damage: 8,
+    stun: 2,
+    copiesLimit: 1,
+    reverses: { maneuverTypes: ["Strike"] },
+    text: "Grapple / Reversal: Strike. As a reversal, reverse any Strike maneuver and end your opponent's turn. When successfully played, search your Arsenal for 1 card with the word \"people\" or \"spine buster\" in the title, reveal it to him, put it into your hand, and shuffle your Arsenal.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
