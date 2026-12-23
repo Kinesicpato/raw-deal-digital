@@ -163,6 +163,17 @@ abilityText:
       'You can reverse any maneuver and end your opponent\'s turn by discarding a maneuver of the same type from your hand to the Ringside pile. Chyna\'s opponent can not play the cards titled: Chyna Interferes or Puppies! Puppies! (Habilidad sin automatizar en v1).',
     backlashLimit: { preMatch: 10, midMatch: 10 },
   },
+  {
+    id: "the-rock",
+    name: "The Rock",
+    value: 5,
+    handSize: 5,
+    brand: null,
+    alignment: "Both",
+    gender: "male",
+    abilityText: "Before your Draw Segment, put 1 card from your Ringside pile at the bottom of your Arsenal.",
+    backlashLimit: { preMatch: 10, midMatch: 10 },
+  },
 ]
 
 export const GENERIC_CARDS: CardDef[] = [
