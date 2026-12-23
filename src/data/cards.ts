@@ -5271,6 +5271,19 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Reversal: Special. Reverse any Strike, Grapple, or Submission maneuver and end your opponent's turn. Shuffle up to 5 cards from your Ringside pile into your Arsenal.",
     set: "Survivor Series 3",
   }),
+  card({
+    id: "the-brain-sell",
+    name: "The Brain© Sell",
+    type: "Action",
+    subtypes: [],
+    traits: ["Event", "Unique"],
+    superstar: ["the-rock"],
+    backlash: "Pre-match",
+    fortitude: 0,
+    damage: 0,
+    copiesLimit: 1,
+    text: "Pre-match Event. When this card is in your Ring, all your our opponent's maneuvers played from the hand of 4F or less are considered 4F. have a 1F, and their text is considered blank. If this maneuver's Ring are those cards are considered personally for purposes of Fortitude Rating.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
