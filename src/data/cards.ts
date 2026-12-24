@@ -5616,6 +5616,18 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     damage: 0,
     text: "Can only be played after a successfully played maneuver and when your Fortitude Rating is greater than your opponent's Fortitude Rating. Your opponent may remove the card titled Kick Out! in his Ring area from the game. If he does not, he overturns cards until he overturns 3 non-hybrid Reversal cards.",
   }),
+  card({
+    id: "all-that-and-nothing",
+    name: "All That...and Nothing?",
+    type: "Action",
+    subtypes: [],
+    traits: [],
+    backlash: "Mid-match",
+    fortitude: 6,
+    damage: 0,
+    text: "Mid-match Action. Can only be played when your opponent did not attempt to play a maneuver during his last turn and you have fewer cards in your hand than him. He descends # cards, where # is equal to the number of cards he has in his hand greater than you have in your hand.",
+    set: "Set_13.0",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
