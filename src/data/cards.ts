@@ -3178,7 +3178,7 @@ export const SET909_CARDS: CardDef[] = [
     traits: ['Special'],
     fortitude: 0,
     damage: 1,
-    text: 'When you are packing this card, you cannot pack the cards titled Escape Move, No Sell Maneuver, Over Sell Maneuver, Raw & Ready, Reach For the Ropes, Step Aside, or Strangle Hold. Reverse any Strike, Grapple, or Submission maneuver and end your opponent\'s turn. You may draw 1 card. When this card reverses when overturned, remove this card from the game.',
+    text: "Reversal: Special. When you are packing this card, you cannot pack the cards titled Escape Move, No Sell Maneuver, Over Sell Maneuver, Raw & Ready, Reach For the Ropes, Step Aside, or Strangle Hold. Reverse any Strike, Grapple, or Submission maneuver and end your opponent's turn. You may draw 1 card. When this card reverses when overturned, remove this card from the game.",
     reverses: { maneuverTypes: ['Strike', 'Grapple', 'Submission'] },
     set: 'Set 9-09',
   }),
