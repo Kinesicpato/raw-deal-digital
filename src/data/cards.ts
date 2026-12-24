@@ -2560,6 +2560,7 @@ export const SET24_08_CARDS: CardDef[] = [
     id: 'twisted-smile',
     name: 'Twisted Smile',
     type: 'Action',
+    brand: "Raw",
     extraTypes: ['Action'],
     traits: ['Multi', 'Raw'],
     fortitude: 9,
