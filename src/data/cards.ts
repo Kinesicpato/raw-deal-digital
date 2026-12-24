@@ -1007,7 +1007,7 @@ export const CACTUS_CARDS: CardDef[] = [
     name: 'World Wrestling Federation Hardcore Title Belt',
     type: 'Action',
     copiesLimit: 1,
-    traits: ["Unique", "Foreign Object"],
+    traits: ["Event", "Unique", "Foreign Object"],
     backlash: 'Pre-match',
     fortitude: 0,
     damage: 0,
