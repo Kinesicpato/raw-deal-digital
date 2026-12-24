@@ -4523,6 +4523,7 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'chynas-pedigree',
     name: "Chyna's Pedigree",
     type: 'Maneuver',
+    copiesLimit: 1,
     subtypes: ['Trademark Finisher'],
     extraTypes: ['Action'],
     traits: ['Unique'],
@@ -4530,7 +4531,7 @@ export const CHYNA_CARDS: CardDef[] = [
     fortitude: 25,
     damage: 20,
     stun: 3,
-    text: 'As an action, you may discard this card and draw up to 2 cards. Doing this will not cause any damage to opponent, and the F Value for this Action is P:0. "Wonde, where she lagoled that mire!" - Jerry "The King" Lawler',
+    text: "Trademark Finisher / Action. As an action, you may discard this card and draw up to 2 cards. Doing this will not cause any damage to opponent, and the F Value for this Action is F:0.",
     set: 'Chyna',
   }),
   card({
