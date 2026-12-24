@@ -124,15 +124,13 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'charismatic-style',
     name: 'Charismatic Style',
-    type: 'Maneuver',
-    traits: ['Unique'],
-    superstar: ['rvd'],
+    type: "Action",
+    traits: ["Face", "Survivor Series"],
 
     fortitude: 0,
     damage: 0,
-    text: 'SURVIVOR your turn. SERIES Action: Face Charismatic Style have to be non-unique. non-unique Maneuver card Put 1 non-unique Action or fromyour Ringsidepile into card you play this turn, end When successfullyplayed by Kurt Angle, the card does not your hand. If it is not the next',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action: Face. Put 1 non-unique Action or non-unique Maneuver card from your Ringside pile into your hand. If it is not the next card you play this turn, end your turn. When successfully played by Kurt Angle, the card does not have to be non-unique.",
+    set: "Survivor Series",
   }),
   ocrCard({
     id: 'chop',
