@@ -1296,9 +1296,8 @@ export const OCR_CARDS: CardDef[] = [
     type: 'Action',
     fortitude: 0,
     damage: 0,
-    text: 'Action:Face URVIVORB discards 2 cards. Who Booked This Match? Draw2cardsoryouropponent',
+    text: "Draw 2 cards or your opponent discards 2 cards.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'wooden-palette',
