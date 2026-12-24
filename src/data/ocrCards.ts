@@ -1330,14 +1330,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'you-can-t-cheat-an-honest-man',
     name: 'You Can\'t Cheat an Honest Man',
     type: 'Reversal',
-    traits: ['Unique', 'Special', 'Wrestling'],
-    superstar: ['mankind'],
+    traits: ["Special"],
 
     fortitude: 0,
     damage: 0,
-    text: 'your hand. Reversal:Special card and end his turn. 1 Cheater card or 1 Fan Favorite card from your Ringside pile into during your turn your may remove Reverse any non-unique card if your this card from the gameand then put opponenthas 4ormore Cheater cards When this card is in your Ringside pile in his Ring area or reverse any Cheater 471172 V.19 Produced by Comic Images 0 2006 World Wrestling Entertainment. You Can\'t Cheat an Honest Man ... Fortitude',
+    text: "Reverse any non-unique card if your opponent has 4 or more Cheater cards in his Ring area or reverse any Cheater card and end his turn. When this card is in your Ringside pile, during your turn your may remove this card from the game and then put 1 Cheater card or 1 Fan Favorite card from your Ringside pile into your hand.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'you-don-t-want-to-go-where-i-ve-been',
