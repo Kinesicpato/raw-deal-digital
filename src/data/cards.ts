@@ -3634,8 +3634,8 @@ export const SET1109_CARDS: CardDef[] = [
     traits: ['Chain'],
     fortitude: 5,
     damage: 7,
-    text: '',
-    set: 'Set 11-09',
+    text: "Submission: Chain. \"He's got him locked in this painful hold and he ain't lettin' go, folks - I tell ya, he ain't lettin' go!\" - Jim Ross",
+    set: "Set_13.0",
   }),
   card({
     id: 'no-chance-in-hell',

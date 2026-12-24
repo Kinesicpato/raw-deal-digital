@@ -23,7 +23,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Between the Ropes": { f: 0, d: 0, sv: null, src: "NoWayOut_19.0 #49/172" },
   "Big Splash in the Corner": { f: 8, d: 10, sv: 1, src: "Set 15-09" },
   "Blatant Chokehold": { f: 7, d: 13, sv: null, src: "Tournament #32/TK (F) Blatant Chokehold" },
-  "Body Lock": { f: 2, d: 7, sv: null, src: "Revolution3 #113/206" },
+  "Body Lock": { f: 5, d: 7, sv: null, src: "Revolution3 #113/206 (corregido desde la página)" },
   "Body Slam": { f: 7, d: 6, sv: 1, src: "Premiere_1.0 #28/150" },
   "Bow&Arrow": { f: 6, d: 8, sv: null, src: "Premiere_1.0 #60/150 (D corregido por el usuario)" },
   "Brass \"Nuks\" Shot": { f: 3, d: 5, sv: null, src: "Summerslam_6.0 #08/150" },
