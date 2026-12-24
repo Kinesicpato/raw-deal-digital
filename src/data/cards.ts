@@ -2175,7 +2175,6 @@ export const CLASSIC_CARDS: CardDef[] = [
     fortitude: 5,
     damage: 8,
     text: "Grapple. When you are Trish Stratus, this card is -2F; when you are not, it can be reversed as if it was non-Unique. Your opponent reveals his hand, choose 1 card, and he puts it on the bottom of his Arsenal.",
-    notes: 'D corregido por el usuario; F del OCR (verificar).',
     set: 'ALE',
   }),
   card({
