@@ -72,7 +72,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 0,
     text: "Action: Set-up. Choose 1 Maneuver card in your Ringside pile with Fortitude greater than your Fortitude Rating and less than your opponent's Fortitude Rating. You may play that card from your Ringside pile as your next card played this turn, regardless of your Fortitude Rating.",
     set: "v19",
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'blatant-chokehold',
