@@ -1101,7 +1101,6 @@ export const JERICHO_CARDS: CardDef[] = [
     fortitude: 0,
     damage: 0,
     text: 'Action. Look at the top 5 cards of an opponent\'s Arsenal. You may either arrange them in any order or make him shuffle his Arsenal.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
     set: 'PDF',
   }),
   card({
