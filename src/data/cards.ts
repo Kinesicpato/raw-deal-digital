@@ -5486,6 +5486,20 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Trademark Finisher / Reversal: Grapple. As a maneuver, this card is -5F. As a reversal, reverse any Grapple maneuver and end your opponent's turn.",
     set: "Survivor Series 3",
   }),
+  card({
+    id: "patented-rock-footstomp",
+    name: "Patented Rock Footstomp",
+    type: "Maneuver",
+    subtypes: ["Strike"],
+    traits: ["Throwback", "Survivor Series", "Multi", "Unique"],
+    superstar: ["the-rock"],
+    fortitude: 0,
+    damage: 5,
+    stun: 1,
+    copiesLimit: 1,
+    text: "Strike + Strike. This card is +1D for every Superstar-specific card in your Ring area. When successfully played, draw up to 2 cards or shuffle up to 2 cards from your Ringside pile into your Arsenal.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
