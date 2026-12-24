@@ -5410,6 +5410,19 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     packRestrictions: { female: "forbidden" },
     text: "When this card is in your Ring area, your Superstar Value is +3 and you opponent´s Superstar Value is -3. When your fortitude Rating and Superstar Valueare grater than you opponents Fortitude Rating and Superstar Value, you opponent cannot play Superstar-specific cards.",
   }),
+  card({
+    id: "the-peoples-eyebrow",
+    name: "The People's Eyebrow",
+    type: "Action",
+    subtypes: [],
+    traits: ["Unique", "Survivor Series"],
+    superstar: ["the-rock"],
+    fortitude: 7,
+    damage: 0,
+    copiesLimit: 1,
+    text: "Action. Take any 2 cards from your Ringside pile and put them into your hand. Then take any 2 cards from your Ringside pile and shuffle them back into your Arsenal.",
+    set: "Survivor Series 2",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
