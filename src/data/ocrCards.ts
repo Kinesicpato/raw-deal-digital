@@ -158,14 +158,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'clumsy-opponent',
     name: 'Clumsy Opponent',
     type: 'Reversal',
-    traits: ['Special'],
-    superstar: ['rvd'],
+    reverses: { maneuverTypes: ["*"] },
+    traits: ["Special", "Survivor Series"],
 
     fortitude: 0,
     damage: 0,
-    text: 'SUR VOR SERIES draw 1 card. Reversal: Special ClumsyOpponent 4Dorlessandendyour Reverse any maneuver of opponent\'s turn. You may',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Reversal: Special. Reverse any maneuver of 4D or less and end your opponent's turn. You may draw 1 card.",
+    set: "Survivor Series",
   }),
   ocrCard({
     id: 'defensive-stance',
