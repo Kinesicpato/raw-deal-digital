@@ -5439,6 +5439,20 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Trademark Finisher / Action. As a maneuver, can only be played when the card titled Rock Bottom or Spine Buster is in your Ring area. As an action, this card is -10D, shuffle this card into your Arsenal and draw 2 cards.",
     set: "Survivor Series 3",
   }),
+  card({
+    id: "rocks-spit-punch",
+    name: "Rock's Spit Punch",
+    type: "Maneuver",
+    subtypes: ["Strike"],
+    traits: ["Unique", "Survivor Series"],
+    superstar: ["the-rock"],
+    fortitude: 12,
+    damage: 5,
+    stun: 1,
+    copiesLimit: 1,
+    text: "Strike. Can only be played when you successfully played a maneuver this turn. Cannot be reversed from your opponent's hand or Backlash deck. When successfully played, he overturns 5 cards.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
