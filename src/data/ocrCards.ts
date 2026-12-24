@@ -1251,14 +1251,13 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'turn-the-tide',
     name: 'Turn the Tide',
-    type: 'Maneuver',
-    superstar: ['mankind'],
+    type: "Action",
+    traits: ["Face"],
 
     fortitude: 0,
     damage: 0,
-    text: 'SERIES SURVIVOR Action: Face Turn the Tide -Jim Ross Can only be played if your and it cannot be reversed. opponent\'s Fortitude Rating. Your next maneuver played this turn can be played as if you have your opponent\'s Fortitude Rating Fortitude Rating is less than your "He\'s tougher than a two-dollar steak!"',
+    text: "Playable only if your Fortitude Rating is less than your opponent's Fortitude Rating. Your next maneuver this turn, can be played as if you have your opponent's Fortitude Rating and it cannot be reversed.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'undermine-the-competition',
