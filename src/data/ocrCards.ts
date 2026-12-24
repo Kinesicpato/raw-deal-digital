@@ -231,15 +231,15 @@ export const OCR_CARDS: CardDef[] = [
     id: 'dynamic-finisher',
     name: 'Dynamic Finisher',
     type: 'Maneuver',
+    extraTypes: ["Action"],
+    copiesLimit: 1,
     subtypes: ['Trademark Finisher'],
     traits: ['Unique'],
-    superstar: ['mankind'],
 
     fortitude: 0,
     damage: 15,
-    text: '34/TK of the turn. Dynamic Finisher Trademark Finisher / Action in the title, reveal it to your play Action cards with the word opponent, put it into your hand, -15D, discard this card and then "dynamic”in the title for the rest and shuffle your Arsenal. You cannot As an action, this card is -20F and for 1 card with the word “Dynamic" search your Arsenal or Ringside pile unique ***',
+    text: "Trademark Finisher / Action. As an action, this card is -20F and -15D, discard this card and then search your Arsenal or Ringside pile for 1 card with the word \"Dynamic\" in the title, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. You cannot play Action cards with the word \"dynamic\" in the title for the rest of the turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'escape-move',
