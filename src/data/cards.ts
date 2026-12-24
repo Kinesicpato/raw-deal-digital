@@ -1324,7 +1324,6 @@ export const BOOKER_T_CARDS: CardDef[] = [
     fortitude: 30,
     damage: 20,
     text: "Trademark Finisher / Reversal: Special. As a reversal, reverse any Strike or Grapple maneuver and end your opponent's turn. You must discard 1 card. \"That's right brother, five time WCW Champion!\" - Shane McMahon",
-    notes: 'Valores F/D provisionales del OCR; verificar.',
     set: "Survivor Series 2",
   }),
   card({
