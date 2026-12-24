@@ -1303,15 +1303,13 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'wooden-palette',
     name: 'Wooden Palette',
-    type: 'Maneuver',
+    type: "Action",
     traits: ['Foreign Object', 'Object'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Wooden Palette into your Ringside pile. Action: Foreign Object opponent\'s Backlash deck. area, you may put it in your Ringsidepile andif yournext When this card is in your Ring cannot be reversed from your maneuver played this turn is a Put the top card of your Arsenal Grapplemaneuver it is +4D,and ace',
+    text: "Put the top card of your Arsenal into your Ringside pile. When this card is in your Ring area, you may put it in your Ringside pile. If your next maneuver played this turn is a Grapple maneuver, it is +4D and cannot be reversed from your opponent's Backlash deck.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'x-treme-measures',
