@@ -4886,6 +4886,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     id: 'vince-mcmahon-guest-ringside-announcer',
     name: 'Vince McMahon, Guest Ringside Announcer',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Event', 'Universally Unique', 'Ace'],
     backlash: 'Pre-match',
     fortitude: 0,
