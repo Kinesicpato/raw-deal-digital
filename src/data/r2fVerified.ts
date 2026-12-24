@@ -12,7 +12,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Ankle Lock": { f: 0, d: 2, sv: null, src: "Premiere_1.0 #57/150" },
   "Apply Legal Leverage": { f: 3, d: 8, sv: null, src: "Set_13.0 #31/181 (D corregido por el usuario) (corregido desde la página)" },
   "Arm Bar": { f: 0, d: 3, sv: null, src: "Premiere_1.0 #51/150" },
-  "Arm Breaker": { f: 8, d: 3, sv: null, src: "Revolution3 #30/206 (D corregido por el usuario)" },
+  "Arm Breaker": { f: 3, d: 3, sv: null, src: "Revolution3 #30/206 (D corregido por el usuario) (corregido desde la página)" },
   "Armed Dangerous": { f: 0, d: 2, sv: null, src: "Royal_Rumble #06/90" },
   "Atomic Back Body Drop": { f: 5, d: 8, sv: 1, src: "Summerslam_6.0 #06/150" },
   "Atomic Body Lock": { f: 17, d: 13, sv: 2, src: "NoWayOut_19.0 #42/172" },
