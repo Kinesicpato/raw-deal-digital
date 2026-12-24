@@ -3892,7 +3892,7 @@ export const SET1109_CARDS: CardDef[] = [
     subtypes: ['Grapple'],
     fortitude: 8,
     damage: 7,
-    text: '',
+    text: "Grapple.",
     set: 'Set 11-09',
   }),
   card({
