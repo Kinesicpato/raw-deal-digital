@@ -181,13 +181,12 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'diversion',
     name: 'Diversion',
-    type: 'Maneuver',
-    traits: ['Throwback'],
-    fortitude: 0,
+    type: "Action",
+    traits: ["Throwback", "Survivor Series"],
+    fortitude: 13,
     damage: 0,
-    text: 'Action Diversion bereversed. SERTES SURVIVOR throwback Ifyour nextcard played this turn is a maneuver, it cannot 636436Prudbyomcmes2005WodWrestingEninmtnclRightsd',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. If your next card played this turn is a maneuver, it cannot be reversed.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'divine-intervention',

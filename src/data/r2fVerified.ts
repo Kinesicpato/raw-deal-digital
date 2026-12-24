@@ -39,7 +39,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Clumsy Opponent": { f: 0, d: 1, sv: null, src: "Backlash_3.0 #35/150" },
   "Cross Body Block": { f: 0, d: 7, sv: null, src: "Premiere_1.0 #10/150" },
   "Defensive Stance": { f: 6, d: 0, sv: null, src: "Velocity_8.0 #46/150" },
-  "Diversion": { f: 17, d: 0, sv: null, src: "Premiere_1.0 #103/150" },
+  "Diversion": { f: 13, d: 0, sv: null, src: "Premiere_1.0 #103/150 (corregido desde la página)" },
   "Divine Intervention": { f: 0, d: 0, sv: null, src: "Tournament #40/TK (F) Divine Intervention" },
   "Do You Live by the Three I's?": { f: 10, d: 0, sv: null, src: "Summerslam_6.0 #134/150 (PREMIUM RARE - for Kurt Angle)" },
   "Don't Think Too Hard": { f: 0, d: 0, sv: null, src: "Premiere_1.0 #83/150" },
