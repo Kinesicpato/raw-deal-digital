@@ -5453,6 +5453,22 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Strike. Can only be played when you successfully played a maneuver this turn. Cannot be reversed from your opponent's hand or Backlash deck. When successfully played, he overturns 5 cards.",
     set: "Survivor Series 3",
   }),
+  card({
+    id: "you-bring-the-a-s-well-bring-the-whoopin",
+    name: "You Bring the A%S, We'll Bring the Whoopin'!",
+    type: "Reversal",
+    subtypes: [],
+    traits: ["Special", "Unique", "Survivor Series"],
+    brand: "SmackDown",
+    superstar: ["the-rock"],
+    fortitude: 10,
+    damage: 0,
+    copiesLimit: 1,
+    packRestrictions: { female: "forbidden" },
+    reverses: { maneuverTypes: ["*"] },
+    text: "Reversal: Special. When played from your hand, reverse any maneuver and end your opponent's turn. Draw 1 card. During your next turn, your maneuvers cannot be reversed from his Arsenal.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
