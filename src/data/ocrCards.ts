@@ -53,13 +53,14 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'backslide',
     name: 'Backslide',
-    type: 'Reversal',
-    subtypes: ['Strike', 'Grapple'],
-    superstar: ['rvd'],
+    type: "Maneuver",
+    extraTypes: ["Reversal"],
+    reverses: { maneuverTypes: ["Strike"] },
+    subtypes: ["Grapple"],
 
     fortitude: 0,
     damage: 0,
-    text: 'Backslide via Pinfall victory. a 5D or greater maneuver. Grapple/Reversal:Strike When successfully played,if your or your Stun Value total is at least 5 more than his, you win the game Fortitude Rating is at least 20 more As a reversal, can reverse any Strike than your opponent\'s Fortitude Rating As a maneuver, can only be played after maneuver and end your opponent\'s turn.',
+    text: "Grapple / Reversal: Strike. As a maneuver, can only be played after a 5D or greater maneuver. As a reversal, can reverse any Strike maneuver and end your opponent's turn. When successfully played, if your Fortitude Rating is at least 20 more than your opponent's Fortitude Rating or your Stun Value total is at least 5 more than his, you win the game via Pinfall victory.",
     set: 'PDF',
     notes: 'OCR automático; verificar.',
   }),
