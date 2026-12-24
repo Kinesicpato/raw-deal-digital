@@ -62,7 +62,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 0,
     text: "Grapple / Reversal: Strike. As a maneuver, can only be played after a 5D or greater maneuver. As a reversal, can reverse any Strike maneuver and end your opponent's turn. When successfully played, if your Fortitude Rating is at least 20 more than your opponent's Fortitude Rating or your Stun Value total is at least 5 more than his, you win the game via Pinfall victory.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'between-the-ropes',
