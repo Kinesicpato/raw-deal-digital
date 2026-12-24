@@ -86,7 +86,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 13,
     text: "Submission. When successfully played, search your Arsenal and Ringside pile for 1 Trademark Finisher, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. When this card is in your Ring area, your Trademark Finishers are F:20 and you may ignore the \"Can only be played after...\" text.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'bow-arrow',
