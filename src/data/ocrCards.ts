@@ -1282,13 +1282,11 @@ export const OCR_CARDS: CardDef[] = [
     name: 'V.K.M.\'s Patented Big Gulp',
     type: 'Reversal',
     traits: ['Special'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'into your Arsenal. Cannot be played by The Rock. Action / Reversal: Special less than your opponent\'s Fortitude Rating. V.K.M.\'s Patented Big Gulp hand,anddiscard them all.Then shufflean As a reversal, if played from your hand, can discard your hand. End your opponent\'s turn. Can only beplayed if your Fortitude Rating is equal number of cards from your Ringside pile As an action, count the number of cards in your reverse any type of maneuver but you must first',
+    text: "Cannot be played by The Rock. Can only be played if your Fortitude Rating is less than your opponent's Fortitude Rating. As an action, count the number of cards in your hand and discard them all. Then shuffle an equal number of cards from your Ringside pile into your Arsenal. As a reversal, if played from your hand, reverse any type of maneuver but you must first discard your hand. End your opponent's turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'who-booked-this-match',
