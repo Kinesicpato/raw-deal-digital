@@ -882,7 +882,6 @@ export const CACTUS_CARDS: CardDef[] = [
     damage: 0,
     reverses: { maneuverTypes: ['Strike', 'Grapple', 'Submission'] },
     text: "Reversal: Special. Reverse any Strike, Grapple or Submission maneuver. End your opponent's turn. If played from your hand, opponent discards all cards in his hand.",
-    notes: 'Valores F/D a verificar.',
     set: "Survivor Series",
   }),
   card({
