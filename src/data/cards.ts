@@ -1082,8 +1082,7 @@ export const JERICHO_CARDS: CardDef[] = [
     subtypes: ['Submission'],
     fortitude: 0,
     damage: 0,
-    text: 'Submission. When successfully played, your opponent discards 1 card.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
+    text: "Submission.",
     set: 'PDF',
   }),
   card({
