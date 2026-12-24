@@ -4217,8 +4217,8 @@ export const SET1509_CARDS: CardDef[] = [
     fortitude: 0,
     damage: 0,
     backlash: 'Mid-match',
-    text: 'Search your Arsenal for 1 card with the word "shoot" or "technical" in the title, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. When this card is in your Ring area, your maneuvers are +1D and when you successfully play a maneuver with the word "shoot" or "technical" in the title, your opponent discards 1 card.',
-    set: 'Set 15-09',
+    text: "Mid-match Action. Search your Arsenal for 1 card with the word \"shoot\" or \"technical\" in the title, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. When this card is in your Ring area, your maneuvers are +1D and when you successfully play a maneuver with the word \"shoot\" or \"technical\" in the title, your opponent discards 1 card.",
+    set: "v17",
   }),
   card({
     id: 'eviscerated-by-viscera',
