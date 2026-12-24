@@ -5562,6 +5562,18 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Reversal: Action. Reverse any Action card and end your opponent's turn. Search your Arsenal for 1 non-Reversal Superstar-specific card, reveal it to him, put it into your hand, and shuffle your Arsenal.",
     set: "v19",
   }),
+  card({
+    id: "over-the-barricade",
+    name: "Over the Barricade",
+    type: "Reversal",
+    subtypes: [],
+    traits: ["Special"],
+    backlash: "Mid-match",
+    fortitude: 0,
+    damage: 3,
+    reverses: { maneuverTypes: ["*"] },
+    text: "Mid-match Reversal: Special. Cannot be played if the card titled Hell in a Cell Match is in any player's Ring area. Can reverse the card titled Suicide Palancha or any Maneuver card played after the cards titled Roll Out of the Ring, Throw Opponent Out of the Ring or Over the Top Rope. End your opponent's turn.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
