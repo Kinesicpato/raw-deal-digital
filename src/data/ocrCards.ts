@@ -1365,7 +1365,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 0,
     text: "Can only be played when you have fewer cards in your hand or less Fortitude than your opponent. Reverse any card if it is not the first or second card played this turn and end your opponent's turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
 ]
 
