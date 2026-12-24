@@ -169,16 +169,14 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'defensive-stance',
     name: 'Defensive Stance',
-    type: 'Maneuver',
-    subtypes: ['High Risk', 'Submission', 'Strike', 'Grapple'],
+    type: "Action",
+    reverses: { maneuverTypes: ["*"] },
     traits: ['Active'],
-    superstar: ['mankind'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action type chosen are -2D. Defensive Stance Submission, OR High Risk. and end your opponent\'s turn. As a Mid-match reversal you may your opponent\'s maneuvers of the remove this card from the game to When this card is in your Ring area, When successfully played, announce reverse the type of maneuver named one of the following: Strike, Grapple, active',
+    text: "Action. When successfully played, announce one of the following: Strike, Grapple, Submission, OR High Risk. When this card is in your Ring area, your opponent's maneuvers of the type chosen are -2D. As a Mid-match reversal you may remove this card from the game to reverse the type of maneuver named and end your opponent's turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'diversion',
