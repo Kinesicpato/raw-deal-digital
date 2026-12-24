@@ -1235,7 +1235,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 10,
     text: "Cannot be reversed. When successfully played, your opponent discards 2cards.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'triangle-choke',
