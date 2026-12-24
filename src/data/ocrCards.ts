@@ -205,16 +205,17 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'double-arm-ddt',
     name: 'Double Arm DDT',
-    type: 'Reversal',
+    type: "Maneuver",
+    extraTypes: ["Reversal"],
+    copiesLimit: 1,
     subtypes: ['Grapple'],
     traits: ['Unique', 'Special'],
     superstar: ['mankind'],
 
     fortitude: 0,
     damage: 15,
-    text: 'DoubleArm DDT titled Back BodyDrop Grapple/Reversal:Special ache!"-Jerry"TheKing"Lawler May only reverse the maneuver “Just seeing that move makes my neck Fantasy cards.Notfor Resale.All Images Used UnderFairUseGuide ** unique MANKIND',
+    text: "Grapple / Reversal: Special. May only reverse the maneuver titled Back Body Drop.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'double-leg-takedown',
