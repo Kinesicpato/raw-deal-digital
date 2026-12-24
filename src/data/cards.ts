@@ -1787,7 +1787,7 @@ export const HHH_CARDS: CardDef[] = [
     damage: 0,
     text: "Mid-match Action: Heel. This card is -10F when played by Triple H. When this card is in your Ring area, during your turn you may put this card into your Ringside pile and then put 1 Maneuver card from your Ringside pile into your hand. When this card is in your Ringside pile, during your turn you may discard 3 cards and then put this card into your Backlash deck.",
     notes: 'OCR: ABeating YouillNeverForget / Mid-match / Heel. Valores F/D provisionales.',
-    set: 'PDF',
+    set: "v17",
   }),
   card({
     id: 'hhh-sledgehammer-shot',
