@@ -121,7 +121,7 @@ abilityText:
     alignment: 'Both',
     gender: 'male',
     abilityText:
-      'Your Starting Hand Size is 7. When this card is in your Ring area, the maximum number of cards with a Title in your Arsenal is +2. (Perfil de muestra; habilidad sin automatizar en v1).',
+      "HHH",
     backlashLimit: { preMatch: 10, midMatch: 10 },
   },
 
