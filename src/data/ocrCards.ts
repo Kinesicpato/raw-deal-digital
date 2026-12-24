@@ -1244,9 +1244,8 @@ export const OCR_CARDS: CardDef[] = [
     traits: ['Heat'],
     fortitude: 0,
     damage: 0,
-    text: 'Submission:Heat Triangle Choke Tazz Looks like thingsareheatingupnowi" "wheredidhepull thatmaneuverfrom?',
+    text: "Submission:Heat",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'turn-the-tide',
