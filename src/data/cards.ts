@@ -1255,7 +1255,6 @@ export const BOOKER_T_CARDS: CardDef[] = [
     fortitude: 13,
     damage: 12,
     text: 'High Risk. Can only be played after a successfully played maneuver or if this is the first card played of your turn and you played the card titled Spinnerooni to end your opponent\'s last turn. When successfully played, search your Arsenal for 1 card, put it into your hand, and shuffle your Arsenal.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
     set: 'PDF',
   }),
   card({
