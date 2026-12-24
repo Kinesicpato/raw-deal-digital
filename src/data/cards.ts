@@ -1928,6 +1928,7 @@ export const RVD_CARDS: CardDef[] = [
     id: 'van-terminator',
     name: 'Van Terminator',
     type: 'Maneuver',
+    copiesLimit: 1,
     subtypes: ['High Risk'],
     traits: ['Unique'],
     superstar: ['rvd'],
