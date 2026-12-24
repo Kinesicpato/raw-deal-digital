@@ -2044,7 +2044,6 @@ export const CLASSIC_CARDS: CardDef[] = [
     fortitude: 0,
     damage: 4,
     text: "Strike. Can be reversed as if it was non-Unique. Search your Arsenal for a maneuver with \"cross\" in the title, reveal it, put it into your hand, and shuffle your Arsenal. Your maneuvers with \"cross\" in the title are +1 Stun Value.",
-    notes: 'D corregido por el usuario; F del OCR (verificar).',
     set: 'ALE',
   }),
   card({
