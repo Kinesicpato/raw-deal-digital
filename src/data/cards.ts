@@ -85,7 +85,7 @@ abilityText:
     alignment: 'Both',
     gender: 'male',
     abilityText:
-      'Your Starting Hand Size is 7. (Perfil de muestra; habilidad sin automatizar en v1).',
+      "Once during your turn, you may discard a card from your hand to force your opponent to discard a card from his hand.",
     backlashLimit: { preMatch: 10, midMatch: 10 },
   },
   {
