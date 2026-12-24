@@ -1276,7 +1276,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 0,
     text: "Can only be played after a successfully played non-0F maneuver and if your Fortitude Rating is less than your opponent's Fortitude Rating and if you have fewer cards in your hand than your opponent. The maneuver does its normal damage, regardless of overturned Reversal cards. Your opponent then puts Maneuver cards from his Ring area into his Ringside pile until his Fortitude Rating is equal to or less than that maneuver's F. End your opponent's turn. When played by Raw GM Eric Bischoff, you choose the cards instead of your opponent.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'v-k-m-s-patented-big-gulp',
