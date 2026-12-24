@@ -2592,10 +2592,11 @@ export const SET24_08_CARDS: CardDef[] = [
     id: 'did-i-just-say-three-minutes',
     name: 'Did I Just Say...Three Minutes?',
     type: 'Action',
-    traits: ['Active', 'Raw'],
+    brand: "Raw",
+    traits: ["Active"],
     fortitude: 3,
     damage: 0,
-    text: "Remove up to 3 cards in your opponent's Ringside pile from the game.",
+    text: "Action. Remove up to 3 cards in your opponent's Ringside pile from the game.",
     set: 'Set 24-08',
   }),
   card({
