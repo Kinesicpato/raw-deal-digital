@@ -3815,7 +3815,7 @@ export const SET1109_CARDS: CardDef[] = [
     subtypes: ['Submission'],
     fortitude: 0,
     damage: 2,
-    text: '',
+    text: "Submission",
     set: 'Set 11-09',
   }),
   card({
