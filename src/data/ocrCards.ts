@@ -1343,6 +1343,7 @@ export const OCR_CARDS: CardDef[] = [
     id: 'you-don-t-want-to-go-where-i-ve-been',
     name: 'You Don\'t Want to Go Where I\'ve Been',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Unique'],
     superstar: ['mankind', 'cactus-jack'],
     backlash: 'Mid-match',
@@ -1351,7 +1352,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 0,
     text: 'shuffles his Arsenal. Mid-match Action when played by Mankind or Cactus Jack. N You Don\'t Want to Go Where I\'ve Been When this cardis in your Ring area, the maximum number of his Arsenal for 1 card, remove it from the game, and\'then he This card is :4F when.played by The Mystery Wrestler and -7F MYSTERY restler Choose one: discard your hand and then search your Arsenal for 1 card, put it into your hand, and shuffle your Arsenal; or put 1 card unique MANKiND CACSUS JACR',
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'you-re-as-graceful-as-a-cow-on-ice',
