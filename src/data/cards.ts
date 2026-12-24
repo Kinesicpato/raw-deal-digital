@@ -5527,6 +5527,20 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Action. When there is a Venue or Pay-Per-View Event in any Ring area, search your Arsenal for 1 Unique card, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. When there is not a Venue or Pay-Per-View Event in any Ring area, discard this card and then shuffle 1 card from your Ringside pile into your Arsenal.",
     set: "v17",
   }),
+  card({
+    id: "this-is-the-rocks-show",
+    name: "This Is The Rock's Show",
+    type: "Reversal",
+    extraTypes: ["Action"],
+    subtypes: [],
+    traits: ["Cheater"],
+    superstar: ["the-rock"],
+    fortitude: 0,
+    damage: 0,
+    reverses: { cardKinds: ["Action"] },
+    text: "Reversal: Action. Reverse any Action card and end your opponent's turn. Search your Arsenal for 1 non-Reversal Superstar-specific card, reveal it to him, put it into your hand, and shuffle your Arsenal.",
+    set: "v19",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
