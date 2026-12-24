@@ -1214,13 +1214,11 @@ export const OCR_CARDS: CardDef[] = [
     name: 'Totally Bogus!',
     type: 'Reversal',
     traits: ['Special'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Totally Bogus! Draw up to 3 cards. 1\' or more cards this turn. If played as a reversal byEdge& Action / Reversal: Special Christian or Edge, you can reverse reverse any Maneuver or Action card from your hand to your Ringside pile. played by opponent that would allow As an action, you must discard 3 cards any Maneuver or Action card played by As a reversal, if played from your hand, opponent that would allow him to draw him to draw more than 1 card this turn. ir.Guidelines',
+    text: "As an action, you must discard 3 cards from your hand to your Ringside pile, then draw up to 3 cards. As a reversal, if played from your hand, reverse any Maneuver or Action card played by your opponent that would allow him to draw more than 1 card this turn. If played as a reversal by Edge & Christian or Edge, you can reverse any Maneuver or Action card played by opponent that would allow him to draw 1 or more cards this turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'tree-of-woe',
