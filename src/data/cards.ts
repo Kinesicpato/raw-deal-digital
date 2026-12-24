@@ -657,7 +657,7 @@ export const KURT_CARDS: CardDef[] = [
   card({
     id: 'kurt-abdominal-rake',
     name: 'Abdominal Rake',
-    type: 'Hybrid',
+    type: "Maneuver",
     traits: ["Heel"],
     packRestrictions: { female: "forbidden" },
     subtypes: ['Strike'],
