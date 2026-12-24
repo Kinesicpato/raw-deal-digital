@@ -5605,6 +5605,17 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     reverses: { maneuverTypes: ["*"] },
     text: "Mid-match Reversal: Special. Cannot be played if the card titled Hell in a Cell Match is in any player's Ring area. Can reverse the card titled Suicide Palancha or any Maneuver card played after the cards titled Roll Out of the Ring, Throw Opponent Out of the Ring or Over the Top Rope. End your opponent's turn.",
   }),
+  card({
+    id: "go-for-the-cover",
+    name: "Go For the Cover!",
+    type: "Action",
+    subtypes: [],
+    traits: ["Multi"],
+    backlash: "Mid-match",
+    fortitude: 1,
+    damage: 0,
+    text: "Can only be played after a successfully played maneuver and when your Fortitude Rating is greater than your opponent's Fortitude Rating. Your opponent may remove the card titled Kick Out! in his Ring area from the game. If he does not, he overturns cards until he overturns 3 non-hybrid Reversal cards.",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
