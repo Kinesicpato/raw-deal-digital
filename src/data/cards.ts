@@ -1368,7 +1368,6 @@ export const BOOKER_T_CARDS: CardDef[] = [
     fortitude: 10,
     damage: 0,
     text: 'Action + Action. This card is -5F when your Superstar Value is greater than your opponent\'s Superstar Value. Search your Arsenal for 1 Unique card and the card titled Booker\'s Scissor Kick, reveal them to your opponent, put them into your hand, and shuffle your Arsenal.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
     set: "v17",
   }),
   card({
