@@ -224,9 +224,8 @@ export const OCR_CARDS: CardDef[] = [
     subtypes: ['Grapple'],
     fortitude: 0,
     damage: 0,
-    text: 'Grapple may draw 1 card. DoubleLegTakedown yoursails."Michael Cole "Thiswillknock thewind outof Whensuccessfullyplayed,you 030V1.3ProducedbyComiclmages2002WordWrstlingEntertainment,',
+    text: "Grapple. When successfully played, you may draw 1 card.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'dynamic-finisher',
