@@ -70,8 +70,8 @@ export const OCR_CARDS: CardDef[] = [
     traits: ['Set-up'],
     fortitude: 0,
     damage: 0,
-    text: 'Action:Set-up your FortitudeRating Betweenthe Ropes Rating and lessthan your RingsidepilewithFortitude greater than your Fortitude mayplaythat cardfromyour playedthis turn,regardless of Ringsidepileasyournextcard Choose1Maneuvercardinyour opponent\'s FortitudeRating.You ProcedyCamicgus2006Wrdweiotatcnent AlHiohtsResenveo',
-    set: 'PDF',
+    text: "Action: Set-up. Choose 1 Maneuver card in your Ringside pile with Fortitude greater than your Fortitude Rating and less than your opponent's Fortitude Rating. You may play that card from your Ringside pile as your next card played this turn, regardless of your Fortitude Rating.",
+    set: "v19",
     notes: 'OCR automático; verificar.',
   }),
   ocrCard({

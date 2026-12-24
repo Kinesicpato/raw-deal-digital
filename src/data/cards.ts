@@ -894,7 +894,6 @@ export const CACTUS_CARDS: CardDef[] = [
     fortitude: 20,
     damage: 0,
     text: "Action. Take 1 card from either your Arsenal or Ringside pile and place it into your hand, then shuffle your Arsenal. While Barbed Wire Baseball Bat is in your Ring area, all your maneuvers are +1D. \"Oh my, feel the pain!\" - Cactus Jack",
-    notes: 'Valores F/D a verificar.',
     set: "Survivor Series",
   }),
   card({
