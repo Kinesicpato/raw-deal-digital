@@ -4508,6 +4508,7 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'chynas-patented-low-blow',
     name: "Chyna's Patented Low Blow",
     type: 'Maneuver',
+    copiesLimit: 1,
     subtypes: ['Strike'],
     extraTypes: ['Reversal'],
     traits: ['Unique'],
@@ -4515,7 +4516,7 @@ export const CHYNA_CARDS: CardDef[] = [
     fortitude: 9,
     damage: 8,
     reverses: { maneuverTypes: ['Grapple'] },
-    text: 'May reverse any Grapple maneuver and end your opponent\'s turn. When successfully played against any male Superstar, opponent must discard 2 cards. "She\'s going downer!" - Michael Cole',
+    text: "Strike / Reversal: Grapple. May reverse any Grapple maneuver and end your opponent's turn. When successfully played against any male Superstar, opponent must discard 2 cards. \"She's going downriver, - Michael Cole",
     set: 'Chyna',
   }),
   card({
