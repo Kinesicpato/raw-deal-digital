@@ -47,9 +47,8 @@ export const OCR_CARDS: CardDef[] = [
     subtypes: ['Strike'],
     fortitude: 0,
     damage: 0,
-    text: 'Strike URVIVOR titied IrishWhip cardtitledBackBodyDrop. AtomicBackBodyDrop Canonlybereversedbyunique Canonlybeplayedafterthecard thatmaneuverisplayed afterthe specificallyreverseamaneuverif cardsthatspecificallyreversethe ReversalcardsReversalcardsthat cardtitledIrishWhip,orbyReversal',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Strike. Can only be played after the card titled Irish Whip. Can only be reversed by unique Reversal cards, Reversal cards that specifically reverse a maneuver if that maneuver is played after the card titled Irish Whip, or by Reversal cards that specifically reverse the card titled Back Body Drop.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'backslide',
