@@ -1316,15 +1316,12 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'x-treme-measures',
     name: 'X-treme Measures',
-    type: 'Maneuver',
-    subtypes: ['High Risk'],
-    superstar: ['rvd'],
+    type: "Action",
 
-    fortitude: 0,
+    fortitude: 10,
     damage: 0,
-    text: 'Action discard your hand. X-tremeMeasures Matt Hardy, Jeff Hardy or Lita. bereversed.Unless the next card You must discard 1 card from your is a High Risk maneuver, you must a maneuver of 6D or less. it cannot If your next card played this turn is hand unless you are the Hardy Boyz, played after that maneuverthis turn OL',
+    text: "You must discard 1 card from your hand, unless you are the Hardy Boyz, Matt Hardy, Jeff Hardy or Lita. If your next card played this turn is a maneuver of 6D or less, it cannot be reversed. Unless the next card played after that maneuver this turn is a High Risk maneuver, you must discard your hand.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'you-can-t-cheat-an-honest-man',
