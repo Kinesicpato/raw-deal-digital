@@ -4485,6 +4485,7 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'chynas-running-lariat',
     name: "Chyna's Running Lariat",
     type: 'Maneuver',
+    copiesLimit: 1,
     subtypes: ['Strike'],
     extraTypes: ['Reversal'],
     traits: ['Multi', 'Unique', 'Special'],
@@ -4492,7 +4493,7 @@ export const CHYNA_CARDS: CardDef[] = [
     fortitude: 9,
     damage: 9,
     stun: 1,
-    text: 'As a reversal, reverse any card that allows your opponent to move cards from any player\'s Ringside. When successfully played, draw up to 1 card. When you are a female superstar and this card is in your hand and your Fortitude Rating is less than 9, you may discard this card and he cannot play reversal cards from hand to your next maneuver played this turn.',
+    text: "Strike+Strike / Reversal: Special. As a reversal, reverse any card that allows your opponent to move cards from any player's Ringside. When successfully played, draw up to 1 card. When you are a female superstar and this card is in your hand and your Fortitude Rating is less than 9, you may discard this card and he cannot play reversal cards from hand to your next maneuver played this turn.",
     set: 'Chyna',
   }),
   card({
