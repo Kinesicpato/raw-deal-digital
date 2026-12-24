@@ -2414,7 +2414,6 @@ export const CLASSIC_CARDS: CardDef[] = [
     fortitude: 0,
     damage: 0,
     text: "Action. Requirement: Allegiance: WWF. Can only be played after a successful maneuver or as Counter. Can only be reversed by Unique reversals. When your next card played this turn is a \"Classic\" maneuver, ignore \"Can only be played...\", it is +5D and can only be reversed from Arsenal.",
-    notes: 'Valores F/D del OCR; verificar.',
     set: 'ALE',
   }),
 ]
