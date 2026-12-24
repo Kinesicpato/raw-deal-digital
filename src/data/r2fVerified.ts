@@ -10,7 +10,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Angle's Leg Bar": { f: 4, d: 6, sv: null, src: "Set_16.0 #154/181 (PREMIUM RARE - Kurt Angle)" },
   "Angle's Uppercut": { f: 0, d: 4, sv: null, src: "GAB_20.0 #133/170 (PREMIUM RARE – Kurt Angle)" },
   "Ankle Lock": { f: 0, d: 2, sv: null, src: "Premiere_1.0 #57/150" },
-  "Apply Legal Leverage": { f: 2, d: 8, sv: null, src: "Set_13.0 #31/181 (D corregido por el usuario)" },
+  "Apply Legal Leverage": { f: 3, d: 8, sv: null, src: "Set_13.0 #31/181 (D corregido por el usuario) (corregido desde la página)" },
   "Arm Bar": { f: 0, d: 3, sv: null, src: "Premiere_1.0 #51/150" },
   "Arm Breaker": { f: 8, d: 3, sv: null, src: "Revolution3 #30/206 (D corregido por el usuario)" },
   "Armed Dangerous": { f: 0, d: 2, sv: null, src: "Royal_Rumble #06/90" },
