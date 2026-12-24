@@ -1498,13 +1498,13 @@ export const BOOKER_T_CARDS: CardDef[] = [
     id: 'distracted-by-sharmell',
     name: 'Distracted by Sharmell',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Run-in', 'Unique'],
     superstar: ['booker-t'],
     fortitude: 15,
     damage: 0,
     text: 'Action: Run-in. Search your opponent\'s Arsenal for 5 cards and remove them from the game. He shuffles his Arsenal. His Reversal cards to your next card played this turn are +25F.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
-    set: 'PDF',
+    set: "v19",
   }),
 ]
 
