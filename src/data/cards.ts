@@ -4806,7 +4806,7 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'whoo!',
     name: 'Whoo!',
     type: 'Action',
-    superstar: ['Kurt Angle'],
+    superstar: ["kurt-angle"],
     fortitude: 4,
     damage: 0,
     text: 'Your Chain cards cannot be reversed from your opponent’s Arsenal for the rest of the turn.',
