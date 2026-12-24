@@ -2485,11 +2485,10 @@ export const REVERSAL_EXTRAS_CARDS: CardDef[] = [
     name: 'Blown Spot',
     type: 'Reversal',
     traits: ['Special'],
-    fortitude: 0,
+    fortitude: 5,
     damage: 0,
     reverses: { maneuverTypes: ['Strike', 'High Risk'] },
-    text: 'Reversal: Special. If your Fortitude Rating is equal to or less than your opponent\'s Fortitude Rating, you may reverse any Strike or High Risk maneuver and end your opponent\'s turn. If played from your hand, the first card played on your next turn is #F, where # is equal to the Fortitude Value of the maneuver being reversed.',
-    notes: 'Valores F/D del OCR; verificar.',
+    text: "Reversal: Special. If your Fortitude Rating is equal to or less than your opponent's Fortitude Rating, you may reverse any Strike or High Risk maneuver and end your opponent's turn. If played from your hand, the first card played on your next turn is - #F, where # = F of the maneuver being reversed.",
     set: 'ALE',
   }),
   card({
