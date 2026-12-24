@@ -39,7 +39,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 3,
     text: "Submission. When this card is in your Ring area, your opponent discards 1 card in order to play an Action card.",
     set: "Survivor Series 3",
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'atomic-back-body-drop',
