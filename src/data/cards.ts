@@ -1070,8 +1070,7 @@ export const JERICHO_CARDS: CardDef[] = [
     fortitude: 0,
     damage: 3,
     reverses: { cardTitles: ['Irish Whip'] },
-    text: 'Strike / Reversal: Special. The card titled Irish Whip must be in your Ring area. May only reverse a maneuver played after the card titled Irish Whip. When successfully played, draw 1 card.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
+    text: "Strike / Reversal: Special. The card titled Irish Whip must be played before playing this card. May only reverse a maneuver played after the card titled Irish Whip.",
     set: 'PDF',
   }),
   card({
