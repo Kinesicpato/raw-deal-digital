@@ -442,14 +442,11 @@ export const OCR_CARDS: CardDef[] = [
     id: 'got-wood',
     name: 'Got Wood?',
     type: 'Action',
-    traits: ['Foreign Object', 'Object'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'hand. Action Got Wood? Buh-Buh Ray Dudley orD-Von If played by The Dudley Boyz, to 2 Foreign Object cards from Place any 1 Foreign Object card from your Ringside pile into your Dudley,you may insteadplace up your Ringside pile into your hand.',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. Place any 1 Foreign Object card from your Ringside pile into your hand. If played by The Dudley Boyz, Buh-Buh Ray Dudley or D-Von Dudley, you may instead place up to 2 Foreign Object cards from your Ringside pile into your hand.",
+    set: "V5",
   }),
   ocrCard({
     id: 'gut-punch',
