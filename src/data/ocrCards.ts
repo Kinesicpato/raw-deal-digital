@@ -452,14 +452,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'gut-punch',
     name: 'Gut Punch',
     type: 'Maneuver',
+    traits: ["Survivor Series"],
     subtypes: ['Strike'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Strike SURVIVOR SERIES Gut Punch greater than 3. discard # cards and put # When successfully played Ringside pile. # cannot be opponent\'s Ring area into his non-Maneuver cards fromyour',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Strike. When successfully played, discard # cards and put # non-Maneuver cards from your opponent's Ring area into his Ringside pile. # cannot be greater than 3.",
+    set: "Survivor Series 2",
   }),
   ocrCard({
     id: 'have-a-nice-day',
