@@ -268,13 +268,11 @@ export const OCR_CARDS: CardDef[] = [
     name: 'Everybody Wants (and Needs) a... Snow Job?',
     type: 'Action',
     traits: ['Run-in'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action: Run-in cannot be reversed. O.B. If played by Al Snow, this card and hand into his Ringside pile. Draw cards up to the total Stun hand. Look at opponent\'s hand. with Stun Value in his Ring area Value in opponent\'s Ring area or force opponent to place all cards Cannot beplayed againstAl Snow. You must discard 3 cards from your Everybody Wants (and Needs) a...Snow Job?',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action: Run-in. Cannot be played against Al Snow. If played by Al Snow, this card cannot be reversed. You must discard 3 cards from your hand. Look at opponent's hand. Draw cards up to the total Stun Value in opponent's Ring area or force opponent to place all cards with Stun Value in his Ring area and hand into his Ringside pile.",
+    set: "V5",
   }),
   ocrCard({
     id: 'extreme-monkey-flip',
