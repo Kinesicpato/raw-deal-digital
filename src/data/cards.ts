@@ -4070,12 +4070,11 @@ export const SHELTON_BENJAMIN_CARDS: CardDef[] = [
     name: "I've Seen the Light",
     type: 'Reversal',
     traits: ['Special'],
-    superstar: ['Shelton Benjamin'],
+    superstar: ["shelton-benjamin"],
     fortitude: 2,
     damage: 0,
-    text: 'Reverse any non-unique card if it is not the first card played this turn and end your opponent\'s turn. If the first card played on your next turn is a maneuver, it can only be reversed from his Arsenal.',
-    reverses: { maneuverTypes: ['*'] },
-    set: 'Shelton Benjamin',
+    text: "Reversal: Special. Reverse any non-unique card if it is not the first card played this turn and end your opponent's turn. If the first card played on your next turn is a maneuver, it can only be reversed from his Arsenal.",
+    set: "v20",
   }),
 ]
 
