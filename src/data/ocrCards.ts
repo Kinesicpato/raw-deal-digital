@@ -350,14 +350,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'flying-reverse-elbow',
     name: 'Flying Reverse Elbow',
     type: 'Maneuver',
+    extraTypes: ["Action"],
     subtypes: ['High Risk'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'hand. High Risk / Action Flying Reverse Elbow As a maneuver, can only be Value for this Action is F: 0. this will cause no damage to opponent, and the Fortitude As an action, you may discard this card and draw a card. Doing played, discard 1 card from your theTop Rope:Whensuccessfully played after the card titled From',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "High Risk / Action. As a maneuver, can only be played after the card titled From the Top Rope. When successfully played, discard 1 card from your hand. As an action, you may discard this card and draw a card. Doing this will cause no damage to opponent, and the Fortitude Value for this Action is F: 0.",
+    set: "V5",
   }),
   ocrCard({
     id: 'flying-tope',
