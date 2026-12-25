@@ -420,14 +420,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'get-the-f-out',
     name: 'Get the "F" Out!',
     type: 'Reversal',
-    traits: ['Unique', 'Special', 'Multi'],
-    superstar: ['mankind'],
+    traits: ["Special"],
 
     fortitude: 0,
     damage: 0,
-    text: 'opponent\'s turn. Reversal:Special Get the"F"Out! Multi card and end your ORcompletelyreverseany Reverse anynon-Trademark Fantasy Cards.NotFor Resalo.All ImagesUsedUnderFairUseGuidelinos Finisher Unique Maneuver card',
+    text: "Reversal: Special. Reverse any non-Trademark Finisher Unique Maneuver card OR completely reverse any Multi card and end your opponent's turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'go-for-the-cheap-pop',
