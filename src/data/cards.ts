@@ -1102,12 +1102,11 @@ export const JERICHO_CARDS: CardDef[] = [
   }),
   card({
     id: 'hmmm',
-    name: 'Hmm...',
+    name: "Hmmm",
     type: 'Action',
     fortitude: 0,
     damage: 0,
-    text: 'Action. Look at the top 5 cards of your Arsenal. You may either arrange them in any order or shuffle them into your Arsenal.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
+    text: "Action. Look at the top 5 cards of your Arsenal. You may either arrange them in any order or shuffle your Arsenal.",
     set: 'PDF',
   }),
   card({
