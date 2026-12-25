@@ -431,13 +431,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'go-for-the-cheap-pop',
     name: 'Go for the Cheap Pop!',
     type: 'Action',
-    superstar: ['rvd'],
+    traits: ["Face", "Survivor Series"],
 
     fortitude: 0,
     damage: 0,
-    text: 'Arsenal. SURVIVOR SERIES Action: Face GofortheCheapPop! Shuffleupto 3 cards from your Ringsidepile into your',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action: Face. Shuffle up to 3 cards from your Ringside pile into your Arsenal.",
+    set: "Survivor Series",
   }),
   ocrCard({
     id: 'got-wood',
