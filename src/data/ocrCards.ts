@@ -385,16 +385,13 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'from-the-top-rope',
     name: 'From the Top Rope',
-    type: 'Maneuver',
-    subtypes: ['High Risk'],
+    type: "Action",
     traits: ['Set-up'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action:Set-up -1* (Stun Value). FromtheTopRope shuffle your Arsenal,Ifyour next maneuver,you may disregard the "Canonlybeplayedafter..." text maneuver,put it in your hand and card played this turn is a High Risk playedStrikeorGrapplemaneuver. anditis+3Dandconsideredtohave Can only be played aftera successfuly SearchyourArsenalforany HighRisk Damate',
+    text: "Action: Set-up. Can only be played after a successfully played Strike or Grapple maneuver. Search your Arsenal for any High Risk maneuver, put it in your hand and shuffle your Arsenal. If your next card played this turn is a High Risk maneuver, you may disregard the \"Can only be played after... \" text and it is +3D and considered to have +1 ✩ (Stun Value).",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'front-chancery',
