@@ -174,6 +174,17 @@ abilityText:
     abilityText: "Before your Draw Segment, put 1 card from your Ringside pile at the bottom of your Arsenal.",
     backlashLimit: { preMatch: 10, midMatch: 10 },
   },
+  {
+    id: "mr-pay-per-view",
+    name: "Mr. Pay-Per-View",
+    value: 4,
+    handSize: 5,
+    brand: null,
+    alignment: "Both",
+    gender: "male",
+    abilityText: "When you play a Superstar-specific card, you may discard 1 card to ignore the \"Can only be played...\" text on it. Your non-Superstar-specific High Risk maneuver can only be reversed from your opponent's Arsenal. When you successfully play a High Risk maneuver and damage has been applied, end your turn. You may pack cards with the Rob Van Dam logo, but you do not count as that Superstar.",
+    backlashLimit: { preMatch: 10, midMatch: 10 },
+  },
 ]
 
 export const GENERIC_CARDS: CardDef[] = [
