@@ -522,13 +522,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'i-can-t-be-reading-this-right',
     name: 'I Can\'t Be Reading This Right',
     type: 'Action',
-    superstar: ['mankind'],
+    traits: ["Survivor Series"],
+    packRestrictions: { female: "forbidden" },
 
     fortitude: 0,
     damage: 0,
-    text: 'Action Superstars. ZASERIESY SURVIVOR into yourhand. Cannot bepackedby Female fever cards in your hand than When this card inyour Ringside the game and then put this card your opponent,youmayremove 1card in your Ringsidepilefrom pile,duringyou turn,if you have ICan\'tBe Reading This Right',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. Cannot be packed by Female Superstars. When this card in your Ringside pile, during you turn, if you have fever cards in your hand than your opponent, you may remove 1 card in your Ringside pile from the game and then put this card into your hand.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'judgment-day',
