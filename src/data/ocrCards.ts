@@ -407,14 +407,14 @@ export const OCR_CARDS: CardDef[] = [
     id: 'get-hardcore',
     name: 'Get Hardcore!',
     type: 'Action',
-    traits: ['Unique'],
+    copiesLimit: 1,
+    traits: ["Unique", "Survivor Series"],
     superstar: ['mankind', 'cactus-jack'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action Get Hardcore! -CactusJack When this card is in your trust me... you won\'t like it!" Ringside area all maneuvers played by all players are +3D. "You don\'t want to go where I\'ve been, unique MANKIND CAGTUS JACR',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. When this card is in your Ringside area all maneuvers played by all players are +3D.",
+    set: "Survivor Series",
   }),
   ocrCard({
     id: 'get-the-f-out',
