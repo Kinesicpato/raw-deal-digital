@@ -292,13 +292,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'face-the-music',
     name: 'Face the Music',
     type: 'Action',
-    superstar: ['mankind'],
+    traits: ["Face"],
 
-    fortitude: 0,
+    fortitude: 2,
     damage: 0,
-    text: 'Action: Face Face the Music discards from this card is 6. cards in your Ring area. The equal to the number of Face Your opponent discards cards maximum number of cards he',
+    text: "Action: Face. Your opponent discards cards equal to the number of Face cards in your Ring area. The maximum number of cards he discards from this card is 6.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'fall-away-suplex',
