@@ -374,15 +374,13 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'forearm-shot',
     name: 'Forearm Shot',
-    type: 'Reversal',
+    type: "Maneuver",
     subtypes: ['Strike'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Strike to it is +5F. Forearm Shot If your next card played this turn is a maneuver with a Stun Value, your opponent\'s reversal',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Strike. If your next card played this turn is a maneuver with a Stun Value, your opponent's reversal to it is +5F.",
+    set: "V5",
   }),
   ocrCard({
     id: 'from-the-top-rope',
