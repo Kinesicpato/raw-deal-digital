@@ -313,13 +313,12 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'fireman-s-carry',
     name: 'Fireman\'s Carry',
-    type: 'Reversal',
-    traits: ['Special'],
+    type: "Maneuver",
+    subtypes: ["Grapple"],
     fortitude: 0,
     damage: 0,
-    text: 'Reversal:Special opponent\'sturn. Elbowto theFace does7Dorless.Endyour stopmostanything."-JimRoss "Hardshotrighttothenose,thatwill Can reverseanymaneuverthat Damane',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Grapple. When successfully played, draw 1 card or look at your opponent's hand.",
+    set: "V5",
   }),
   ocrCard({
     id: 'five-star-frog-splash',
