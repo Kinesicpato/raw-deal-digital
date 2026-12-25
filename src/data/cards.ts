@@ -943,11 +943,9 @@ export const CACTUS_CARDS: CardDef[] = [
     name: 'Hardcore \'Til the End',
     type: 'Action',
     traits: ['Active'],
-    superstar: ['cactus-jack'],
     fortitude: 15,
     damage: 0,
-    text: 'Action. Cannot be reversed. Search your Arsenal for 1 Foreign Object card, reveal it to your opponent, put it into your hand, and shuffle your Arsenal. When this card is in your Ring area, if you have the card titled Hardcore Title Belt in your Ring area, your opponent\'s Maneuver cards are -1D. If your next card played this turn is a Foreign Object card, it is -4F.',
-    notes: 'Valores a verificar; -4F al siguiente Foreign Object no automatizado.',
+    text: "Action. Cannot be reversed. Search your Arsenal for 1 Foreign Object card, reveal it to your opponent, put it into your hand and shuffle your Arsenal. If your next card played this term is a Foreign Object card, it is -4F. When this card is in your Ring area, if you have the card titled Hardcore Title Belt in your Ring area, your opponent's Maneuver cards are -1D.",
     set: 'PDF',
   }),
   card({
