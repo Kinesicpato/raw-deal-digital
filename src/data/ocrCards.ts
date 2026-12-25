@@ -478,14 +478,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'head-butt',
     name: 'Head Butt',
     type: 'Maneuver',
+    traits: ["Survivor Series"],
     subtypes: ['Strike'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Strike Head Butt SURVIV(OR discard 1 card. When successfully played,',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Strike. When successfully played, discard 1 card.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'headlock-takedown',
