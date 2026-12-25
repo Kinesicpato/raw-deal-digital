@@ -1846,7 +1846,7 @@ export const RVD_CARDS: CardDef[] = [
     backlash: 'Mid-match',
     text: "Mid-match Action. Cannot be reversed. When this card is your Ring area, before your Draw Segment, if you have 3 or fewer cards in your hand, draw up to 2 cards. If an effect your opponent controls removes this card from your Ring area, draw up to 2 cards.",
     notes: 'Valores F/D verificados en línea (F:0, D:0). Draw condicional no automatizado.',
-    set: 'PDF',
+    set: "Velocity",
   }),
   card({
     id: 'r-v-d',
