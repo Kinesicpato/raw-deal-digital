@@ -2535,11 +2535,10 @@ export const REVERSAL_EXTRAS_CARDS: CardDef[] = [
     name: 'I\'m Desperate',
     type: 'Action',
     traits: ['Face'],
-    fortitude: 0,
+    fortitude: 2,
     damage: 0,
     text: 'Action: Face. Can only be played when your Fortitude Rating is less than your opponent\'s Fortitude Rating or you have at least 5 fewer cards in your hand than him. Your next card played this turn cannot be reversed.',
-    notes: 'Valores F/D del OCR; verificar.',
-    set: 'ALE',
+    set: "V11",
   }),
 ]
 
