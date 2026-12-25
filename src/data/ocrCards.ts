@@ -340,13 +340,11 @@ export const OCR_CARDS: CardDef[] = [
     name: 'Flying Head Scissors',
     type: 'Maneuver',
     subtypes: ['High Risk'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'WALLY High Risk or greater maneuver. Flying Head Scissors When successfully played,if Canonlybeplayedaftera3D isa HighRiskmaneuver,your Matt Hardy or Jeff Hardy a 2D greater maneuver.If played your nextcardplayed thisturn byEddieGuerrero,HardyBoyz, opponent\'sreversaltoitis+8F.',
+    text: "High Risk. Can only be played after a 3D or greater maneuver. If played by Eddie Guerrero, Hardy Boyz, Matt Hardy or Jeff Hardy a 2D or greater maneuver. When successfully played, if your next card played this turn is a High Risk maneuver, your opponent's reversal to it is +8F.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'flying-reverse-elbow',
