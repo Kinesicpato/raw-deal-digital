@@ -4392,11 +4392,12 @@ export const VITOCO_CARDS: CardDef[] = [
     id: 'how-important-is-it',
     name: 'How Important Is It?',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Unique'],
     fortitude: 10,
     damage: 0,
     backlash: 'Mid-match',
-    text: 'When this card is in your Ring area, you cannot play Mid-match cards and during your opponent\'s turn, before his Draw Segment, he may discard 2 cards. If he does not, his Superstar Ability is blank until the start of his next turn.',
+    text: "Mid-match Action. When this card is in your Ring area, you cannot play Mid-match cards and during your opponent's turn, before his Draw Segment, he may discard 2 cards. If he does not, his Superstar Ability is blank until the start of his next turn.",
     set: 'Vitoco',
   }),
   card({
