@@ -76,7 +76,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Happy You're Here, Happier You're Gone": { f: 5, d: 0, sv: null, src: "Mania_5.0 #81/150" },
   "Have a Nice Day!": { f: 5, d: 0, sv: null, src: "Premiere_1.0 #132/150" },
   "Head Butt": { f: 0, d: 4, sv: null, src: "Premiere_1.0 #3/150" },
-  "Headlock Takedown": { f: 0, d: 5, sv: null, src: "Premiere_1.0 #32/150" },
+  "Headlock Takedown": { f: 0, d: 1, sv: null, src: "Premiere_1.0 #32/150 (corregido desde la página)" },
   "Hip Toss": { f: 0, d: 3, sv: null, src: "Premiere_1.0 #23/150" },
   "Hmm...": { f: 0, d: 0, sv: null, src: "Premiere_1.0 #82/150" },
   "Hold the Phone!": { f: 2, d: 0, sv: null, src: "SurvivorSeries3 ##071/643 Hold the Phone! (V)" },
