@@ -262,7 +262,6 @@ export const OCR_CARDS: CardDef[] = [
     damage: 0,
     text: "Strike. Your opponent cannot play the card titled Over Sell Maneuver immediately after you play this card. When successfully played, you may draw 1 card.",
     set: "v17",
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'everybody-wants-and-needs-a-snow-job',
