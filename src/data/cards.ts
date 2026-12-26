@@ -2041,12 +2041,11 @@ export const RVD_CARDS: CardDef[] = [
     id: 'maintain-hold',
     name: 'Maintain Hold',
     type: 'Action',
-    traits: ['Multi'],
+    traits: ["Throwback", "Survivor Series", "Multi"],
     fortitude: 10,
     damage: 0,
-    text: 'Action + Action. Can only be played after a successfully played non-Restricted-Modification-Symbol Submission maneuver. End your turn. The maintained maneuver is not considered a Multi maneuver. You and your opponent cannot play any cards that do not reverse the maintained maneuver until it is reversed. Once during each of your turns, the maintained maneuver does its damage again with any effects. If the maintained maneuver is reversed, it is no longer considered maintained.',
-    notes: 'Valores F/D del OCR; verificar.',
-    set: 'ALE',
+    text: "Action + Action. Can only be played after a successfully played non Restricted Modification Symbol Submission maneuver. End your turn. The maintained maneuver is not considered a Multi maneuver. You and your opponent cannot play any cards that do not reverse the maintained maneuver until it is reversed. Once during each of your turns, the maintained maneuver does its damage along with any effects. If the maintained maneuver is reversed, it is no longer considered maintained.",
+    set: "Survivor Series 3",
 }),
   ]
 
