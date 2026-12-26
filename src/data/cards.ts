@@ -5197,6 +5197,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     id: 'managed-by-paul-heyman',
     name: 'Managed by Paul Heyman',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Manager', 'Heel', 'Universally Unique'],
     backlash: 'Pre-match',
     fortitude: 0,
