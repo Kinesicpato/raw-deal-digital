@@ -1059,12 +1059,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'surprise-technical-drop-kick',
     name: 'Surprise Technical Drop Kick',
     type: 'Maneuver',
+    extraTypes: ["Action"],
     traits: ['Special'],
     fortitude: 0,
     damage: 0,
     text: 'putsntoyeurhird wahLachnicalnthotiue,wd cannctbereveredbyDrocaro Asanacton,cannot bereversed SparchyeurArsenalforamwtve netyourfirst cardplayed ofthetern. ostad thicardadthendraw1card Kareversareverseamymneuverif AamineowerRs-0,anfwhenits Ispothisfistcarepayedqftretm SurpriseTechntcal Drop Kick HighRisk/Action/Reversal:Special webruu Pertttade',
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'technical-drop-kick',
