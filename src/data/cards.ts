@@ -5756,6 +5756,19 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Mid-match Action. Can only be played when your opponent did not attempt to play a maneuver during his last turn and you have fewer cards in your hand than him. He descends # cards, where # is equal to the number of cards he has in his hand greater than you have in your hand.",
     set: "Set_13.0",
   }),
+  card({
+    id: "shades-of-the-great-one",
+    name: "Shades of the Great One",
+    type: "Action",
+    subtypes: [],
+    traits: ["Feud", "Object", "Active", "Face", "Survivor Series"],
+    superstar: ["the-rock"],
+    backlash: "Pre-match",
+    fortitude: 0,
+    damage: 0,
+    text: "Pre-match Object. Your Starting Hand Size is +1. When this card is in your Ring area, during your turn you may put this card into your Ringside pile and your next card played this turn is -10F or your opponent's Reversal cards to it are +10F.",
+    set: "Survivor Series 3",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
