@@ -1137,14 +1137,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'tonight-i-unleash-hell',
     name: 'Tonight I Unleash Hell',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Unique', 'Permanent'],
-    superstar: ['mankind'],
 
-    fortitude: 0,
+    fortitude: 8,
     damage: 0,
-    text: 'intoyourhand. Action:Movie TonightIUnleash Hell Cold Steve Austin or The Rattlesnake. area with the word "hell"in the title. Remove all cards in your hand from the During your next turn, before your Draw Segment, discard your hand and then put equal to the number of cards in your Ring Cannot be reversed when played by Stone cards from your Ringside pile into your hand game and put all cards in your Ringside pile unique permanent',
+    text: "Action: Movie. Cannot be reversed when played by Stone Cold Steve Austin or The Rattlesnake. Remove all cards in your hand from the game and put all cards in your Ringside pile into your hand. During your next turn, before your Draw Segment, discard your hand and then put cards from your Ringside pile into your hand equal to the number of cards in your Ring area with the word \"hell\" in the title.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'tornado-takedown-of-doom',
