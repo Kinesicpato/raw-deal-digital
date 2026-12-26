@@ -5037,6 +5037,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     id: 'managed-by-vince-mcmahon-tb',
     name: 'Managed by Vince McMahon',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Manager', 'Universally Unique'],
     backlash: 'Pre-match',
     fortitude: 0,
