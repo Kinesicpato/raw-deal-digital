@@ -897,14 +897,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'shoot-headlock',
     name: 'Shoot Headlock',
     type: 'Maneuver',
+    traits: ["Survivor Series"],
     subtypes: ['Submission'],
-    superstar: ['mankind'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Submission playthiscard. SURVIVOR card into your hand. ShootHeadlock pile,duringyourturn you may Cannotbereversedbythecard discard2cardsandthenputthis Maneuverimmediatelyafteryou Whenthiscard is inyour Ringside cannotplaythecardtitledOverSell titledBreaktheHold.Youropponent',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Submission. Cannot be reversed by the card titled Break the Hold. Your opponent cannot play the card titled Over Sell Maneuver immediately after you play this card. When this card is in your Ringside pile, during your turn you may discard 2 cards and then put this card into your hand.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'shoot-punch',
