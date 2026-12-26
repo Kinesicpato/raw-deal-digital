@@ -27,29 +27,104 @@ export function isChainCard(c: CardDef): boolean {
 }
 
 /**
- * Deck construction rules (Etapa 1.3 / 3.1):
- *   - 60 cards + 1 Superstar (configurable; Kurt has standard 60)
- *   - max 3 copies of a given card
- *   - Set-up cards: unlimited copies
- *   - Face and Heel cannot be mixed unless the Superstar says otherwise
- *   - Raw and SmackDown! logos cannot be mixed
- *   - Female Superstars cannot pack cards that forbid Female
+ * Deck construction rules — rulebook v17 + FAQ omnifaq (ver `validateDeck`
+ * y `validateBacklashDeck` para el detalle de cada regla).
  */
 export interface ValidationIssue {
   code: string
   message: string
 }
 
+/**
+ * Copies limit (rulebook + FAQ omnifaq):
+ *   - Unique / Universally Unique → 1 por Arsenal (aunque sean Set-up)
+ *   - Set-up → sin límite
+ *   - el resto → copias impresas o 3
+ */
 export function getCopiesLimit(card: CardDef): number {
-  if (card.traits?.includes('Set-up')) return Infinity
+  const traits = card.traits ?? []
+  if (traits.includes('Unique') || traits.includes('Universally Unique')) return 1
+  if (traits.includes('Set-up')) return Infinity
   return card.copiesLimit ?? 3
 }
 
+/**
+ * Marca de una carta: la impresa en `brand` o la que declara su trait
+ * (Raw / SmackDown). Casi ninguna carta trae `brand`, así que el trait es la
+ * fuente real en el catálogo.
+ */
+export function cardBrand(c: CardDef): 'Raw' | 'SmackDown' | null {
+  if (c.brand) return c.brand
+  const traits = (c.traits ?? []).map((t) => t.toLowerCase())
+  if (traits.includes('raw')) return 'Raw'
+  if (traits.includes('smackdown')) return 'SmackDown'
+  return null
+}
+
+/**
+ * ¿Puede este Superstar mezclar cartas Face y Heel? El FAQ omnifaq solo lo
+ * permite con la errata de Kurt Angle: "You can pack both Face and Heel cards"
+ * (y afecta también al Backlash deck). Ningún otro Superstar puede.
+ */
+const FACE_HEEL_EXCEPTIONS = new Set(['kurt-angle'])
+
+export function canPackFaceAndHeel(s: { id?: string; abilityText?: string }): boolean {
+  if (s.abilityText && /both\s+Face\s+and\s+Heel/i.test(s.abilityText)) return true
+  return s.id !== undefined && FACE_HEEL_EXCEPTIONS.has(s.id)
+}
+
+/** ¿La carta tiene el trait `face`/`heel` sin el opuesto? */
+function hasOnlyTrait(c: CardDef, trait: 'Face' | 'Heel'): boolean {
+  const traits = c.traits ?? []
+  const other = trait === 'Face' ? 'Heel' : 'Face'
+  return traits.includes(trait) && !traits.includes(other)
+}
+
+interface DeckMix {
+  face: boolean
+  heel: boolean
+  cheater: boolean
+  fan: boolean
+  brands: Set<string>
+}
+
+function emptyMix(): DeckMix {
+  return { face: false, heel: false, cheater: false, fan: false, brands: new Set() }
+}
+
+function accumulateMix(mix: DeckMix, c: CardDef): void {
+  const traits = c.traits ?? []
+  // Una carta con Face y Heel a la vez no es, por sí sola, una mezcla.
+  if (hasOnlyTrait(c, 'Face')) mix.face = true
+  if (hasOnlyTrait(c, 'Heel')) mix.heel = true
+  if (traits.includes('Cheater')) mix.cheater = true
+  if (traits.includes('Fan Favorite!')) mix.fan = true
+  const b = cardBrand(c)
+  if (b) mix.brands.add(b)
+}
+
+/**
+ * Deck construction rules (rulebook v17 + FAQ omnifaq):
+ *   - 60 cartas
+ *   - max 3 copias de una carta (Set-up sin límite, Unique/UU = 1)
+ *   - Throwback y original del mismo título comparten el límite de Unique
+ *   - Face y Heel no se mezclan (solo Kurt Angle puede, por errata del FAQ)
+ *   - Raw y SmackDown! no se mezclan (marca impresa o trait)
+ *   - Cheater y Fan Favorite! no se mezclan
+ *   - Superstar femenina: sin cartas que prohíban Female
+ *   - solo cartas con tu logo de Superstar
+ */
 export function validateDeck(
   ids: string[],
   superstarId: string,
   getCard: (id: string) => CardDef,
-  getSuperstar: (id: string) => { name: string; alignment: 'Face' | 'Heel' | 'Both'; gender: string; brand: string | null },
+  getSuperstar: (id: string) => {
+    name: string
+    alignment: 'Face' | 'Heel' | 'Both'
+    gender: string
+    brand: string | null
+    abilityText?: string
+  },
 ): { valid: boolean; issues: ValidationIssue[] } {
   const issues: ValidationIssue[] = []
   const superstar = getSuperstar(superstarId)
@@ -57,21 +132,26 @@ export function validateDeck(
   if (ids.length !== 60) {
     issues.push({
       code: 'deck-size',
-      message: `Your Arsenal must have exactly 60 cards (currently ${ids.length}).`,
+      message: `El Arsenal debe tener exactamente 60 cartas (actualmente ${ids.length}).`,
     })
   }
 
   const counts = new Map<string, number>()
-  const faces = new Set<string>()
-  const heels = new Set<string>()
-  const brands = new Set<string>()
+  const titles = new Map<string, { name: string; n: number; ids: Set<string>; unique: boolean }>()
+  const mix = emptyMix()
 
   for (const id of ids) {
     const c = getCard(id)
     counts.set(id, (counts.get(id) ?? 0) + 1)
-    if (c.traits?.includes('Face')) faces.add(id)
-    if (c.traits?.includes('Heel')) heels.add(id)
-    if (c.brand) brands.add(c.brand)
+    accumulateMix(mix, c)
+
+    // Throwback + original: mismo título comparten el límite de Unique.
+    const key = c.name.trim().toLowerCase()
+    const t = titles.get(key) ?? { name: c.name, n: 0, ids: new Set<string>(), unique: false }
+    t.n += 1
+    t.ids.add(id)
+    t.unique = t.unique || (c.traits ?? []).includes('Unique') || (c.traits ?? []).includes('Universally Unique')
+    titles.set(key, t)
   }
 
   for (const [id, n] of counts) {
@@ -80,58 +160,163 @@ export function validateDeck(
     if (n > limit) {
       issues.push({
         code: 'max-copies',
-        message: `You have ${n} copies of "${c.name}" but the limit is ${limit === Infinity ? 'unlimited' : limit}.`,
+        message: `Tenés ${n} copias de "${c.name}"; el límite es ${limit === Infinity ? 'sin límite' : limit}.`,
       })
     }
     if (c.packRestrictions?.female === 'forbidden' && superstar.gender === 'female') {
-      issues.push({ code: 'female-forbidden', message: `"${c.name}" cannot be packed by Female Superstars.` })
+      issues.push({ code: 'female-forbidden', message: `"${c.name}" no puede ser incluida por Superstars femeninas.` })
     }
     if (c.superstar && c.superstar.length > 0 && !c.superstar.includes(superstarId)) {
-      issues.push({ code: 'logo', message: `"${c.name}" has the logo of a Superstar you are not playing.` })
+      issues.push({ code: 'logo', message: `"${c.name}" tiene el logo de un Superstar que no estás jugando.` })
     }
   }
 
-  if (superstar.alignment !== 'Both' && faces.size > 0 && heels.size > 0) {
-    // Only merge Face+Heel when the Superstar explicitly allows it.
+  // Si alguna versión del título es Unique, solo cabe 1 copia en total
+  // (regla de Throwback: comparten título para la construcción).
+  for (const t of titles.values()) {
+    if (t.unique && t.ids.size > 1 && t.n > 1) {
+      issues.push({
+        code: 'unique-title',
+        message: `Solo podés tener 1 copia de "${t.name}": las versiones Throwback y original cuentan como la misma carta.`,
+      })
+    }
+  }
+
+  if (mix.face && mix.heel && !canPackFaceAndHeel({ id: superstarId, abilityText: superstar.abilityText })) {
     issues.push({
       code: 'face-heel',
-      message: `${superstar.name} cannot pack both Face and Heel cards.`,
+      message: `${superstar.name} no puede mezclar cartas Face y Heel en el mismo mazo (solo Kurt Angle puede, por la errata del FAQ).`,
     })
   }
 
-  if (brands.size > 1) {
-    issues.push({ code: 'brand', message: 'You cannot pack both Raw and SmackDown! cards.' })
+  if (mix.brands.size > 1) {
+    issues.push({ code: 'brand', message: 'No podés mezclar cartas Raw y SmackDown! en el mismo mazo.' })
+  }
+
+  if (mix.cheater && mix.fan) {
+    issues.push({
+      code: 'cheater-fan',
+      message: 'No podés mezclar cartas Cheater y Fan Favorite! en el mismo mazo.',
+    })
   }
 
   return { valid: issues.length === 0 && ids.length === 60, issues }
 }
 
+/** Opciones extra de `validateBacklashDeck` (correspondencia con el Arsenal). */
+export interface BacklashValidationOptions {
+  /** Arsenal completo: el Backlash debe corresponderle (marca y Face/Heel). */
+  arsenal?: string[]
+  superstarId?: string
+  getSuperstar?: (id: string) => {
+    name?: string
+    abilityText?: string
+    backlashLimit?: { preMatch: number; midMatch: number }
+  }
+}
+
 /**
- * Backlash deck rules: max 20 cards, max 10 Pre-match, max 10 Mid-match,
- * only Pre-match/Mid-match card types, plus the same construction rules.
+ * Backlash deck rules (rulebook v17 + FAQ omnifaq): max 20 cards, max 10
+ * Pre-match, max 10 Mid-match (o lo que diga el Superstar), solo cartas
+ * Pre-match/Mid-match, límite de copias, y las mismas reglas de construcción
+ * que el Arsenal — además de corresponder a tu Arsenal (misma marca, misma
+ * alineación Face/Heel).
  */
 export function validateBacklashDeck(
   pre: string[],
   mid: string[],
   getCard: (id: string) => CardDef,
+  opts: BacklashValidationOptions = {},
 ): { valid: boolean; issues: ValidationIssue[] } {
   const issues: ValidationIssue[] = []
+  const all = [...pre, ...mid]
 
-  if (pre.length + mid.length > 20) {
-    issues.push({ code: 'backlash-size', message: 'Your Backlash deck may have a maximum of 20 cards.' })
-  }
-  if (pre.length > 10) {
-    issues.push({ code: 'backlash-pre', message: 'You may have up to 10 Pre-match cards.' })
-  }
-  if (mid.length > 10) {
-    issues.push({ code: 'backlash-mid', message: 'You may have up to 10 Mid-match cards.' })
-  }
-
-  for (const id of [...pre, ...mid]) {
-    const c = getCard(id)
-    if (c.backlash !== 'Pre-match' && c.backlash !== 'Mid-match') {
-      issues.push({ code: 'backlash-type', message: `"${c.name}" is not a Pre-match or Mid-match card.` })
+  // Lookup defensivo: un id vacío o desconocido no debe romper la validación.
+  let sOpts: { name?: string; abilityText?: string; backlashLimit?: { preMatch: number; midMatch: number } } | null = null
+  if (opts.superstarId && opts.getSuperstar) {
+    try {
+      sOpts = opts.getSuperstar(opts.superstarId)
+    } catch {
+      sOpts = null
     }
+  }
+
+  let preMax = 10
+  let midMax = 10
+  if (sOpts) {
+    preMax = sOpts.backlashLimit?.preMatch ?? 10
+    midMax = sOpts.backlashLimit?.midMatch ?? 10
+  }
+
+  if (all.length > 20) {
+    issues.push({ code: 'backlash-size', message: 'Tu Backlash deck puede tener como máximo 20 cartas.' })
+  }
+  if (pre.length > preMax) {
+    issues.push({
+      code: 'backlash-pre',
+      message: `Solo podés tener hasta ${preMax} cartas Pre-match en el Backlash (actualmente ${pre.length}).`,
+    })
+  }
+  if (mid.length > midMax) {
+    issues.push({
+      code: 'backlash-mid',
+      message: `Solo podés tener hasta ${midMax} cartas Mid-match en el Backlash (actualmente ${mid.length}).`,
+    })
+  }
+
+  const counts = new Map<string, number>()
+  const mix = emptyMix()
+  for (const id of all) {
+    const c = getCard(id)
+    counts.set(id, (counts.get(id) ?? 0) + 1)
+    if (c.backlash !== 'Pre-match' && c.backlash !== 'Mid-match') {
+      issues.push({ code: 'backlash-type', message: `"${c.name}" no es una carta Pre-match ni Mid-match.` })
+    }
+    accumulateMix(mix, c)
+  }
+
+  for (const [id, n] of counts) {
+    const c = getCard(id)
+    const limit = getCopiesLimit(c)
+    if (n > limit) {
+      issues.push({
+        code: 'max-copies',
+        message: `Tenés ${n} copias de "${c.name}" en el Backlash; el límite es ${limit === Infinity ? 'sin límite' : limit}.`,
+      })
+    }
+  }
+
+  if (mix.cheater && mix.fan) {
+    issues.push({
+      code: 'cheater-fan',
+      message: 'No podés mezclar cartas Cheater y Fan Favorite! en el mismo Backlash deck.',
+    })
+  }
+
+  // Marca y Face/Heel: el Backlash completo (Arsenal + Backlash) debe ser
+  // legal por sí mismo y corresponder al Arsenal.
+  const combined = emptyMix()
+  const arsenalCards = (opts.arsenal ?? []).map(getCard)
+  for (const c of arsenalCards) accumulateMix(combined, c)
+  for (const id of all) accumulateMix(combined, getCard(id))
+
+  if (combined.brands.size > 1) {
+    issues.push({
+      code: 'brand',
+      message: 'No podés mezclar cartas Raw y SmackDown!: tu Backlash deck debe corresponder a tu Arsenal.',
+    })
+  }
+
+  if (
+    combined.face &&
+    combined.heel &&
+    !canPackFaceAndHeel({ id: opts.superstarId, abilityText: sOpts?.abilityText })
+  ) {
+    const name = sOpts?.name || 'Tu Superstar'
+    issues.push({
+      code: 'face-heel',
+      message: `${name} no puede mezclar cartas Face y Heel en el Arsenal ni en el Backlash (solo Kurt Angle puede, por la errata del FAQ).`,
+    })
   }
 
   return { valid: issues.length === 0, issues }

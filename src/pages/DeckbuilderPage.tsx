@@ -2,7 +2,8 @@ import { useMemo, useRef, useState } from 'react'
 import { useAppStore } from '../store/useAppStore'
 import { ALL_CARDS, getCard, getSuperstar } from '../data/cards'
 import type { CardDef } from '../data/types'
-import { validateBacklashDeck, validateDeck, getCopiesLimit } from '../engine/rules'
+import { validateBacklashDeck, validateDeck, getCopiesLimit, type ValidationIssue } from '../engine/rules'
+import { Toast } from '../components/Toast'
 import { CardFace, CardDetailModal, CardRemoveModal } from '../components/CardView'
 import {
   CardFilters,
@@ -19,6 +20,18 @@ import { importDeckBytes, uniqueDeckName } from '../export/deckImport'
 type Back = 'none' | 'Pre-match' | 'Mid-match'
 
 type RemoveTarget = { id: string; zone: 'arsenal' | 'pre' | 'mid' }
+
+/**
+ * Códigos que NO se avisan: ya se ven en los contadores del panel
+ * (tamaño del mazo, falta de Superstar, límites del Backlash).
+ */
+const IGNORAR_AVISOS = new Set(['deck-size', 'no-superstar', 'backlash-size', 'backlash-pre', 'backlash-mid'])
+
+/** ¿Esta issue es nueva respecto de las anteriores y merece aviso? */
+function esAvisoNuevo(i: ValidationIssue, previas: ValidationIssue[]): boolean {
+  if (IGNORAR_AVISOS.has(i.code)) return false
+  return !previas.some((j) => j.code === i.code && j.message === i.message)
+}
 
 /** Sort key: superstars first, then yellow Maneuvers, hybrids, Actions, Reversals. */
 function colorRank(c: CardDef): number {
@@ -63,6 +76,7 @@ export function DeckbuilderPage() {
   const [backlashSearch, setBacklashSearch] = useState('')
   const [filters, setFilters] = useState<CardFilterState>(EMPTY_FILTERS)
   const [showFilters, setShowFilters] = useState(false)
+  const [notice, setNotice] = useState('')
   const [exporting, setExporting] = useState(false)
 
   const validation = useMemo(() => {
@@ -71,13 +85,46 @@ export function DeckbuilderPage() {
     }
     return validateDeck(arsenal, superstarId, getCard, (id) => {
       const s = getSuperstar(id)
-      return { name: s.name, alignment: s.alignment, gender: s.gender, brand: s.brand }
+      return { name: s.name, alignment: s.alignment, gender: s.gender, brand: s.brand, abilityText: s.abilityText }
     })
   }, [arsenal, superstarId])
   const backlashValidation = useMemo(
-    () => validateBacklashDeck(pre, mid, getCard),
-    [pre, mid],
+    () =>
+      validateBacklashDeck(pre, mid, getCard, {
+        arsenal,
+        superstarId: superstarId || undefined,
+        getSuperstar: (id) => {
+          const s = getSuperstar(id)
+          return { name: s.name, abilityText: s.abilityText, backlashLimit: s.backlashLimit }
+        },
+      }),
+    [pre, mid, arsenal, superstarId],
   )
+
+  /**
+   * Reglas de construcción violadas (excluye lo que ya se ve en los
+   * contadores: faltan/sobran cartas y los límites del Backlash).
+   */
+  const avisos = useMemo(() => {
+    const out: ValidationIssue[] = []
+    for (const i of [...validation.issues, ...backlashValidation.issues]) {
+      if (IGNORAR_AVISOS.has(i.code)) continue
+      // Una vez por regla violada (Arsenal y Backlash emiten mensajes distintos).
+      if (out.some((x) => x.code === i.code)) continue
+      out.push(i)
+    }
+    return out
+  }, [validation, backlashValidation])
+
+  /** Diferencia de issues provocada por agregar `id` al Arsenal (para avisar). */
+  const nuevasIssuesDeArsenal = (id: string): ValidationIssue[] => {
+    if (!superstarId) return []
+    const nuevas = validateDeck([...arsenal, id], superstarId, getCard, (sid) => {
+      const s = getSuperstar(sid)
+      return { name: s.name, alignment: s.alignment, gender: s.gender, brand: s.brand, abilityText: s.abilityText }
+    }).issues
+    return nuevas.filter((i) => esAvisoNuevo(i, validation.issues))
+  }
 
   /** Base de la lista (y de los conteos facetados): solo búsqueda, sin filtros. */
   const searchPool = useMemo(() => {
@@ -119,7 +166,12 @@ export function DeckbuilderPage() {
       setSuperstarId(c.superstar?.[0] ?? '')
       return
     }
-    if (canAddToArsenal(c)) setArsenal((a) => [...a, id])
+    if (!canAddToArsenal(c)) return
+    // Notificación al momento de construir: si esta carta rompe una regla de
+    // construcción que no se violaba antes, avisamos en el toast.
+    const nuevas = nuevasIssuesDeArsenal(id)
+    setArsenal((a) => [...a, id])
+    if (nuevas.length > 0) setNotice(nuevas.map((i) => i.message).join(' '))
   }
   const removeFromArsenal = (id: string) => {
     setArsenal((a) => {
@@ -133,11 +185,32 @@ export function DeckbuilderPage() {
   const addBacklash = (id: string, where: Back) => {
     const c = getCard(id)
     if (c.backlash !== where) return
-    if (where === 'Pre-match') {
-      setPre((a) => (a.length < 10 ? [...a, id] : a))
-    } else {
-      setMid((a) => (a.length < 10 ? [...a, id] : a))
+    let preMax = 10
+    let midMax = 10
+    if (superstarId) {
+      const s = getSuperstar(superstarId)
+      preMax = s.backlashLimit?.preMatch ?? 10
+      midMax = s.backlashLimit?.midMatch ?? 10
     }
+    const prev = where === 'Pre-match' ? pre : mid
+    const limite = where === 'Pre-match' ? preMax : midMax
+    if (prev.length >= limite) return
+
+    // Misma notificación que en el Arsenal: reglas nuevas que rompe esta carta.
+    const nextPre = where === 'Pre-match' ? [...pre, id] : pre
+    const nextMid = where === 'Mid-match' ? [...mid, id] : mid
+    const nuevas = validateBacklashDeck(nextPre, nextMid, getCard, {
+      arsenal,
+      superstarId: superstarId || undefined,
+      getSuperstar: (sid) => {
+        const s = getSuperstar(sid)
+        return { name: s.name, abilityText: s.abilityText, backlashLimit: s.backlashLimit }
+      },
+    }).issues.filter((i) => esAvisoNuevo(i, [...validation.issues, ...backlashValidation.issues]))
+
+    if (where === 'Pre-match') setPre((a) => [...a, id])
+    else setMid((a) => [...a, id])
+    if (nuevas.length > 0) setNotice(nuevas.map((i) => i.message).join(' '))
   }
 
   const confirmRemove = () => {
@@ -397,6 +470,17 @@ export function DeckbuilderPage() {
             {backlashValidation.valid ? <span className="deckcount ok">{pre.length + mid.length}/20 Backlash</span> : <span className="deckcount bad">{pre.length + mid.length}/20 Backlash</span>}
           </div>
 
+          {avisos.length > 0 && (
+            <div className="deck-warnings" role="alert">
+              <div className="dw-title">⚠ Reglas de construcción violadas</div>
+              <ul>
+                {avisos.map((i, k) => (
+                  <li key={`${i.code}-${k}`}>{i.message}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="big-label">Arsenal ({arsenal.length})</div>
           <div className="chiprow">
             {arsenal.map((id, i) => (
@@ -529,6 +613,7 @@ export function DeckbuilderPage() {
       <CardDetailModal id={detail} onClose={() => setDetail(null)} />
       <CardRemoveModal id={pendingRemove?.id ?? null} onConfirm={confirmRemove} onCancel={() => setPendingRemove(null)} />
       <CardZoomPreview id={zoom} />
+      {notice && <Toast message={notice} onClose={() => setNotice('')} />}
     </div>
   )
 }
