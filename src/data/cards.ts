@@ -940,6 +940,7 @@ export const CACTUS_CARDS: CardDef[] = [
     id: 'cactus-stump-puller-piledriver',
     name: 'Stump-Puller Piledriver',
     type: 'Maneuver',
+    stun: 2,
     copiesLimit: 1,
     subtypes: ['Trademark Finisher'],
     traits: ['Unique'],
