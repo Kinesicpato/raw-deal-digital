@@ -4194,7 +4194,7 @@ export const SET1509_CARDS: CardDef[] = [
     packRestrictions: { female: "forbidden" },
     stun: 1,
     subtypes: ['Grapple'],
-    traits: ['Multi'],
+    traits: ["Multi", "Bash"],
     fortitude: 3,
     damage: 7,
     text: 'Cannot be packed by Female Superstars.',
