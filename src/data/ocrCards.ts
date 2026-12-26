@@ -824,14 +824,14 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'roll-out-of-the-way',
     name: 'Roll Out of the Way',
-    type: 'Maneuver',
-    superstar: ['rvd'],
+    type: "Action",
+    extraTypes: ["Reversal"],
+    reverses: { maneuverTypes: ["High Risk"] },
 
     fortitude: 0,
     damage: 0,
-    text: 'card. SURVIVOR RollOutoftheWay fntoyourArsenalanddraw1 Action/Reversal:HighRisk Asan action,shufflethiscard and end your opponent\'s turn. As a reversal,when overturned reverseanyHighRiskmaneuver',
+    text: "As an action, shuffle this cad into your Arsenal and draw 1 card. As a reversal, when overturned, reverse any High Risk maneuver and end your opponent's turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'rolling-takedown',
