@@ -932,14 +932,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'sloppy-very-sloppy',
     name: 'Sloppy... Very Sloppy',
     type: 'Reversal',
-    traits: ['Special'],
-    superstar: ['mankind'],
+    reverses: { maneuverTypes: ["*"] },
+    traits: ["Special", "Face"],
 
     fortitude: 0,
     damage: 15,
-    text: 'opponent\'s turn. Reversal:Special:Face Moolah,thiscardis-10F. Sloppy... Very Sloppy When played from your hand, When playedby Mae Young or FantasyCards.NotFor Rosale.All ImagesUsedUnderFairUseGuidelines. reverse any card and end your',
+    text: "Reversal: Special: Face. When played by Mae Young or Moolah, this card is -10F. When played from your hand, reverse any card and end your opponent's turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'snap-neckbreaker',
