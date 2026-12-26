@@ -73,7 +73,7 @@ abilityText:
     alignment: 'Both',
     gender: 'male',
     abilityText:
-      'Your Starting Hand Size is 7. (Perfil de muestra; habilidad sin automatizar en v1).',
+      "Once during each of your turns, you may discard 1 Strike or High Risk Maneuver card and if your next card played this turn is a Strike or High Risk maneuver, it is -# F, where # is equal to discarded maneuver's Fortitude. The maximum number of Mid-match cards you may have in your Ring area increased by 2. Your cards titled Chair Shot are not considered Heel cards.",
     backlashLimit: { preMatch: 10, midMatch: 10 },
   },
   {
