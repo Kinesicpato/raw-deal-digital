@@ -1139,11 +1139,11 @@ export const JERICHO_CARDS: CardDef[] = [
     id: 'shake-it-off',
     name: 'Shake It Off',
     type: 'Action',
+    traits: ["Survivor Series"],
     fortitude: 0,
     damage: 0,
     text: 'Action. Can only be played if your Fortitude Rating is less than your opponent\'s Fortitude Rating. Put 1 card from your opponent\'s Ring area into his Ringside pile. The removed card\'s Damage cannot be greater than your Fortitude Rating.',
-    notes: 'Valores F/D provisionales del OCR; verificar.',
-    set: 'PDF',
+    set: "Survivor Series 2",
   }),
   card({
     id: 'y2j',
