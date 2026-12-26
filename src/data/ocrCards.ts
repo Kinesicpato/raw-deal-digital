@@ -534,13 +534,11 @@ export const OCR_CARDS: CardDef[] = [
     id: 'judgment-day',
     name: 'Judgment Day',
     type: 'Action',
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action Judgment Day titled No Chance in Hell! HEEL cards in his Ring area. Choose one: You may shuffle a Cannot be reversed by the card equal to the number of FACE or number of FACE or HEEL cards in must overturn a number of cards your Ring area, or your opponent pile into your Arsenal equal to the number of cards from your Ringside',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. Cannot be reversed by the card titled No Chance in Hell! Choose one: You may shuffle a number of cards from your Ringside pile into your Arsenal equal to the number of FACE or HEEL cards in your Ring area, or your opponent must overturn a number of cards equal to the number of FACE or HEEL cards in his Ring area.",
+    set: "V5",
   }),
   ocrCard({
     id: 'kane-s-chokeslam',
