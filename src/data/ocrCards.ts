@@ -913,9 +913,8 @@ export const OCR_CARDS: CardDef[] = [
     traits: ['Throwback'],
     fortitude: 0,
     damage: 0,
-    text: 'Strike throwback ShootPunch fromthegame. you play this card. If this card is not successfully your opponent\'s Ringside pile Cannotbe reversed bythecard cannot play the card titled Over played,remove upto 2cardsin titled StepAside.Youropponent Sell Maneuverimmediatelyafter',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Strike. Cannot be reversed by the card titled Step Aside. Your opponent cannot play the card titled Over Sell Maneuver immediately after you play this card. If this card is not successfully played, remove up to 2 cards in your opponent's Ringside pile from the game.",
+    set: "v19",
   }),
   ocrCard({
     id: 'sidewalk-slam',
