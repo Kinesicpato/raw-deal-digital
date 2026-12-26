@@ -30,6 +30,7 @@ export type CardTrait =
   | 'Fan Favorite!'
   | 'Ace'
   | 'Survivor Series'
+  | 'Bash'
   | 'Wrestling'
   | 'Event'
   | 'Venue'
