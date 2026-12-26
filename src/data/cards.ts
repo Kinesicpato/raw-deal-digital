@@ -4900,10 +4900,10 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'love-fury-passion-energy',
     name: 'Love-fury-passion-energy',
     type: 'Action',
-    superstar: ['Edge'],
+    superstar: ["edge"],
     fortitude: 15,
     damage: 0,
-    text: 'As an action, put 1 other card from your Ring area into your hand, put 1 card from your opponent\'s Ring area into his Ringside pile, and end your turn.',
+    text: "As an action, put 1 other card from your Ring area into your hand, put 1 card from your opponent's Ring area into his Ringside pile, and end your turn. As a reversal, this card is -15F, reverse any High Risk maneuver and end your opponent's turn. Draw up to 3 cards.",
     set: 'Kurt Angle',
   }),
    card({
