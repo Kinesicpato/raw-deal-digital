@@ -4191,6 +4191,8 @@ export const SET1509_CARDS: CardDef[] = [
     id: 'bash-suplex',
     name: 'Bash Suplex',
     type: 'Maneuver',
+    packRestrictions: { female: "forbidden" },
+    stun: 1,
     subtypes: ['Grapple'],
     traits: ['Multi'],
     fortitude: 3,
