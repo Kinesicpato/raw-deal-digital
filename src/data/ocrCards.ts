@@ -971,9 +971,8 @@ export const OCR_CARDS: CardDef[] = [
     subtypes: ['Strike'],
     fortitude: 0,
     damage: 0,
-    text: 'Strike Spinning Heel Kick Whensuccessfullyplayed, here tonight!Michael Cole "Amazing athleticism being shown opponent must discard 1 card. 2000WerdWnestlingFederatioEnt',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Strike. When successfully played, opponent must discard 1 card.",
+    set: "Core",
   }),
   ocrCard({
     id: 'splash',
