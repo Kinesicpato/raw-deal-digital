@@ -759,13 +759,11 @@ export const OCR_CARDS: CardDef[] = [
     name: 'Over Sell Maneuver',
     type: 'Reversal',
     traits: ['Special'],
-    superstar: ['mankind'],
 
     fortitude: 0,
     damage: 0,
-    text: 'played maneuver. SERIES SURVIVOR Reversal: Special Damage. Draw up to 2 cards. Over Sell Maneuver Can only be played after a successfully the turn and end your opponent\'s turn. Overturn cards equal to the maneuver\'s Two Man Power Trip,The Rattlesnake, Big The Undertaker, Deadman Inc, Kane, Tazz, Poppa Pump,Gene Snitsky,orHeidenreich. Blank that maneuver\'s text until the end of Cannot be packed by Stone Cold Steve Austin,',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Reversal: Special. Cannot be packed by Stone Cold Steve Austin, The Undertaker, Deadman Inc, Kane, Tazz, Two Man Power Trip, The Rattlesnake, Big Poppa Pump, Gene Snitsky, or Heidenreich. Can only be played after a successfully played maneuver. Blank that maneuver's text until the end of the turn and end your opponent's turn. Overturn cards equal to the maneuver's Damage. Draw up to 2 cards.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'panic-grab',
