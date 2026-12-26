@@ -5140,6 +5140,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     id: 'old-school-manager',
     name: 'Old School Manager',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Manager', 'Universally Unique'],
     backlash: 'Pre-match',
     fortitude: 0,
