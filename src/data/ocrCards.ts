@@ -948,7 +948,7 @@ export const OCR_CARDS: CardDef[] = [
     traits: ['Heat'],
     fortitude: 0,
     damage: 0,
-    text: "Grapple: Heat. When successfully played, you may search your Arsenal for the card named Snap Neckbreaker, reveal it, put it into your hand, and shuffle your Arsenal.",
+    text: "Grapple: Heat. 4 damage.",
     set: "Survivor Series 3",
   }),
   ocrCard({
