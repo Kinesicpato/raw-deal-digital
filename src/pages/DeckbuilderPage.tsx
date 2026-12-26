@@ -30,7 +30,9 @@ const IGNORAR_AVISOS = new Set(['deck-size', 'no-superstar', 'backlash-size', 'b
 /** ¿Esta issue es nueva respecto de las anteriores y merece aviso? */
 function esAvisoNuevo(i: ValidationIssue, previas: ValidationIssue[]): boolean {
   if (IGNORAR_AVISOS.has(i.code)) return false
-  return !previas.some((j) => j.code === i.code && j.message === i.message)
+  // Por código, no por mensaje: algunos mensajes cambian según las cartas
+  // ofensoras (bash) y no queremos volver a avisar por la misma regla.
+  return !previas.some((j) => j.code === i.code)
 }
 
 /** Sort key: superstars first, then yellow Maneuvers, hybrids, Actions, Reversals. */

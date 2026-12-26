@@ -85,11 +85,12 @@ interface DeckMix {
   heel: boolean
   cheater: boolean
   fan: boolean
+  bash: boolean
   brands: Set<string>
 }
 
 function emptyMix(): DeckMix {
-  return { face: false, heel: false, cheater: false, fan: false, brands: new Set() }
+  return { face: false, heel: false, cheater: false, fan: false, bash: false, brands: new Set() }
 }
 
 function accumulateMix(mix: DeckMix, c: CardDef): void {
@@ -99,8 +100,37 @@ function accumulateMix(mix: DeckMix, c: CardDef): void {
   if (hasOnlyTrait(c, 'Heel')) mix.heel = true
   if (traits.includes('Cheater')) mix.cheater = true
   if (traits.includes('Fan Favorite!')) mix.fan = true
+  if (traits.includes('Bash')) mix.bash = true
   const b = cardBrand(c)
   if (b) mix.brands.add(b)
+}
+
+/**
+ * Traits prohibidos en cartas genéricas cuando se packean cartas BASH
+ * (FAQ, entrada "BASH"): Face, Heel, Raw, SmackDown!, Chain, Heat o Volley.
+ */
+const BASH_BANNED_TRAITS = ['Face', 'Heel', 'Chain', 'Heat', 'Volley'] as const
+
+/**
+ * ¿Es una carta genérica (sin logo de Superstar) con un trait prohibido para
+ * mazos con BASH? Las Superstar-specifics (con logo) siempre están permitidas,
+ * por eso un Superstar brandeado puede packear BASH.
+ */
+function isGenericBashBanned(c: CardDef): boolean {
+  if ((c.superstar ?? []).length > 0) return false
+  const traits = c.traits ?? []
+  if (BASH_BANNED_TRAITS.some((t) => traits.includes(t))) return true
+  return cardBrand(c) !== null // Raw o SmackDown! (impresa o por trait)
+}
+
+/** Mensaje de la regla BASH con las cartas ofensoras (máx. 4 + contador). */
+function bashIssueMessage(ofensivas: string[], zona: string): string {
+  const shown = ofensivas.slice(0, 4).map((n) => `"${n}"`).join(', ')
+  const extra = ofensivas.length > 4 ? ` (+${ofensivas.length - 4} más)` : ''
+  return (
+    `Con cartas BASH en ${zona} no podés incluir cartas genéricas (sin logo) que sean ` +
+    `Face, Heel, Raw, SmackDown!, Chain, Heat o Volley: ${shown}${extra}.`
+  )
 }
 
 /**
@@ -198,6 +228,15 @@ export function validateDeck(
       code: 'cheater-fan',
       message: 'No podés mezclar cartas Cheater y Fan Favorite! en el mismo mazo.',
     })
+  }
+
+  // BASH (FAQ): con cartas BASH no se pueden packear cartas genéricas
+  // (sin logo) que sean Face, Heel, Raw, SmackDown!, Chain, Heat o Volley.
+  if (mix.bash) {
+    const ofensivas = [...new Set(ids.filter((id) => isGenericBashBanned(getCard(id))).map((id) => getCard(id).name))]
+    if (ofensivas.length > 0) {
+      issues.push({ code: 'bash', message: bashIssueMessage(ofensivas, 'el Arsenal') })
+    }
   }
 
   return { valid: issues.length === 0 && ids.length === 60, issues }
@@ -317,6 +356,18 @@ export function validateBacklashDeck(
       code: 'face-heel',
       message: `${name} no puede mezclar cartas Face y Heel en el Arsenal ni en el Backlash (solo Kurt Angle puede, por la errata del FAQ).`,
     })
+  }
+
+  // BASH (FAQ): la restricción aplica a lo que packeás en el Arsenal y en el
+  // Backlash deck por igual.
+  if (combined.bash) {
+    const idsCombined = [...(opts.arsenal ?? []), ...all]
+    const ofensivas = [
+      ...new Set(idsCombined.filter((id) => isGenericBashBanned(getCard(id))).map((id) => getCard(id).name)),
+    ]
+    if (ofensivas.length > 0) {
+      issues.push({ code: 'bash', message: bashIssueMessage(ofensivas, 'tu Arsenal ni tu Backlash') })
+    }
   }
 
   return { valid: issues.length === 0, issues }

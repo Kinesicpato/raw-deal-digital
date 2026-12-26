@@ -228,3 +228,79 @@ describe('validateBacklashDeck', () => {
     ).not.toThrow()
   })
 })
+
+describe('regla BASH (FAQ: con BASH no se packean genéricas Face/Heel/Raw/SmackDown!/Chain/Heat/Volley)', () => {
+  const bash = put(card({ id: 'bash-x', traits: ['Multi', 'Bash'] }))
+  const neutras = (n: number, prefix: string) =>
+    Array.from({ length: n }, (_, i) => put(card({ id: `${prefix}-${i}`, name: `${prefix} ${i}` })))
+
+  const ofensores: Array<[string, Partial<CardDef>]> = [
+    ['face', { traits: ['Face'] }],
+    ['heel', { traits: ['Heel'] }],
+    ['chain', { traits: ['Chain'] }],
+    ['heat', { traits: ['Heat'] }],
+    ['volley', { traits: ['Volley'] }],
+    ['raw', { traits: ['Raw'] }],
+    ['sd', { traits: ['SmackDown'] }],
+    ['brand-impreso', { brand: 'Raw' }],
+  ]
+
+  it.each(ofensores)('BASH + genérica %s → issue bash', (label, over) => {
+    const gen = put(card({ id: `gen-${label}`, ...over }))
+    const deck = [bash, gen, ...neutras(58, `nb-${label}`)]
+    const res = validateDeck(deck, 'mankind', getCard, getSuperstar)
+    const issue = res.issues.find((i) => i.code === 'bash')
+    expect(issue).toBeTruthy()
+    expect(issue!.message).toContain('BASH')
+    expect(issue!.message).toContain(getCard(`gen-${label}`).name)
+  })
+
+  it('BASH + genérica sin traits prohibidos → sin issue bash', () => {
+    const ok = put(card({ id: 'gen-ok', traits: ['Special'] }))
+    const deck = [bash, ok, ...neutras(58, 'nb-ok')]
+    expect(validateDeck(deck, 'mankind', getCard, getSuperstar).issues.some((i) => i.code === 'bash')).toBe(false)
+  })
+
+  it('sin BASH en el mazo → las genéricas Chain/Heat no molestan', () => {
+    const chain = put(card({ id: 'gen-chain-libre', traits: ['Chain'] }))
+    const deck = [chain, ...neutras(59, 'nb-libre')]
+    expect(validateDeck(deck, 'mankind', getCard, getSuperstar).issues.some((i) => i.code === 'bash')).toBe(false)
+  })
+
+  it('BASH + carta específica (con logo) Chain → sin issue bash', () => {
+    const esp = put(card({ id: 'gen-esp-chain', traits: ['Chain'], superstar: ['mankind'] }))
+    const deck = [bash, esp, ...neutras(58, 'nb-esp')]
+    expect(validateDeck(deck, 'mankind', getCard, getSuperstar).issues.some((i) => i.code === 'bash')).toBe(false)
+  })
+
+  it('el Backlash también: BASH en el Arsenal + genérica Heat en el Backlash', () => {
+    const heat = put(card({ id: 'bk-heat-gen', backlash: 'Mid-match', traits: ['Heat'] }))
+    const res = validateBacklashDeck([], [heat], getCard, {
+      arsenal: [bash, ...Array(59).fill(put(card({ id: 'arsenal-neutro-bash', traits: ['Special'] })))],
+      superstarId: 'mankind',
+      getSuperstar: () => ({ name: 'Mankind' }),
+    })
+    expect(res.issues.some((i) => i.code === 'bash')).toBe(true)
+  })
+
+  it('el Backlash: BASH en el Backlash + genérica Chain en el Arsenal', () => {
+    const chain = put(card({ id: 'gen-chain-arsenal', traits: ['Chain'] }))
+    const bkBash = put(card({ id: 'bk-bash', backlash: 'Pre-match', traits: ['Multi', 'Bash'] }))
+    const res = validateBacklashDeck([bkBash], [], getCard, {
+      arsenal: [chain, ...Array(59).fill(put(card({ id: 'arsenal-neutro-2', traits: ['Special'] })))],
+      superstarId: 'mankind',
+      getSuperstar: () => ({ name: 'Mankind' }),
+    })
+    expect(res.issues.some((i) => i.code === 'bash')).toBe(true)
+  })
+
+  it('Backlash con carta específica (con logo) Heat → sin issue bash', () => {
+    const esp = put(card({ id: 'bk-heat-esp', backlash: 'Mid-match', traits: ['Heat'], superstar: ['mankind'] }))
+    const res = validateBacklashDeck([], [esp], getCard, {
+      arsenal: [bash, ...Array(59).fill(put(card({ id: 'arsenal-neutro-3', traits: ['Special'] })))],
+      superstarId: 'mankind',
+      getSuperstar: () => ({ name: 'Mankind' }),
+    })
+    expect(res.issues.some((i) => i.code === 'bash')).toBe(false)
+  })
+})

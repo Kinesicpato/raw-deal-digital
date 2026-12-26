@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   EMPTY_FILTERS,
   GENERIC_LOGO,
+  TRAIT_OPTIONS,
   activeFilterCount,
   countFacet,
   matchOption,
@@ -11,6 +12,7 @@ import {
   toggleFilter,
   type CardFilterState,
 } from '../src/components/CardFilters'
+import { ALL_CARDS } from '../src/data/cards'
 import type { CardDef } from '../src/data/types'
 
 const mk = (over: Partial<CardDef>): CardDef => ({
@@ -156,5 +158,34 @@ describe('estado de filtros', () => {
 
   it('sin filtros activos todo pasa', () => {
     expect(matchesFilters(mk({ type: 'Action' }), EMPTY_FILTERS)).toBe(true)
+  })
+})
+
+describe('filtro BASH (catálogo real)', () => {
+  const conBash = ALL_CARDS.filter((c) => (c.traits ?? []).some((t) => t.toLowerCase() === 'bash'))
+
+  it('las cartas con trait Bash existen en el catálogo', () => {
+    expect(conBash.length).toBeGreaterThanOrEqual(3)
+    expect(conBash.map((c) => c.name)).toContain('BASH Punch')
+    expect(conBash.map((c) => c.name)).toContain('BASH Headlock')
+  })
+
+  it('el chip Bash está en las opciones de trait', () => {
+    expect(TRAIT_OPTIONS.some((o) => o.value === 'Bash')).toBe(true)
+  })
+
+  it('matchOption y matchesFilters encuentran las cartas Bash', () => {
+    for (const c of conBash) {
+      expect(matchOption(c, 'trait', 'Bash')).toBe(true)
+      expect(matchesFilters(c, { ...EMPTY_FILTERS, trait: ['Bash'] })).toBe(true)
+    }
+    // Una carta sin el trait no pasa el filtro.
+    const sinBash = ALL_CARDS.find((c) => c.type === 'Action' && !(c.traits ?? []).includes('Bash'))
+    expect(sinBash).toBeTruthy()
+    expect(matchesFilters(sinBash!, { ...EMPTY_FILTERS, trait: ['Bash'] })).toBe(false)
+  })
+
+  it('el conteo facetado coincide con las cartas del catálogo', () => {
+    expect(countFacet(ALL_CARDS, EMPTY_FILTERS, 'trait', 'Bash')).toBe(conBash.length)
   })
 })
