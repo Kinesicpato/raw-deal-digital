@@ -885,15 +885,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'shoot-counter',
     name: 'Shoot Counter',
     type: 'Reversal',
-    traits: ['Unique', 'Special', 'Active'],
+    traits: ["Special", "Active"],
     backlash: 'Mid-match',
-    superstar: ['mankind'],
 
     fortitude: 0,
     damage: 0,
-    text: 'ShootCounter hybrid card and end his turn. Mid-matchReversal:Special area with the word"shoot"in the title. to draw any number of cards, or any non-unique any Ringside pile, any card that allows your opponent Can only be played when you have a card in your Ring Reverseany card that movesany number of cards from active',
+    text: "Mid-match Reversal: Special. Can only be played when you have a card in your Ring area with the word \"shoot\" in the title. Reverse any card that moves any number of cards from any Ringside pile, any card that allows your opponent to draw any number of cards, or any non-unique hybrid card and end his turn.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'shoot-headlock',
