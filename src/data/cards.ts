@@ -2860,7 +2860,7 @@ export const EXTRAS_CARDS: CardDef[] = [
     name: 'BASH Headlock',
     type: 'Maneuver',
     subtypes: ['Submission'],
-    traits: ['Multi'],
+    traits: ["Multi", "Bash"],
     packRestrictions: { female: 'forbidden' },
     fortitude: 2,
     damage: 6,
