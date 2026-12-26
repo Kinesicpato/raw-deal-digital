@@ -802,13 +802,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'roll-out-of-the-ring',
     name: 'Roll Out of the Ring',
     type: 'Action',
-    superstar: ['rvd'],
+    traits: ["Survivor Series"],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action SURVIVOR SERIES your hand. Roll Out of the Ring from your Ringside pile into put the same number of cards Discard up to 2 cards and then',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. Discard up to 2 cards and then put the same number of cards from your Ringside pile into your hand.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'roll-out-of-the-way',
