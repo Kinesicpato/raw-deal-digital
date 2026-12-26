@@ -3198,10 +3198,11 @@ export const SET909_CARDS: CardDef[] = [
     id: 'the-raw-deal-revolution',
     name: 'The RAW DEAL Revolution',
     type: 'Reversal',
+    copiesLimit: 1,
     traits: ['Special', 'Unique'],
     fortitude: 2,
     damage: 0,
-    text: 'Reverse any non-unique card that has four or more lines of printed card text and end your opponent\'s turn.',
+    text: "Reversal: Special. Reverse any non-unique card that has four or more lines of printed card text and end your opponent's turn.",
     set: 'Set 9-09',
   }),
   card({
