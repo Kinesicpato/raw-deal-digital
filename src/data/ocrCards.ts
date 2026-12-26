@@ -619,14 +619,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'knee-smash',
     name: 'Knee Smash',
     type: 'Maneuver',
+    traits: ["Survivor Series"],
     subtypes: ['High Risk'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'High Risk SURVIVOR KneeSmash overturn 1card. greater maneuver. successfullyplayed4D or Whensuccessfullyplayed Can onlybeplayed aftera',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "High Risk. Can only be played after a successfully played 4D or greater maneuver. When successfully played, overturn 1 card.",
+    set: "Survivor Series",
   }),
   ocrCard({
     id: 'knee-to-the-gut',
