@@ -1139,6 +1139,30 @@ h3 {
   flex-wrap: wrap;
   margin-bottom: 10px;
 }
+
+/* Panel de filtros inteligentes del deckbuilder */
+.cardfilters {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-3);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.cardfilters .fgroup + .fgroup {
+  margin-top: 10px;
+}
+.cardfilters .fgroup-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.cardfilters .tab:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
 select,
 input {
   background: var(--bg-3);

@@ -4,6 +4,13 @@ import { ALL_CARDS, getCard, getSuperstar } from '../data/cards'
 import type { CardDef } from '../data/types'
 import { validateBacklashDeck, validateDeck, getCopiesLimit } from '../engine/rules'
 import { CardFace, CardDetailModal, CardRemoveModal } from '../components/CardView'
+import {
+  CardFilters,
+  EMPTY_FILTERS,
+  activeFilterCount,
+  matchesFilters,
+  type CardFilterState,
+} from '../components/CardFilters'
 import { CardZoomPreview } from '../components/CardZoom'
 import { AppBanner } from '../components/Branding'
 import { downloadDeckDocx } from '../export/deckDocx'
@@ -54,6 +61,8 @@ export function DeckbuilderPage() {
 
   const [search, setSearch] = useState('')
   const [backlashSearch, setBacklashSearch] = useState('')
+  const [filters, setFilters] = useState<CardFilterState>(EMPTY_FILTERS)
+  const [showFilters, setShowFilters] = useState(false)
   const [exporting, setExporting] = useState(false)
 
   const validation = useMemo(() => {
@@ -70,13 +79,18 @@ export function DeckbuilderPage() {
     [pre, mid],
   )
 
-  const filtered = useMemo(() => {
+  /** Base de la lista (y de los conteos facetados): solo búsqueda, sin filtros. */
+  const searchPool = useMemo(() => {
     return ALL_CARDS.filter((c) => {
       if (c.backlash) return false
       if (search && !`${c.name} ${c.text}`.toLowerCase().includes(search.toLowerCase())) return false
       return true
     }).sort((a, b) => colorRank(a) - colorRank(b))
   }, [search])
+
+  const filtered = useMemo(() => {
+    return searchPool.filter((c) => matchesFilters(c, filters))
+  }, [searchPool, filters])
 
   const backlashCards = useMemo(() => {
     return ALL_CARDS.filter((c) => {
@@ -279,18 +293,46 @@ export function DeckbuilderPage() {
       <div className="grid" style={{ gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: 16 }}>
         <div>
           <div className="filters">
-            <input placeholder="Buscar…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input
+              placeholder="Buscar…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              style={{ flex: '1 1 180px' }}
+            />
+            <button
+              type="button"
+              className={'tab' + (showFilters ? ' active' : '')}
+              onClick={() => setShowFilters((v) => !v)}
+            >
+              Filtros
+              {activeFilterCount(filters) > 0 && (
+                <span className="tab-count">{activeFilterCount(filters)}</span>
+              )}
+            </button>
+            {activeFilterCount(filters) > 0 && (
+              <button type="button" className="ghost" onClick={() => setFilters(EMPTY_FILTERS)}>
+                Limpiar filtros
+              </button>
+            )}
+            <span className="muted" style={{ alignSelf: 'center', fontSize: 13 }}>
+              {filtered.length} cartas
+            </span>
           </div>
 
+          {showFilters && (
+            <CardFilters pool={searchPool} filters={filters} onChange={setFilters} />
+          )}
+
           <div className="cardlist" style={{ maxHeight: 600, overflowY: 'auto' }}>
-            {filtered.map((c) => {
+            {filtered.map((c, i) => {
               const n = counts.get(c.id) ?? 0
               const limit = getCopiesLimit(c)
               const atLimit = !canAddToArsenal(c)
               const isMySuperstar = c.type === 'Superstar' && c.superstar?.[0] === superstarId
               const limitLabel = limit === Infinity ? '∞' : String(limit)
               return (
-                <div key={c.id} style={{ cursor: atLimit ? 'not-allowed' : 'pointer', position: 'relative' }}
+                // El catálogo repite ids, así que el índice evita keys duplicadas.
+                <div key={`${c.id}-${i}`} style={{ cursor: atLimit ? 'not-allowed' : 'pointer', position: 'relative' }}
                   onMouseEnter={() => setZoom(c.id)}
                   onMouseLeave={() => setZoom(null)}
                 >
@@ -409,8 +451,9 @@ export function DeckbuilderPage() {
             style={{ marginBottom: 8 }}
           />
           <div className="chiprow">
-            {backlashCards.map((c) => (
-              <div key={c.id}>
+            {backlashCards.map((c, i) => (
+              // Mismo caso que la lista principal: el catálogo repite ids.
+              <div key={`${c.id}-${i}`}>
                 <CardFace
                   id={c.id}
                   size="xs"

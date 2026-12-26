@@ -1,0 +1,160 @@
+import { describe, expect, it } from 'vitest'
+import {
+  EMPTY_FILTERS,
+  GENERIC_LOGO,
+  activeFilterCount,
+  countFacet,
+  matchOption,
+  matchesFilters,
+  normalizeLogo,
+  smartBrand,
+  toggleFilter,
+  type CardFilterState,
+} from '../src/components/CardFilters'
+import type { CardDef } from '../src/data/types'
+
+const mk = (over: Partial<CardDef>): CardDef => ({
+  id: 'test-card',
+  name: 'Test Card',
+  type: 'Maneuver',
+  fortitude: 0,
+  damage: 0,
+  text: '',
+  ...over,
+})
+
+const f = (over: Partial<CardFilterState>): CardFilterState => ({ ...EMPTY_FILTERS, ...over })
+
+describe('matching por tipo (híbridos)', () => {
+  const hybrid = mk({ type: 'Maneuver', extraTypes: ['Reversal'] })
+
+  it('una híbrida Maniobra+Reversal pasa por ambos filtros de tipo', () => {
+    expect(matchesFilters(hybrid, f({ type: ['Maneuver'] }))).toBe(true)
+    expect(matchesFilters(hybrid, f({ type: ['Reversal'] }))).toBe(true)
+    expect(matchesFilters(hybrid, f({ type: ['Action'] }))).toBe(false)
+  })
+
+  it('OR dentro del grupo de tipo', () => {
+    expect(matchesFilters(mk({ type: 'Action' }), f({ type: ['Maneuver', 'Action'] }))).toBe(true)
+  })
+
+  it('AND entre grupos: tipo + trait', () => {
+    const c = mk({ type: 'Reversal', traits: ['Chain'] })
+    expect(matchesFilters(c, f({ type: ['Reversal'], trait: ['Chain'] }))).toBe(true)
+    expect(matchesFilters(c, f({ type: ['Reversal'], trait: ['Heat'] }))).toBe(false)
+    expect(matchesFilters(mk({ type: 'Reversal', traits: ['Heat'] }), f({ type: ['Reversal'], trait: ['Chain'] }))).toBe(false)
+  })
+
+  it('Híbrida/Superstar solo matchean su tipo principal', () => {
+    expect(matchesFilters(mk({ type: 'Hybrid' }), f({ type: ['Hybrid'] }))).toBe(true)
+    expect(matchesFilters(mk({ type: 'Maneuver' }), f({ type: ['Hybrid'] }))).toBe(false)
+    expect(matchesFilters(mk({ type: 'Superstar' }), f({ type: ['Superstar'] }))).toBe(true)
+  })
+})
+
+describe('marca inteligente', () => {
+  it('usa brand cuando existe', () => {
+    expect(smartBrand(mk({ brand: 'Raw' }))).toBe('Raw')
+  })
+
+  it('hereda la marca del trait cuando brand es undefined', () => {
+    expect(smartBrand(mk({ traits: ['SmackDown'] }))).toBe('SmackDown')
+    expect(smartBrand(mk({ traits: ['Raw'] }))).toBe('Raw')
+    expect(smartBrand(mk({}))).toBeNull()
+  })
+
+  it('filtra por la marca heredada del trait', () => {
+    expect(matchesFilters(mk({ traits: ['SmackDown'] }), f({ brand: ['SmackDown'] }))).toBe(true)
+    expect(matchesFilters(mk({ traits: ['SmackDown'] }), f({ brand: ['Raw'] }))).toBe(false)
+  })
+})
+
+describe('traits', () => {
+  it('coincide sin importar mayúsculas/minúsculas', () => {
+    expect(matchesFilters(mk({ traits: ['Fan Favorite!'] }), f({ trait: ['fan favorite!'] }))).toBe(true)
+  })
+
+  it('OR dentro del grupo de traits', () => {
+    const c = mk({ traits: ['Chain', 'Throwback'] })
+    expect(matchesFilters(c, f({ trait: ['Heat', 'Throwback'] }))).toBe(true)
+    expect(matchesFilters(c, f({ trait: ['Heat', 'Cheater'] }))).toBe(false)
+  })
+})
+
+describe('logo de superestrella', () => {
+  it('normaliza alias de logos (RVD, HHH, mayúculas, espacios)', () => {
+    expect(normalizeLogo('RVD')).toBe('rvd')
+    expect(normalizeLogo('rvd')).toBe('rvd')
+    expect(normalizeLogo('Rob Van Dam')).toBe('rvd')
+    expect(normalizeLogo('HHH')).toBe('triple-h')
+    expect(normalizeLogo('Triple H')).toBe('triple-h')
+    expect(normalizeLogo('Kane')).toBe('kane')
+    expect(normalizeLogo('Kurt Angle')).toBe('kurt-angle')
+    expect(normalizeLogo('Shelton Benjamin')).toBe('shelton-benjamin')
+    expect(normalizeLogo('The Rock')).toBe('the-rock')
+    expect(normalizeLogo('Mr. Pay-Per-View')).toBe('mr-pay-per-view')
+  })
+
+  it('una carta con logo crudo "RVD" pasa el filtro "rvd"', () => {
+    expect(matchesFilters(mk({ superstar: ['RVD'] }), f({ logo: ['rvd'] }))).toBe(true)
+    expect(matchesFilters(mk({ superstar: ['rvd'] }), f({ logo: ['rvd'] }))).toBe(true)
+    expect(matchesFilters(mk({ superstar: ['kane'] }), f({ logo: ['rvd'] }))).toBe(false)
+  })
+
+  it('las cartas genéricas pasan por "__generic__" y no por un logo', () => {
+    const gen = mk({})
+    const logoed = mk({ superstar: ['Edge'] })
+    expect(matchOption(gen, 'logo', GENERIC_LOGO)).toBe(true)
+    expect(matchOption(logoed, 'logo', GENERIC_LOGO)).toBe(false)
+    expect(matchesFilters(gen, f({ logo: [GENERIC_LOGO] }))).toBe(true)
+    expect(matchesFilters(logoed, f({ logo: [GENERIC_LOGO] }))).toBe(false)
+  })
+})
+
+describe('conteos facetados', () => {
+  const pool = [
+    mk({ id: 'a', type: 'Maneuver', traits: ['Chain'], superstar: ['rvd'] }),
+    mk({ id: 'b', type: 'Maneuver', traits: ['Heat'] }),
+    mk({ id: 'c', type: 'Action', traits: ['Chain'], superstar: ['kane'] }),
+    mk({ id: 'd', type: 'Reversal' }),
+  ]
+
+  it('ignora el propio grupo y aplica el resto', () => {
+    // Con trait Chain activo: Maniobra=1 (a), Action=1 (c), Reversal=0.
+    const state = f({ trait: ['Chain'] })
+    expect(countFacet(pool, state, 'type', 'Maneuver')).toBe(1)
+    expect(countFacet(pool, state, 'type', 'Action')).toBe(1)
+    expect(countFacet(pool, state, 'type', 'Reversal')).toBe(0)
+    // En el grupo trait, el tipo activo se respeta: "Chain" sigue en 2 y
+    // "Heat" muestra cuántas habría si se cambiara la opción (carta b = 1).
+    expect(countFacet(pool, state, 'trait', 'Chain')).toBe(2)
+    expect(countFacet(pool, state, 'trait', 'Heat')).toBe(1)
+  })
+
+  it('cuenta por logo y genérico', () => {
+    expect(countFacet(pool, EMPTY_FILTERS, 'logo', 'rvd')).toBe(1)
+    expect(countFacet(pool, EMPTY_FILTERS, 'logo', 'kane')).toBe(1)
+    expect(countFacet(pool, EMPTY_FILTERS, 'logo', GENERIC_LOGO)).toBe(2)
+  })
+})
+
+describe('estado de filtros', () => {
+  it('toggleFilter agrega y quita sin mutar el estado anterior', () => {
+    const one = toggleFilter(EMPTY_FILTERS, 'trait', 'Chain')
+    expect(one).toEqual(f({ trait: ['Chain'] }))
+    expect(EMPTY_FILTERS.trait).toEqual([])
+    const two = toggleFilter(one, 'trait', 'Heat')
+    expect(two.trait).toEqual(['Chain', 'Heat'])
+    expect(one.trait).toEqual(['Chain'])
+    expect(toggleFilter(two, 'trait', 'Chain').trait).toEqual(['Heat'])
+  })
+
+  it('activeFilterCount suma los cuatro grupos', () => {
+    expect(activeFilterCount(EMPTY_FILTERS)).toBe(0)
+    expect(activeFilterCount(f({ type: ['Maneuver'], logo: [GENERIC_LOGO, 'rvd'] }))).toBe(3)
+  })
+
+  it('sin filtros activos todo pasa', () => {
+    expect(matchesFilters(mk({ type: 'Action' }), EMPTY_FILTERS)).toBe(true)
+  })
+})
