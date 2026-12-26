@@ -875,13 +875,11 @@ export const OCR_CARDS: CardDef[] = [
     name: 'Shoot Action',
     type: 'Action',
     traits: ['Multi'],
-    superstar: ['mankind'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action+Action ShootAction thecardstitbledStepAside This cardcanbereversedby FantasyCards.NolForResale.AllImagesUsed UnderFairUseGuidelines. EscapeMove,andLiftaBoot. multi',
+    text: "Action + Action. This card can be reversed by the cards titbled Step Aside, Escape Move, and Lift a Boot.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'shoot-counter',
