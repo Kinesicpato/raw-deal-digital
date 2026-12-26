@@ -1083,16 +1083,16 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'the-road-to-victory',
     name: 'The Road to Victory',
-    type: 'Reversal',
+    type: "Action",
+    extraTypes: ["Reversal"],
+    copiesLimit: 1,
     traits: ['Unique', 'Special'],
-    superstar: ['mankind'],
     backlash: 'Mid-match',
 
     fortitude: 0,
     damage: 0,
-    text: 'As an action, cardsinhis hand. Fantasycards.NotforResale.AllImag The Road to Victory discard this card anddraw 1card. Mid-matchAction/Reversal:Special text and damage and end your opponent\'s turn. morecards inhishand,hediscardsuntil hehas5 Asareversal,can onlybeplayedafterasuccessfully played non-unique Mid-match card.Blank that card\'s Whensuccessfullyplayed,ifyouropponenthas15or unique',
+    text: "Mid-match Action / Reversal: Special. As an action, discard this card and draw 1 card. As a reversal, can only be played after a successfully played non-unique Mid-match card. Blank that card's text and damage and end your opponent's turn. When successfully played, if your opponent has 15 or more cards in his hand, he discards until he has 5 cards in his hand.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'three-faces-of-foley',
