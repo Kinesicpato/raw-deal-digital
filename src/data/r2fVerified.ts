@@ -121,7 +121,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Roll Out of the Ring": { f: 2, d: 0, sv: null, src: "Premiere_1.0 #93/150" },
   "Roll Out of the Way": { f: 0, d: 0, sv: null, src: "SurvivorSeries2 ##56/383 Roll Out of the Way (S)" },
   "Roll the Footage, Monkeys!": { f: 7, d: 0, sv: null, src: "Set_13.0 #110/181 (STARTER DECK EXCLUSIVE - FOIL - Chris Jericho logo)" },
-  "Rolling Takedown": { f: 0, d: 0, sv: null, src: "Premiere_1.0 #74/150" },
+  "Rolling Takedown": { f: 1, d: 0, sv: null, src: "Premiere_1.0 #74/150 (corregido desde la página)" },
   "Rolling Thunder": { f: 7, d: 7, sv: null, src: "Mania_5.0 #101/150 (STARTER DECK EXCLUSIVE - FOIL)" },
   "Running Bulldog": { f: 12, d: 8, sv: 1, src: "Mania_5.0 #18/150" },
   "Samoan Drop": { f: 0, d: 4, sv: null, src: "Premiere_1.0 #41/150" },
