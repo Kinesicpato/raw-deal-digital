@@ -708,14 +708,14 @@ export const OCR_CARDS: CardDef[] = [
     id: 'mr-socko',
     name: 'Mr. Socko',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Unique'],
     superstar: ['mankind'],
 
-    fortitude: 0,
+    fortitude: 20,
     damage: 0,
-    text: 'Action Mr. Socko -Mankind shuffle your Arsenal. Arsenal or Ringside pile and Take 1 card from either your place it into your hand, then While Mr. Socko is in your Ring area, all your maneuvers are +1D. "I\'ve got two words for you ... Sock O!" unique MANKIND',
+    text: "Action. Take 1 card from either your Arsenal or Ringside pile and place it into your hand, then shuffle your Arsenal. While Mr. Socko is in your Ring area, all your maneuvers are +1D. \"I've got two words for you ... Sock O!\" - Mankind",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'nerve-hold',
