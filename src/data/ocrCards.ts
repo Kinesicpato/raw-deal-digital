@@ -953,16 +953,16 @@ export const OCR_CARDS: CardDef[] = [
   }),
   ocrCard({
     id: 'spinning-crescent-kick',
-    name: 'Spinning Crescent Kick',
+    name: "Spinning Cresent Kick",
     type: 'Maneuver',
+    traits: ["Survivor Series"],
+    stun: 1,
     subtypes: ['High Risk'],
-    superstar: ['rvd'],
 
-    fortitude: 0,
-    damage: 0,
-    text: '1 card. High Risk SURVIVOR SERIES Spinning Cresent Kick Can only beplayed after a When successfully played by X-Pac, Lita, Rob Van Dam, or Tajiri, your opponent discards successfullyplayed maneuver.',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    fortitude: 3,
+    damage: 5,
+    text: "High Risk. Can only be played after a successfully played maneuver. When successfully played by X-Pac, Lita, Rob Van Dam, or Tajiri, your opponent discards 1 card.",
+    set: "Survivor Series",
   }),
   ocrCard({
     id: 'spinning-heel-kick',
