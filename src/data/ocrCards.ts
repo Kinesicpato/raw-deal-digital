@@ -596,13 +596,11 @@ export const OCR_CARDS: CardDef[] = [
     id: 'kay-fabe',
     name: 'Kay-Fabe',
     type: 'Action',
-    superstar: ['rvd'],
 
-    fortitude: 0,
+    fortitude: 5,
     damage: 0,
-    text: 'Arsenal. Action Kay-Fabe top of his Arsenal, or shuffle his You may choose to put them in any that hand, or else he shuffles it back into hisArsenal andredraws the same hand. You may choose to let\'him keep your Arsenal. Then look at opponent\'s Look at the top 5 cards of your Arsenal. order on top of your Arsenal, or shuffle 5 cards of your opponent\'s Arsenal. You may choose to put them in any order on number of cards. Finally, look at the top',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. Look at the top 5 cards of your Arsenal. You may choose to put them in any order on top of your Arsenal, or shuffle your Arsenal. Then look at opponent's hand. You may choose to let him keep that hand, or else he shuffles it back into his Arsenal and redraws the same number of cards. Finally, look at the top 5 cards of your opponent's Arsenal. You may choose to put them in any order on top of his Arsenal, or shuffle his Arsenal.",
+    set: "V5",
   }),
   ocrCard({
     id: 'knee-lift',
