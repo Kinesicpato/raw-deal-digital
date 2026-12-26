@@ -1213,6 +1213,8 @@ export const JERICHO_CARDS: CardDef[] = [
     id: 'jericho-roll-the-footage-monkeys',
     name: 'Roll the Footage, Monkeys!',
     type: 'Reversal',
+    extraTypes: ["Action"],
+    copiesLimit: 1,
     traits: ['Unique'],
     superstar: ['jericho'],
     fortitude: 7,
