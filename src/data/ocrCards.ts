@@ -1059,14 +1059,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'the-coach-says-today-s-the-day',
     name: 'The Coach Says, "Today\'s the Day!"',
     type: 'Reversal',
-    traits: ['Special', 'Wrestling'],
-    superstar: ['mankind'],
+    traits: ["Special"],
 
     fortitude: 0,
     damage: 0,
-    text: 'deck. cards are +10F. Reversal: Special card is removed from the game. you may remove this card from the When this card is in your Ring area, your opponent\'s turn. The reversed your opponent\'s Mid-match Reversal Reverse any Mid-match card and end game and put 1 Mid-match card from your Ringside pile into your Backlash If overturned when applying damage, The Coach Says, "Today\'s the Day!" Produced by Comic Images. 2006 World Wrestling Entertaiment. inc',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Reversal: Special. Reverse any Mid-match card and end your opponent's turn. The reversed card is removed from the game. If overturned when applying damage, you may remove this card from the game and put 1 Mid-match card from your Ringside pile into your Backlash deck. When this card is in your Ring area, your opponent's Mid-match Reversal cards are +10F.",
+    set: "v19",
   }),
   ocrCard({
     id: 'the-finisher',
