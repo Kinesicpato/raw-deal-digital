@@ -5178,6 +5178,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     id: 'its-all-about-the-game',
     name: "It's All About the Game",
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Event', 'Unique'],
     backlash: 'Pre-match',
     fortitude: 0,
