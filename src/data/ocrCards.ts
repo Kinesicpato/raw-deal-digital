@@ -1098,15 +1098,15 @@ export const OCR_CARDS: CardDef[] = [
     id: 'three-faces-of-foley',
     name: 'Three Faces of Foley',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Unique'],
     superstar: ['mankind', 'cactus-jack'],
     backlash: 'Mid-match',
 
     fortitude: 0,
     damage: 0,
-    text: 'SERIES SURVIVOR DEAD Mid-matchAction Three Faces of Foley your hand, and end yourturn. CACSUS JACR Can onlybeplayed asthe first card of your turn ShuffleyourRingsidepileinto yourArsenal,discard unique MANKINL',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Mid-match Action. You cannot play this card if you have played any other card this turn. Shuffle your Ringside pile into your Arsenal. Discard your hand. End your turn.",
+    set: "Backlash_3.0",
   }),
   ocrCard({
     id: 'throw-into-the-corner-turnbuckle',
