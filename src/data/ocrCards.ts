@@ -993,9 +993,8 @@ export const OCR_CARDS: CardDef[] = [
     subtypes: ['Submission'],
     fortitude: 0,
     damage: 0,
-    text: 'Submission StepOverToeHold',
+    text: "Submission.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'stratusfied',
