@@ -131,7 +131,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Shoot Counter": { f: 3, d: 6, sv: null, src: "NoWayOut_19.0 #71/172" },
   "Shoot Headlock": { f: 0, d: 3, sv: null, src: "SurvivorSeries3 ##050/643 Shoot Headlock (V)" },
   "Shoot Punch": { f: 0, d: 3, sv: null, src: "NoWayOut_19.0 #08/172" },
-  "Sidewalk Slam": { f: 10, d: 3, sv: null, src: "FullyLoaded_2.0 #36/150 (D corregido por el usuario)" },
+  "Sidewalk Slam": { f: 0, d: 3, sv: null, src: "FullyLoaded_2.0 #36/150 (D corregido por el usuario) (corregido desde la página)" },
   "Sloppy... Very Sloppy": { f: 15, d: 0, sv: null, src: "Set_13.0 #42/181" },
   "Snap Neckbreaker": { f: 0, d: 4, sv: null, src: "Set_13.0 #13/181" },
   "Spinning Crescent Kick": { f: 3, d: 5, sv: 1, src: "Mania_5.0 #01/150" },
