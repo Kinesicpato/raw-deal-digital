@@ -665,16 +665,16 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'leg-drag',
     name: 'Leg Drag',
-    type: 'Reversal',
+    type: "Maneuver",
+    extraTypes: ["Reversal"],
+    reverses: { maneuverTypes: ["Strike"] },
     subtypes: ['Grapple'],
     traits: ['Special'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Leg Drag Spinning Heel\'Kick. Grapple/ Reversal: Special titledKick,Superkick,and Can onlyreversethe cards irGuidelines',
+    text: "Grapple / Reversal: Special. Can only reverse the cards titled Kick, Superkick, and Spinning Heel Kick.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'leg-sweep',
