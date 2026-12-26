@@ -5225,6 +5225,8 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     id: 'managed-by-stephanie-mcmahon-helmsley-summerslam',
     name: 'Managed by Stephanie McMahon-Helmsley',
     type: 'Action',
+    copiesLimit: 1,
+    packRestrictions: { female: "forbidden" },
     traits: ['Manager', 'Universally Unique'],
     backlash: 'Pre-match',
     fortitude: 0,
