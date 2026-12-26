@@ -145,7 +145,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Stratusfied": { f: 0, d: 0, sv: null, src: "Mania_5.0 #28/150" },
   "Submit!": { f: 4, d: 0, sv: null, src: "Insurrextion_9.0 #110/150 (STARTER DECK EXCLUSIVE - FOIL-Team Angle + Kurt Angle logos)" },
   "Suicide Lariat": { f: 3, d: 8, sv: null, src: "Set_10.0 #11/25" },
-  "Super Hold": { f: 18, d: 7, sv: null, src: "Revolution3 #34/206 (D corregido por el usuario)" },
+  "Super Hold": { f: 7, d: 7, sv: null, src: "Revolution3 #34/206 (D corregido por el usuario) (corregido desde la página)" },
   "Superior Acrobatics": { f: 10, d: 0, sv: null, src: "Backlash_3.0 #142/150 (UR - FOILfor Chris Jericho)" },
   "Superkick": { f: 0, d: 5, sv: 1, src: "Premiere_1.0 #16/150" },
   "Surprise Technical Drop Kick": { f: 0, d: 6, sv: null, src: "D corregido por el usuario (D:6)" },
