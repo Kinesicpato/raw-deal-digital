@@ -1933,6 +1933,7 @@ export const RVD_CARDS: CardDef[] = [
     id: 'step-over-heel-kick',
     name: 'Step Over Heel Kick',
     type: 'Reversal',
+    copiesLimit: 1,
     traits: ['Special', 'Unique'],
     superstar: ['rvd'],
     fortitude: 5,
@@ -1940,7 +1941,7 @@ export const RVD_CARDS: CardDef[] = [
     reverses: { maneuverTypes: ['Strike', 'Grapple', 'Submission', 'High Risk'] },
     text: 'Reversal: Special. Reverse any non-Trademark-Finisher maneuver and end your opponent\'s turn. "There\'s no substitute for balance, King, none whatsoever." - Jim Ross',
     notes: 'Valores F/D verificados en línea (F:5, D:5).',
-    set: 'PDF',
+    set: "v15",
   }),
   card({
     id: 'the-whole-dam-show',
