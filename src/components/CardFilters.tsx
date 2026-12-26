@@ -4,22 +4,26 @@ import type { CardDef } from '../data/types'
 /**
  * Filtros inteligentes del deckbuilder.
  *
- * Cada grupo (Tipo / Marca / Trait / Logo) usa OR dentro del grupo y AND
- * entre grupos. Los conteos de cada chip son facetados: muestran cuántas
+ * Cada grupo (Tipo / Marca / Trait / Logo / Zona) usa OR dentro del grupo y
+ * AND entre grupos. Los conteos de cada chip son facetados: muestran cuántas
  * cartas verías si activaras esa opción con el resto de los filtros ya
  * puestos. Un chip con conteo 0 queda deshabilitado.
+ *
+ * El grupo "Zona" (Pre-match / Mid-match) es solo para la lista del Backlash
+ * deck: se muestra con el prop `showZone`.
  */
 
-export type FilterGroup = 'type' | 'brand' | 'trait' | 'logo'
+export type FilterGroup = 'type' | 'brand' | 'trait' | 'logo' | 'zone'
 
 export interface CardFilterState {
   type: string[]
   brand: string[]
   trait: string[]
   logo: string[]
+  zone: string[]
 }
 
-export const EMPTY_FILTERS: CardFilterState = { type: [], brand: [], trait: [], logo: [] }
+export const EMPTY_FILTERS: CardFilterState = { type: [], brand: [], trait: [], logo: [], zone: [] }
 
 /** Pseudo-opción del grupo logo: cartas sin ningún logo de superestrella. */
 export const GENERIC_LOGO = '__generic__'
@@ -37,6 +41,12 @@ export const TYPE_OPTIONS: Array<{ value: string; label: string }> = [
 export const BRAND_OPTIONS: Array<{ value: string; label: string }> = [
   { value: 'Raw', label: 'Raw' },
   { value: 'SmackDown', label: 'SmackDown!' },
+]
+
+/** Zona del Backlash deck (solo cartas con `backlash`). */
+export const ZONE_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: 'Pre-match', label: 'Pre-match' },
+  { value: 'Mid-match', label: 'Mid-match' },
 ]
 
 export const TRAIT_OPTIONS: Array<{ value: string; label: string }> = [
@@ -172,6 +182,8 @@ export function matchOption(c: CardDef, group: FilterGroup, option: string): boo
     }
     case 'brand':
       return smartBrand(c) === option
+    case 'zone':
+      return c.backlash === option
     case 'trait': {
       const want = option.toLowerCase()
       return (c.traits ?? []).some((t) => t.toLowerCase() === want)
@@ -184,7 +196,7 @@ export function matchOption(c: CardDef, group: FilterGroup, option: string): boo
 }
 
 function matchesExcept(c: CardDef, f: CardFilterState, skip?: FilterGroup): boolean {
-  for (const g of ['type', 'brand', 'trait', 'logo'] as FilterGroup[]) {
+  for (const g of ['type', 'brand', 'zone', 'trait', 'logo'] as FilterGroup[]) {
     if (g === skip) continue
     const sel = f[g]
     if (sel.length === 0) continue
@@ -211,7 +223,7 @@ export function countFacet(pool: CardDef[], f: CardFilterState, group: FilterGro
 }
 
 export function activeFilterCount(f: CardFilterState): number {
-  return f.type.length + f.brand.length + f.trait.length + f.logo.length
+  return f.type.length + f.brand.length + f.trait.length + f.logo.length + f.zone.length
 }
 
 /** Agrega/quita una opción (inmutando el estado). */
@@ -251,11 +263,14 @@ export function CardFilters({
   pool,
   filters,
   onChange,
+  showZone = false,
 }: {
   /** Cartas ya filtradas por búsqueda (base de los conteos facetados). */
   pool: CardDef[]
   filters: CardFilterState
   onChange: (f: CardFilterState) => void
+  /** Muestra el grupo Zona (Pre-match / Mid-match) — lista del Backlash. */
+  showZone?: boolean
 }) {
   const renderGroup = (
     title: string,
@@ -280,6 +295,7 @@ export function CardFilters({
 
   return (
     <div className="cardfilters">
+      {showZone && renderGroup('Zona', 'zone', ZONE_OPTIONS)}
       {renderGroup('Tipo', 'type', TYPE_OPTIONS)}
       {renderGroup('Marca', 'brand', BRAND_OPTIONS)}
       {renderGroup('Trait', 'trait', TRAIT_OPTIONS)}

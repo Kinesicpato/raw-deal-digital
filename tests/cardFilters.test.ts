@@ -189,3 +189,50 @@ describe('filtro BASH (catálogo real)', () => {
     expect(countFacet(ALL_CARDS, EMPTY_FILTERS, 'trait', 'Bash')).toBe(conBash.length)
   })
 })
+
+describe('filtro Zona (Backlash deck)', () => {
+  const pre = mk({ backlash: 'Pre-match' })
+  const mid = mk({ backlash: 'Mid-match' })
+  const normal = mk({})
+
+  it('matchOption distingue Pre-match y Mid-match', () => {
+    expect(matchOption(pre, 'zone', 'Pre-match')).toBe(true)
+    expect(matchOption(pre, 'zone', 'Mid-match')).toBe(false)
+    expect(matchOption(mid, 'zone', 'Mid-match')).toBe(true)
+    expect(matchOption(normal, 'zone', 'Pre-match')).toBe(false)
+  })
+
+  it('AND entre zona y el resto de los grupos', () => {
+    expect(matchesFilters(pre, f({ zone: ['Pre-match'] }))).toBe(true)
+    expect(matchesFilters(mid, f({ zone: ['Pre-match'] }))).toBe(false)
+    expect(matchesFilters(mk({ backlash: 'Pre-match', traits: ['Heat'] }), f({ zone: ['Pre-match'], trait: ['Heat'] }))).toBe(true)
+    expect(matchesFilters(mk({ backlash: 'Pre-match', traits: ['Chain'] }), f({ zone: ['Pre-match'], trait: ['Heat'] }))).toBe(false)
+    // Una carta normal (sin backlash) no pasa el filtro de zona.
+    expect(matchesFilters(normal, f({ zone: ['Pre-match'] }))).toBe(false)
+  })
+
+  it('OR dentro del grupo de zona', () => {
+    expect(matchesFilters(pre, f({ zone: ['Pre-match', 'Mid-match'] }))).toBe(true)
+    expect(matchesFilters(mid, f({ zone: ['Pre-match', 'Mid-match'] }))).toBe(true)
+  })
+
+  it('activeFilterCount incluye la zona', () => {
+    expect(activeFilterCount(f({ zone: ['Pre-match'], trait: ['Heat'] }))).toBe(2)
+    expect(activeFilterCount(EMPTY_FILTERS)).toBe(0)
+    expect(EMPTY_FILTERS.zone).toEqual([])
+  })
+
+  it('catálogo real: el pool del backlash se filtra por zona', () => {
+    const pool = ALL_CARDS.filter((c) => c.backlash)
+    expect(pool.length).toBeGreaterThan(0)
+    const prePool = pool.filter((c) => matchesFilters(c, f({ zone: ['Pre-match'] })))
+    const midPool = pool.filter((c) => matchesFilters(c, f({ zone: ['Mid-match'] })))
+    expect(prePool.length).toBeGreaterThan(0)
+    expect(prePool.every((c) => c.backlash === 'Pre-match')).toBe(true)
+    expect(midPool.length).toBeGreaterThan(0)
+    expect(midPool.every((c) => c.backlash === 'Mid-match')).toBe(true)
+    // El conteo facetado del chip coincide con el resultado.
+    expect(countFacet(pool, EMPTY_FILTERS, 'zone', 'Pre-match')).toBe(prePool.length)
+    expect(countFacet(pool, EMPTY_FILTERS, 'zone', 'Mid-match')).toBe(midPool.length)
+  })
+})

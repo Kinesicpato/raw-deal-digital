@@ -78,6 +78,8 @@ export function DeckbuilderPage() {
   const [backlashSearch, setBacklashSearch] = useState('')
   const [filters, setFilters] = useState<CardFilterState>(EMPTY_FILTERS)
   const [showFilters, setShowFilters] = useState(false)
+  const [backlashFilters, setBacklashFilters] = useState<CardFilterState>(EMPTY_FILTERS)
+  const [showBacklashFilters, setShowBacklashFilters] = useState(false)
   const [notice, setNotice] = useState('')
   const [exporting, setExporting] = useState(false)
 
@@ -141,13 +143,18 @@ export function DeckbuilderPage() {
     return searchPool.filter((c) => matchesFilters(c, filters))
   }, [searchPool, filters])
 
-  const backlashCards = useMemo(() => {
+  /** Base de la lista del Backlash: solo búsqueda (base de los conteos facetados). */
+  const backlashPool = useMemo(() => {
     return ALL_CARDS.filter((c) => {
       if (!c.backlash) return false
       if (backlashSearch && !`${c.name} ${c.text}`.toLowerCase().includes(backlashSearch.toLowerCase())) return false
       return true
-    }).sort((a, b) => colorRank(a) - colorRank(b))
+    })
   }, [backlashSearch])
+
+  const backlashCards = useMemo(() => {
+    return backlashPool.filter((c) => matchesFilters(c, backlashFilters)).sort((a, b) => colorRank(a) - colorRank(b))
+  }, [backlashPool, backlashFilters])
 
   const counts = useMemo(() => {
     const m = new Map<string, number>()
@@ -530,12 +537,42 @@ export function DeckbuilderPage() {
             {mid.length === 0 && <span className="muted">Vacío.</span>}
           </div>
           <div className="big-label">Añadir Backlash</div>
-          <input
-            placeholder="Buscar backlash…"
-            value={backlashSearch}
-            onChange={(e) => setBacklashSearch(e.target.value)}
-            style={{ marginBottom: 8 }}
-          />
+          <div className="filters">
+            <input
+              placeholder="Buscar backlash…"
+              value={backlashSearch}
+              onChange={(e) => setBacklashSearch(e.target.value)}
+              style={{ flex: '1 1 140px' }}
+            />
+            <button
+              type="button"
+              className={'tab' + (showBacklashFilters ? ' active' : '')}
+              onClick={() => setShowBacklashFilters((v) => !v)}
+            >
+              Filtros
+              {activeFilterCount(backlashFilters) > 0 && (
+                <span className="tab-count">{activeFilterCount(backlashFilters)}</span>
+              )}
+            </button>
+            {activeFilterCount(backlashFilters) > 0 && (
+              <button type="button" className="ghost" onClick={() => setBacklashFilters(EMPTY_FILTERS)}>
+                Limpiar filtros
+              </button>
+            )}
+            <span className="muted" style={{ alignSelf: 'center', fontSize: 13 }}>
+              {backlashCards.length} cartas
+            </span>
+          </div>
+
+          {showBacklashFilters && (
+            <CardFilters
+              pool={backlashPool}
+              filters={backlashFilters}
+              onChange={setBacklashFilters}
+              showZone
+            />
+          )}
+
           <div className="chiprow">
             {backlashCards.map((c, i) => (
               // Mismo caso que la lista principal: el catálogo repite ids.
