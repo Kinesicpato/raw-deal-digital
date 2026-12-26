@@ -769,15 +769,14 @@ export const OCR_CARDS: CardDef[] = [
     id: 'panic-grab',
     name: 'Panic Grab',
     type: 'Maneuver',
+    traits: ["Survivor Series"],
     subtypes: ['Submission'],
     backlash: 'Mid-match',
-    superstar: ['mankind'],
 
     fortitude: 0,
     damage: 0,
-    text: 'PanicGrab SERIES SURVIVOR Mid-matchSubmission afteryouplaythesecards Fantasycards.NotforResale.All ImagesUsedUnderFairUseGuidelines Unless both cards are reversed, your turn continues. Unless both maneuvers are reversed when played, both are considered successfully played and both go into your Ring area. He cannot play the card titled Over Sell Maneuver immediately F:0 Submission maneuver of printed 4D or less from yourhand. opponent\'s FortitudeRating.Canonly beplayedwithaprinted Can only be played when your FortitudeRating is lessthan your',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Mid-match Submission. Can only be played when your Fortitude Rating is less than your opponent's Fortitude Rating. Can only be played with a printed F:0 Submission maneuver of printed 4D or less from your hand. He cannot play the card titled Over Sell Maneuver immediately after you play these cards. Unless both maneuvers are reversed when played, both are considered successfully played and both go into your Ring area. Unless both cards are reversed, your turn continues.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'punch',
