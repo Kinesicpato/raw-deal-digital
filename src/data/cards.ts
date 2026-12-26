@@ -4846,7 +4846,6 @@ export const CHYNA_CARDS: CardDef[] = [
     type: 'Maneuver',
     subtypes: ['Grapple'],
     traits: ['Chain'],
-    superstar: ['chyna'],
     fortitude: 2,
     damage: 5,
     text: 'When successfully played, if your next card played this turn is a maneuver, it cannot be reversed from your opponent\'s Backlash deck. "He\'s getting thrown like an Olympic rag doll..." — Tazz',
