@@ -1000,13 +1000,11 @@ export const OCR_CARDS: CardDef[] = [
     id: 'stratusfied',
     name: 'Stratusfied',
     type: 'Action',
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Action Arsenal. Stratusfied Shuffle the rest into your Overturn the top card of your of those cards into your hand. Fortitude Value.Place any one Arsenal into your Ringside pile. cards of your Arsenal, where X You may reveal up to the top X is the overturned card\'s printed',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. Overturn the top card of your Arsenal into your Ringside pile. You may reveal up to the top X cards of your Arsenal, where X is the overturned card's printed Fortitude Value. Place any one of those cards into your hand. Shuffle the rest into your Arsenal.",
+    set: "V5",
   }),
   ocrCard({
     id: 'super-hold',
