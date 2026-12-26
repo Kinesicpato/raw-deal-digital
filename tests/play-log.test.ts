@@ -61,7 +61,8 @@ describe('play log v3', () => {
     p.fortitude = 5
     g.phase = 'main'
     g.activeIndex = 0
-    const err = playCard(g, 0, 'kurt-do-you-live-by-the-three-is')
+    // Forzada: aquí solo importa cómo se redacta la jugada, no su Fortitude.
+    const err = playCard(g, 0, 'kurt-do-you-live-by-the-three-is', 'hand', true)
     expect(err).toBeNull()
     const last = g.playLog![g.playLog!.length - 1]!
     expect(last.kind).toBe('midmatch')

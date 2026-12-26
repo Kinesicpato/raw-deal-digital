@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { getCardSafe, useAppStore } from '../store/useAppStore'
 import type { PendingDecision } from '../engine/types'
 import { parseCardRef } from '../engine/game'
+import { checkReversals } from '../engine/legality'
+import { RulesNotice } from './RulesNotice'
 import { decisionOwner } from '../online/types'
 import { CardFace } from './CardView'
 
@@ -130,7 +132,7 @@ function ChooseTarget({ decision, onPick }: { decision: Extract<PendingDecision,
   )
 }
 
-function ReversalChoice({ decision, onResolve }: { decision: Extract<PendingDecision, { type: 'reversalChoice' }>; onResolve: (payload: { cardIds: string[]; defenderIdx?: number; pass?: boolean } | null) => void }) {
+function ReversalChoice({ decision, onResolve }: { decision: Extract<PendingDecision, { type: 'reversalChoice' }>; onResolve: (payload: { cardIds: string[]; defenderIdx?: number; pass?: boolean; force?: boolean } | null) => void }) {
   const game = useAppStore((s) => s.game)
   const myIdx = useAppStore((s) => s.online.myIdx)
   const online = useAppStore((s) => s.online)
@@ -153,11 +155,18 @@ function ReversalChoice({ decision, onResolve }: { decision: Extract<PendingDeci
       return [...prev, key]
     })
 
+  const checkedIdx = isMulti ? (myPlayerIdx ?? decision.defenderIdx) : decision.defenderIdx
+  const check = game
+    ? checkReversals(game, checkedIdx, sel.map((ref) => parseCardRef(ref)?.cardId ?? ref))
+    : { blocks: [], notes: [] }
+  const blocked = check.blocks.length > 0
+
   const handleReverse = () => {
+    const force = blocked ? { force: true } : {}
     if (isMulti && myPlayerIdx !== null) {
-      onResolve({ cardIds: sel, defenderIdx: myPlayerIdx })
+      onResolve({ cardIds: sel, defenderIdx: myPlayerIdx, ...force })
     } else {
-      onResolve({ cardIds: sel })
+      onResolve({ cardIds: sel, ...force })
     }
   }
 
@@ -205,11 +214,12 @@ function ReversalChoice({ decision, onResolve }: { decision: Extract<PendingDeci
             <button className="primary" onClick={handlePass}>
               No revertir (tomar el daño)
             </button>
-            <button className="primary" disabled={sel.length === 0} onClick={handleReverse}>
-              Revertir {sel.length > 0 ? `(${sel.length})` : ''}
+            <button className={blocked ? 'ghost' : 'primary'} disabled={sel.length === 0} onClick={handleReverse}>
+              {blocked ? 'Un efecto me lo permite: revertir igual' : 'Revertir'} {sel.length > 0 ? `(${sel.length})` : ''}
             </button>
           </div>
         )}
+        {amEligible && <RulesNotice check={check} title="No podés revertir con esto" />}
       </div>
       {/* Card area fills whatever height is left: played card on the left,
           your hand and Backlash on the right, each scrolling on its own. */}

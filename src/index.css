@@ -2070,3 +2070,25 @@ input:focus {
     right: 10px;
   }
 }
+/* ── Aviso de reglas al jugar o revertir ─────────────────────────── */
+.rules-notice {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  background: var(--bg-3);
+  text-align: left;
+}
+.rules-notice.blocked {
+  border-left-color: var(--red-bright);
+}
+.rules-notice p {
+  margin: 0;
+  line-height: 1.4;
+}
+.ps-forced {
+  display: block;
+  color: var(--gold);
+}

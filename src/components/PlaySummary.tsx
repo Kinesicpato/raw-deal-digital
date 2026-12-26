@@ -125,6 +125,9 @@ export function PlaySummary({
                 <span className="ps-text">
                   <b>{who}</b> {playVerb(e.kind)} {card ? card.name : 'carta'}
                   {card ? `, F:${e.fortitude ?? card.fortitude}, D:${e.damage ?? card.damage}` : ''}
+                  {e.forced && e.forced.length > 0 && (
+                    <span className="ps-forced">Jugada igual, por un efecto. {e.forced.join(' ')}</span>
+                  )}
                 </span>
               </div>
             )

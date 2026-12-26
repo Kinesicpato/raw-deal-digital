@@ -106,15 +106,16 @@ interface AppState {
   updateDeck: (patch: Partial<DeckDraft>) => void
 
   startGame: (cfg: NewGameConfig) => boolean
-  playCardAction: (cardId: string, source?: 'hand' | 'midmatch' | 'prematch') => void
+  /** `force`: play even if the rules check blocks it (a manual effect allows it). */
+  playCardAction: (cardId: string, source?: 'hand' | 'midmatch' | 'prematch', force?: boolean) => void
   /** Pre-match phase: put a Pre-match card from your Backlash into the Ring. */
-  playPrematchAction: (cardId: string) => void
+  playPrematchAction: (cardId: string, force?: boolean) => void
   /** Pre-match phase: pass on the current stage (the next player then acts). */
   passPrematchAction: () => void
   endTurnAction: () => void
   activateRingAction: (cardId: string) => void
   resolvePending: (payload: unknown) => void
-  resolveReversal: (payload: { cardIds: string[] } | null) => void
+  resolveReversal: (payload: { cardIds: string[]; force?: boolean } | null) => void
   undoReversalAction: (defenderIdx: number, reversalCardIds: string[]) => void
   flipOverturn: () => void
   stopOverturn: () => void
@@ -259,18 +260,18 @@ export const useAppStore = create<AppState>()(
           return true
         },
 
-        playCardAction: (cardId, source = 'hand') => {
+        playCardAction: (cardId, source = 'hand', force = false) => {
           // During the Pre-match phase a card from the Pre-match pile is its
           // own action (not a Main Segment play), so it goes through the
           // Pre-match rules — on the wire it is a `playPrematchAction`.
           if (source === 'prematch' && get().game?.phase === 'prematch') {
-            get().playPrematchAction(cardId)
+            get().playPrematchAction(cardId, force)
             return
           }
-          if (route('playCardAction', [cardId, source])) return
+          if (route('playCardAction', [cardId, source, force])) return
           const s = get()
           if (!s.game) return
-          const err = playCard(s.game, s.game.activeIndex, cardId, source)
+          const err = playCard(s.game, s.game.activeIndex, cardId, source, force)
           if (err) {
             set({ lastError: err })
             return
@@ -278,11 +279,11 @@ export const useAppStore = create<AppState>()(
           refreshGame(set, get)
         },
 
-        playPrematchAction: (cardId) => {
-          if (route('playPrematchAction', [cardId])) return
+        playPrematchAction: (cardId, force = false) => {
+          if (route('playPrematchAction', [cardId, force])) return
           const s = get()
           if (!s.game) return
-          const err = playPrematchCard(s.game, s.game.activeIndex, cardId)
+          const err = playPrematchCard(s.game, s.game.activeIndex, cardId, force)
           if (err) {
             set({ lastError: err })
             return
@@ -1016,7 +1017,15 @@ export function applyRemoteIntent(
       return
     }
     const fn = (s as unknown as Record<string, (...args: unknown[]) => void>)[action]
-    if (typeof fn === 'function') fn(...args)
+    if (typeof fn === 'function') {
+      // An error in a guest's play belongs on the guest's screen, not here.
+      const mine = get().lastError
+      s.setLastError(null)
+      fn(...args)
+      const theirs = get().lastError
+      s.setLastError(mine)
+      if (theirs) hostSendError(idx, theirs)
+    }
   } catch (err) {
     console.error('[host] Error processing intent', action, 'from player', idx, err)
     hostSendError(idx, 'Ocurrió un error procesando tu acción. Intentá de nuevo.')

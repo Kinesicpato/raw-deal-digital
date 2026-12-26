@@ -142,6 +142,11 @@ export interface PlayLogEntry {
   turn: number
   /** Set only on `kind: 'move'`: how many cards went from where to where. */
   move?: { count: number; from: ManualZone; to: ManualZone }
+  /**
+   * Set only when the player forced a play the rules check had blocked
+   * (some manual effect allowed it): the rules it skipped, for the rival.
+   */
+  forced?: string[]
   /** Set only on `kind: 'pass'`: which Pre-match stage was passed. */
   stage?: string
 }

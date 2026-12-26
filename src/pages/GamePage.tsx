@@ -1,3 +1,5 @@
+import { checkPlay } from '../engine/legality'
+import { RulesNotice } from '../components/RulesNotice'
 import { useEffect, useState, useCallback } from 'react'
 import { useAppStore, getCardSafe } from '../store/useAppStore'
 import type { GameState, PlayerState } from '../engine/types'
@@ -261,7 +263,7 @@ export function GamePage() {
         </div>
       )}
       <DecisionModal />
-      <PlayConfirmModal confirm={playConfirm} onClose={() => setPlayConfirm(null)} />
+      <PlayConfirmModal confirm={playConfirm} game={displayGame} onClose={() => setPlayConfirm(null)} />
       <CardDetailModal id={detail} onClose={() => setDetail(null)} />
       <CardZoomPreview id={detail ? null : zoom} />
       {lastError && <Toast message={lastError} onClose={clearError} />}
@@ -873,8 +875,10 @@ function HandZone({
 
 function PlayConfirmModal({
   confirm,
+  game,
   onClose,
 }: {
+  game: GameState
   confirm: { id: string; zone?: 'hand' | 'midmatch' | 'prematch' } | null
   onClose: () => void
 }) {
@@ -882,6 +886,8 @@ function PlayConfirmModal({
   const c = getCardSafe(confirm.id)
   const zoneLabel = confirm.zone === 'hand' ? 'de tu mano' : confirm.zone === 'prematch' ? 'Pre-match (Backlash)' : 'Mid-match (Backlash)'
   const zoneKind: 'hand' | 'midmatch' | 'prematch' = confirm.zone ?? 'hand'
+  const check = checkPlay(game, game.activeIndex, confirm.id)
+  const blocked = check.blocks.length > 0
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -912,19 +918,20 @@ Fortitude <b>{c.fortitude}F</b>
             <p style={{ lineHeight: 1.5, margin: 0 }}>{c.text}</p>
           </div>
         </div>
+        <RulesNotice check={check} title="No podés jugar esta carta" />
         <div className="row" style={{ marginTop: 12, justifyContent: 'flex-end', gap: 8 }}>
-          <button className="ghost" onClick={onClose}>
+          <button className={blocked ? 'primary' : 'ghost'} onClick={onClose}>
             Volver
           </button>
           <button
-            className="primary"
+            className={blocked ? 'ghost' : 'primary'}
             onClick={() => {
               onClose()
-              useAppStore.getState().playCardAction(confirm.id, zoneKind)
+              useAppStore.getState().playCardAction(confirm.id, zoneKind, blocked)
             }}
           >
-            Jugar{' '}
-            {c.fortitude > 0 && (
+            {blocked ? 'Un efecto me lo permite: jugar igual' : 'Jugar'}{' '}
+            {!blocked && c.fortitude > 0 && (
               <span className="mono" style={{ opacity: 0.85 }}>
                 ({c.fortitude}F)
               </span>

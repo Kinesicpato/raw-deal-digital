@@ -3,6 +3,7 @@ import type { CardDef } from '../data/types'
 import type { GameState, PlayerState, PendingDecision, Resolution, ManualZone, PlayKind, PlayLogEntry } from './types'
 import { computeFortitude, drawCards, dealDamage, shuffled } from './rules'
 import { eliminate, resolveNextEffect } from './effects'
+import { checkPlay, checkReversals } from './legality'
 
 type CardPlayKey = 'reversals' | 'strikes' | 'grapples' | 'submissions' | 'highRisk' | 'actions' | 'midmatch'
 
@@ -41,7 +42,7 @@ function pushLogEntry(state: GameState, entry: Omit<PlayLogEntry, 'id'>): void {
  * "Jugador 1 jugó [Carta], F:5, D:10". Called only once the card has really
  * left the player's hand/Backlash pile, so failed plays never show up.
  */
-function logPlay(state: GameState, playerIdx: number, cardId: string, kind: PlayKind): void {
+function logPlay(state: GameState, playerIdx: number, cardId: string, kind: PlayKind, forced: string[] = []): void {
   const card = getCard(cardId)
   pushLogEntry(state, {
     playerIdx,
@@ -50,8 +51,12 @@ function logPlay(state: GameState, playerIdx: number, cardId: string, kind: Play
     fortitude: card.fortitude,
     damage: card.damage,
     turn: state.turnNumber,
+    ...(forced.length > 0 ? { forced } : {}),
   })
 }
+
+/** Error text for a play the rules check stopped. */
+const blockedMessage = (blocks: string[]): string => `Jugada bloqueada. ${blocks.join(' ')}`
 
 /**
  * Appends a zone-movement line to the play-by-play summary box:
@@ -319,15 +324,22 @@ export function canPlayPrematchCard(state: GameState, playerIdx: number, cardId:
   return null
 }
 
-export function playPrematchCard(state: GameState, playerIdx: number, cardId: string): string | null {
+export function playPrematchCard(
+  state: GameState,
+  playerIdx: number,
+  cardId: string,
+  force = false,
+): string | null {
   const err = canPlayPrematchCard(state, playerIdx, cardId)
   if (err) return err
+  const { blocks } = checkPlay(state, playerIdx, cardId)
+  if (blocks.length > 0 && !force) return blockedMessage(blocks)
   const p = state.players[playerIdx]
   if (!p) return 'No player'
   p.backlashPre = p.backlashPre.filter((id) => id !== cardId)
   p.ring.push(cardId)
   p.fortitude = computeFortitude([...p.midmatchPlayed, ...p.ring], getCard)
-  logPlay(state, playerIdx, cardId, 'prematch')
+  logPlay(state, playerIdx, cardId, 'prematch', blocks)
   advancePrematch(state, playerIdx)
   return null
 }
@@ -540,12 +552,17 @@ export function getValidPlays(state: GameState, playerIdx: number): string[] {
 /**
  * Play a card from hand (or from the Mid-match deck). Mode is implied by phase:
  * your turn -> Maneuver/Action; opponent's turn -> Reversal (Hybrid only).
+ *
+ * The rules check (see legality.ts) stops plays that break a rule the game
+ * can verify. `force` lets the player go on anyway when a manual effect
+ * allows it; the skipped rules stay written in the play-by-play summary.
  */
 export function playCard(
   state: GameState,
   playerIdx: number,
   cardId: string,
   source: 'hand' | 'midmatch' | 'prematch' = 'hand',
+  force = false,
 ): string | null {
   const p = state.players[playerIdx]
   if (!p) return 'No player'
@@ -556,6 +573,8 @@ export function playCard(
 
   const playErr = checkPlayability(state, playerIdx, card)
   if (playErr) return playErr
+  const { blocks } = checkPlay(state, playerIdx, cardId)
+  if (blocks.length > 0 && !force) return blockedMessage(blocks)
 
   // Remove from source (auto-detect when the card lives in a Backlash pile).
   let src = source
@@ -616,13 +635,13 @@ export function playCard(
         source: src,
       }
       state.pendingDecision = { type: 'chooseTarget', playerIdx, cardId }
-      logPlay(state, playerIdx, cardId, kind)
+      logPlay(state, playerIdx, cardId, kind, blocks)
       return null
     }
     state.resolution = makeResolution(playerIdx, target, cardId, mode, src)
     state.players[target]!.lastAttackerIdx = playerIdx
     openReversalWindow(state, target)
-    logPlay(state, playerIdx, cardId, kind)
+    logPlay(state, playerIdx, cardId, kind, blocks)
     return null
   }
 
@@ -630,7 +649,7 @@ export function playCard(
   state.resolution = makeResolution(playerIdx, target, cardId, mode, src)
   state.players[target]!.lastAttackerIdx = playerIdx
   openReversalWindow(state, target)
-  logPlay(state, playerIdx, cardId, kind)
+  logPlay(state, playerIdx, cardId, kind, blocks)
   return null
 }
 
@@ -731,7 +750,9 @@ export function reversalMatches(reversal: CardDef, attacked: CardDef): boolean {
 }
 
 /**
- * Manual reversal: the defender picks ANY card from hand to reverse. The
+ * Manual reversal: the defender picks which card(s) reverse the play; the
+ * rules check stops the ones that cannot, unless `force` says some manual
+ * effect allows it. The
  * reversal always goes to the defender's Ringside pile (no placement prompt).
  * The attacker's card goes to Ringside and the attacker's turn does NOT end:
  * it stays in "main" so effects can be resolved and the attacker ends the
@@ -741,6 +762,7 @@ export function playReversal(
   state: GameState,
   defenderIdx: number,
   reversalIds: string[],
+  force = false,
 ): string | null {
   const res = state.resolution
   if (!res) return 'No active card to reverse.'
@@ -752,6 +774,9 @@ export function playReversal(
   const parsed = reversalIds.map(parseCardRef)
   if (parsed.some((p) => p === null)) return 'Invalid card reference.'
   const refs = parsed as { zone: 'hand' | 'backlashMid'; index: number; cardId: string }[]
+
+  const { blocks } = checkReversals(state, defenderIdx, refs.map((r) => r.cardId))
+  if (blocks.length > 0 && !force) return blockedMessage(blocks)
 
   // Process highest indices first so splicing doesn't shift lower indices.
   refs.sort((a, b) => b.index - a.index || (a.zone === 'backlashMid' && b.zone !== 'backlashMid' ? 1 : a.zone !== 'backlashMid' && b.zone === 'backlashMid' ? -1 : 0))
@@ -778,7 +803,7 @@ export function playReversal(
   defender.reversedLastTurn = false
 
   // One summary line per reversal card played.
-  for (const ref of refs) logPlay(state, defenderIdx, ref.cardId, 'reversal')
+  for (const ref of refs) logPlay(state, defenderIdx, ref.cardId, 'reversal', blocks)
 
   state.pendingDecision = { type: 'reversalPlayed', attackerIdx: res.attacker, reversalCardIds: reversalIds }
   state.pendingEffects = null
@@ -1077,7 +1102,7 @@ export function applyDecision(state: GameState, decision: PendingDecision, paylo
       const d = state.pendingDecision
       const res = state.resolution
       if (isMulti && d && d.type === 'reversalChoice' && d.reversedPlayers && d.playerChoices && res) {
-        const pPayload = (payload && typeof payload === 'object' && 'defenderIdx' in payload) ? payload as { defenderIdx?: number; cardIds?: string[]; pass?: boolean } : null
+        const pPayload = (payload && typeof payload === 'object' && 'defenderIdx' in payload) ? payload as { defenderIdx?: number; cardIds?: string[]; pass?: boolean; force?: boolean } : null
         const actingIdx = pPayload?.defenderIdx ?? decision.defenderIdx
         if (payload === null || (pPayload && pPayload.pass)) {
           d.playerChoices[actingIdx] = null
@@ -1094,17 +1119,17 @@ export function applyDecision(state: GameState, decision: PendingDecision, paylo
         }
         const ids = pPayload?.cardIds ?? (payload as { cardIds: string[] }).cardIds
         if (!Array.isArray(ids) || ids.length === 0) return 'No reversal cards selected.'
-        const err = playReversal(state, actingIdx, ids)
+        const err = playReversal(state, actingIdx, ids, pPayload?.force === true)
         if (err) return err
         return null
       }
       if (payload === null) {
         passReversal(state)
       } else {
-        const p = payload as { cardIds: string[] }
+        const p = payload as { cardIds: string[]; force?: boolean }
         const ids = p.cardIds
         if (!Array.isArray(ids) || ids.length === 0) return 'No reversal cards selected.'
-        const err = playReversal(state, decision.defenderIdx, ids)
+        const err = playReversal(state, decision.defenderIdx, ids, p.force === true)
         if (err) return err
       }
       return null
