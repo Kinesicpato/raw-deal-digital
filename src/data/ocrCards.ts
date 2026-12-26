@@ -851,14 +851,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'running-bulldog',
     name: 'Running Bulldog',
     type: 'Maneuver',
+    traits: ["Survivor Series"],
     subtypes: ['Grapple'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 12,
-    text: 'Grapple SURVIVOR SERIES draw 1 card. greater maneuver. Running Bulldog When successfully played by Chris Jericho or Raven, you may after a successfully played 8D or Cannot be reversed when played',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Grapple. Cannot be reversed when played after a successfully played 8D or greater maneuver. When successfully played by Chris Jericho or Raven, you may draw 1 card.",
+    set: "Survivor Series 2",
   }),
   ocrCard({
     id: 'samoan-drop',
