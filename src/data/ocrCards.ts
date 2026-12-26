@@ -679,16 +679,15 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'leg-sweep',
     name: 'Leg Sweep',
-    type: 'Reversal',
+    type: "Maneuver",
+    extraTypes: ["Reversal"],
     subtypes: ['Strike'],
     traits: ['Special'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Leg Sweep Strike / Reversal: Special and European Uppercut. Can onlyreverse the cards titledDouble Leg Takedown airGuidelines',
+    text: "Strike / Reversal: Special. Can only reverse the cards titled Double Leg Takedown and European Uppercut.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'mandible-claw',
