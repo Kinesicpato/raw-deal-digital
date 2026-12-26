@@ -148,7 +148,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Super Hold": { f: 7, d: 7, sv: null, src: "Revolution3 #34/206 (D corregido por el usuario) (corregido desde la página)" },
   "Superior Acrobatics": { f: 10, d: 0, sv: null, src: "Backlash_3.0 #142/150 (UR - FOILfor Chris Jericho)" },
   "Superkick": { f: 0, d: 5, sv: 1, src: "Premiere_1.0 #16/150" },
-  "Surprise Technical Drop Kick": { f: 0, d: 6, sv: null, src: "D corregido por el usuario (D:6)" },
+  "Surprise Technical Drop Kick": { f: 0, d: 6, sv: 1, src: "D corregido por el usuario (D:6) (corregido desde la página)" },
   "Take Your Own Medicine": { f: 6, d: 8, sv: null, src: "Royal_Rumble #19/90" },
   "The Coach Says, \"Today's the Day!\"": { f: 2, d: 0, sv: null, src: "NoWayOut_19.0 #45/172" },
   "The Finisher": { f: 40, d: 20, sv: 3, src: "NoWayOut_19.0 #35/TK" },
