@@ -2779,7 +2779,7 @@ export const EXTRAS_CARDS: CardDef[] = [
     name: 'BASH Punch',
     type: 'Maneuver',
     subtypes: ['Strike'],
-    traits: ['Multi'],
+    traits: ["Multi", "Bash"],
     packRestrictions: { female: 'forbidden' },
     fortitude: 4,
     damage: 8,
