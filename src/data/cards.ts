@@ -1918,6 +1918,7 @@ export const RVD_CARDS: CardDef[] = [
     id: 'split-legged-moonsault',
     name: 'Split-Legged Moonsault',
     type: 'Maneuver',
+    copiesLimit: 1,
     subtypes: ['High Risk'],
     traits: ['Unique'],
     superstar: ['rvd'],
