@@ -734,13 +734,12 @@ export const OCR_CARDS: CardDef[] = [
     id: 'offer-handshake',
     name: 'Offer Handshake',
     type: 'Action',
-    superstar: ['rvd'],
+    traits: ["Face", "Survivor Series"],
 
     fortitude: 0,
     damage: 0,
-    text: 'SURVIVOR SERIES Action: Face discard1 card. OfferHandshake Draw up to 3 cards and then',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action: Face. Draw up to 3 cards and then discard 1 card.",
+    set: "Survivor Series 2",
   }),
   ocrCard({
     id: 'once-is-enough',
