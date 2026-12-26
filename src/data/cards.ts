@@ -5165,6 +5165,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     id: 'no-way-out',
     name: 'No Way Out',
     type: 'Action',
+    copiesLimit: 1,
     traits: ['Event', 'Throwback', 'Unique'],
     backlash: 'Pre-match',
     fortitude: 0,
