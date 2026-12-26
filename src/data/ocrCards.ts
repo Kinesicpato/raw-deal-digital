@@ -978,14 +978,13 @@ export const OCR_CARDS: CardDef[] = [
     id: 'splash',
     name: 'Splash',
     type: 'Maneuver',
+    traits: ["Survivor Series"],
     subtypes: ['High Risk'],
-    superstar: ['rvd'],
 
     fortitude: 0,
     damage: 0,
-    text: 'Splash VER High Risk SURYIVOR orgreater maneuver. from yourhandandyour Whensuccessfullyplayed discard 1 card of your choice Canonlybeplayedaftera5D opponent must discard 1 card.',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "High Risk. Can only be played after a 5D or greater maneuver. When successfully played, discard 1 card of your choice from your hand and your opponent must discard 1 card.",
+    set: "Survivor Series",
   }),
   ocrCard({
     id: 'step-over-toe-hold',
