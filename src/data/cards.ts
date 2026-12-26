@@ -4433,10 +4433,9 @@ export const VITOCO_CARDS: CardDef[] = [
     id: 'mind-games',
     name: 'Mind Games',
     type: 'Action',
-    traits: ['Unique'],
     fortitude: 8,
     damage: 0,
-    text: 'Cannot be reversed if played by Mankind / Cactus Jack / Dude Love. Look at your opponent\'s hand. If you find at least 1 Maneuver card, choose a Maneuver card and your opponent discards the chosen card. Search his Arsenal and put all copies of that card into his Ringside pile. Your opponent then shuffles his Arsenal.',
+    text: "Action. Cannot be reversed if played by Mankind / Cactus Jack / Dude Love. Look at your opponent's hand. If you find at least 1 Maneuver card, choose a Maneuver card and your opponent discards the chosen card. Search his Arsenal and put all copies of that card into his Ringside pile. Your opponent then shuffles his Arsenal.",
     set: 'Vitoco',
   }),
   card({
