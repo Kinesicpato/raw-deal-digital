@@ -1069,15 +1069,16 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'the-finisher',
     name: 'The Finisher',
-    type: 'Action',
+    type: "Maneuver",
+    subtypes: ["Trademark Finisher"],
+    copiesLimit: 1,
+    packRestrictions: { female: "forbidden" },
     traits: ['Unique', 'Multi'],
-    superstar: ['mankind'],
 
     fortitude: 40,
     damage: 20,
-    text: 'Superstar. The Finisher anotherlocation. game cannot be moved to Fantasy Cards.NotForResale.AllImagesUsed UnderFairUseGuidelines. CannotbepackedbyFemale area, cards removed from the When this card is in your Ring TrademarkFinisher+TrademarkFinisher multi unique ***',
+    text: "Trademark Finisher + Trademark Finisher. Cannot be packed by Female Superstar. When this card is in your Ring area, cards removed from the game cannot be moved to another location.",
     set: 'PDF',
-    notes: 'OCR automático; verificar.',
   }),
   ocrCard({
     id: 'the-road-to-victory',
