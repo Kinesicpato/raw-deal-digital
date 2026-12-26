@@ -1111,16 +1111,14 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'throw-into-the-corner-turnbuckle',
     name: 'Throw Into the Corner Turnbuckle',
-    type: 'Reversal',
-    subtypes: ['Strike', 'Grapple'],
-    traits: ['Set-up', 'Special'],
-    superstar: ['rvd'],
+    type: "Action",
+    extraTypes: ["Reversal"],
+    traits: ["Set-up", "Special", "Survivor Series"],
 
     fortitude: 0,
     damage: 0,
-    text: 'SERIES SURVIVOR a Strikemaneuver,it is+6D,if it is a Grapple turn,your first card played is considered to be As an action,if your next card played this turn is Corner Turnbuckle and end your opponent\'s turn. He discards 1 card.At the beginning of your next played after the card titled Throw Into the Corner a Grapple maneuver, his Reversal card to it is +12F. As a reversal, reverse the card titled Throw Into the Action: Set-up / Reversal: Special Turnbuckle.If it is a Strike maneuver,it is+6D,if it is maneuver,your opponent\'s Reversal card to it is +12F. Throw Into the Corner Turnbuckle',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action: Set-up / Reversal: Special. As an action, if your next card played this turn is a Strike maneuver, it is +6D, if it is a Grapple maneuver, your opponent's Reversal card to it is +12F. As a reversal, reverse the card titled Throw Into the Corner Turnbuckle and end your opponent's turn. He discards 1 card. At the beginning of your next turn, your first card played is considered to be played after the card titled Throw Into the Corner Turnbuckle. If it is a Strike maneuver, it is +6D, if it is a Grapple maneuver, his Reversal card to it is +12F.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'thrust-knee-lift',
