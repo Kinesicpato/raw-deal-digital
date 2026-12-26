@@ -795,9 +795,8 @@ export const OCR_CARDS: CardDef[] = [
     type: 'Action',
     fortitude: 0,
     damage: 0,
-    text: 'Action Recovery Arsenal.Thendraw1card Ringsidepitebackintoyour Anditain\'tsmellingsogood! ShuffleanyZcardsfromyour "Lookstikehe\'sgettinghissecondwind. Damate',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action. Shuffle any 2 cards from your Ringside pile back into your Arsenal. Then draw 1 card. 'Looks like he's getting his second wind. And it ain't smelling so good!' - Jerry 'The King' Lawler",
+    set: "Premiere",
   }),
   ocrCard({
     id: 'roll-out-of-the-ring',
