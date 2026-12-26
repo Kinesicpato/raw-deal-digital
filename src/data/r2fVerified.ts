@@ -96,7 +96,7 @@ export const R2F_VERIFIED: Record<string, { f: number; d: number; sv: number | n
   "Kick": { f: 0, d: 5, sv: null, src: "Premiere_1.0 #9/150" },
   "Knee Lift": { f: 7, d: 5, sv: null, src: "FullyLoaded_2.0 #16/150 (corregido desde la página)" },
   "Knee Smash": { f: 4, d: 9, sv: null, src: "FullyLoaded_2.0 #02/150" },
-  "Knee to the Gut": { f: 0, d: 0, sv: null, src: "Premiere_1.0 #75/150" },
+  "Knee to the Gut": { f: 1, d: 0, sv: null, src: "Premiere_1.0 #75/150 (corregido desde la página)" },
   "Kurt Angle": { f: 0, d: 0, sv: null, src: "FullyLoaded_2.0 #99/150 (FOIL)" },
   "Ladder in the Ring": { f: 8, d: 0, sv: null, src: "Backlash_3.0 #51/150" },
   "Lariat Takedown": { f: 0, d: 7, sv: null, src: "SurvivorSeries3 ##018/643 Lariat Takedown (V)" },
