@@ -4811,7 +4811,7 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'hhh-The King of Kings',
     name: 'The King of Kings',
     type: 'Action',
-    superstar: ['HHH'],
+    superstar: ["triple-h"],
     fortitude: 7,
     damage: 3,
     text: 'Can only be played if you have 3 or more Superstar-specific cards in your Ring area, Shuffle 3 cards from your Ringside pile into your Arsenal. For every copy of this card in your Ring area, your opponent may overturn 5 cards',
