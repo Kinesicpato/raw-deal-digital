@@ -641,16 +641,13 @@ export const OCR_CARDS: CardDef[] = [
   ocrCard({
     id: 'ladder-in-the-ring',
     name: 'Ladder in the Ring',
-    type: 'Maneuver',
-    subtypes: ['High Risk'],
-    traits: ['Foreign Object', 'Object'],
-    superstar: ['rvd'],
+    type: "Action",
+    traits: ["Foreign Object", "Ace"],
 
     fortitude: 0,
     damage: 0,
-    text: 'hand. maneuver. Ladder in the Ring Action: Foreign Object from your Ringside pile, put it in your to this High Risk maneuver will be +4D When this card is in your Ring area, you Can only be played after a 4D or greater your next High Risk maneuver is +6D and Hardy you may take 1 High Risk maneuver may put this card in your Ringside pile and If played by Hardy Boyz, Matt Hardy or Jeff considered to have +2 * (Stun Value). Reversals ace',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Action: Foreign Object. Can only be played after a 4D or greater maneuver. When this card is in your Ring area, you may put this card in your Ringside pile and your next High Risk maneuver is +6D and considered to have +2 * (Stun Value). Reversals to this High Risk maneuver will be +4D. If played by Hardy Boyz, Matt Hardy or Jeff Hardy you may take 1 High Risk maneuver from your Ringside pile, put it in your hand.",
+    set: "v17",
   }),
   ocrCard({
     id: 'lariat-takedown',
