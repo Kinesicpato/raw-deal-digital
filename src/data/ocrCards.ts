@@ -948,9 +948,8 @@ export const OCR_CARDS: CardDef[] = [
     traits: ['Heat'],
     fortitude: 0,
     damage: 0,
-    text: 'Grapple: Heat SnapNeckbreaker mg00Win',
-    set: 'PDF',
-    notes: 'OCR automático; verificar.',
+    text: "Grapple: Heat. When successfully played, you may search your Arsenal for the card named Snap Neckbreaker, reveal it, put it into your hand, and shuffle your Arsenal.",
+    set: "Survivor Series 3",
   }),
   ocrCard({
     id: 'spinning-crescent-kick',
