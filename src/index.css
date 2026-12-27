@@ -563,6 +563,39 @@ h3 {
   color: #221a05;
 }
 
+/* Perfil de construcción del mazo en la pantalla de juego: fila de chips
+   bajo la carta de la Superstar (marca, alineación, Cheater/Fan/BASH…). */
+.deck-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+}
+.deck-profile-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+}
+.deck-profile .stat-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+}
+.deck-profile .deck-profile-danger {
+  background: var(--red-bright);
+  color: #fff;
+}
+.deck-profile .deck-profile-muted {
+  opacity: 0.55;
+}
+.panel.compact .deck-profile .stat-chip {
+  font-size: 10px;
+  padding: 1px 5px;
+}
+
 /* Fortitude counter in the player count row (bigger than the generic chip). */
 .player-counts .badge-fort {
   padding: 7px 12px;

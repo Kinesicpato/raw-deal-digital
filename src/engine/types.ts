@@ -1,3 +1,5 @@
+import type { DeckProfile } from './deckProfile'
+
 export type Phase =
   | 'opening'
   | 'prematch'
@@ -21,6 +23,12 @@ export interface PlayerState {
   hand: string[]
   /** Opening hand size this player was dealt (defaults to their superstar's). */
   handSize?: number
+  /**
+   * Perfil de construcción del Arsenal con el que se armó el mazo (marca,
+   * alineación, Cheater/Fan/BASH, Unique, Set-up). Se calcula al crear la
+   * partida y lo ven todos los jugadores en la pantalla de juego.
+   */
+  deckProfile?: DeckProfile
   /**
    * Entry order in the room (0 = creator). Tie-breaker for who starts when
    * Superstar Values are equal. Offline games default to their slot order.

@@ -1,6 +1,7 @@
 import { getCard, getSuperstar } from '../data/cards'
 import type { CardDef } from '../data/types'
 import type { GameState, PlayerState, PendingDecision, Resolution, ManualZone, PlayKind, PlayLogEntry } from './types'
+import { computeDeckProfile } from './deckProfile'
 import { computeFortitude, drawCards, dealDamage, shuffled } from './rules'
 import { eliminate, resolveNextEffect } from './effects'
 import { checkPlay, checkReversals } from './legality'
@@ -174,6 +175,9 @@ export function newGame(cfg: NewGameConfig): GameState {
     hasUsedHeat: false,
     lastAttackerIdx: null,
     cardPlays: { reversals: 0, strikes: 0, grapples: 0, submissions: 0, highRisk: 0, actions: 0, midmatch: 0 },
+    // Perfil de construcción del mazo tal como se armó (no cambia en la
+    // partida): lo ven todos los jugadores en la pantalla de juego.
+    deckProfile: computeDeckProfile(p.arsenal, getCard),
   }))
 
   const state: GameState = {
