@@ -3,9 +3,9 @@
  *
  * Se calcula UNA VEZ con el Arsenal completo con el que se armó el mazo (en
  * `newGame`) y viaja en el estado del juego, para que todos los jugadores
- * vean en la pantalla de partida las características de construcción: marca
- * (Raw / SmackDown!), alineación (Face / Heel), Cheater, Fan Favorite!,
- * BASH, Unique y Set-up.
+ * vean en la pantalla de partida las características con reglas de
+ * construcción: alineación (Face / Heel), marca (Raw / SmackDown!), Cheater,
+ * Fan Favorite! y BASH.
  */
 import type { CardDef } from '../data/types'
 import { cardBrand } from './rules'
@@ -20,12 +20,10 @@ export interface DeckProfile {
   cheater: number
   fan: number
   bash: number
-  unique: number
-  setup: number
 }
 
 export function emptyDeckProfile(): DeckProfile {
-  return { total: 0, face: 0, heel: 0, raw: 0, smackdown: 0, cheater: 0, fan: 0, bash: 0, unique: 0, setup: 0 }
+  return { total: 0, face: 0, heel: 0, raw: 0, smackdown: 0, cheater: 0, fan: 0, bash: 0 }
 }
 
 /**
@@ -52,8 +50,6 @@ export function computeDeckProfile(ids: string[], getCard: (id: string) => CardD
     if (traits.includes('Cheater')) p.cheater++
     if (traits.includes('Fan Favorite!')) p.fan++
     if (traits.includes('Bash')) p.bash++
-    if (traits.includes('Unique') || traits.includes('Universally Unique')) p.unique++
-    if (traits.includes('Set-up')) p.setup++
   }
   return p
 }

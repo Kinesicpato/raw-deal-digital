@@ -352,7 +352,7 @@ function PlayerPanel({
         {isTarget && <span className="stat-chip" style={{ background: 'var(--red-bright)' }}>Objetivo</span>}
       </div>
       {/* Perfil de construcción del mazo: lo ven todos los jugadores. */}
-      <DeckProfileChips profile={p.deckProfile} />
+      <DeckProfileChips profile={p.deckProfile} superstarId={p.superstarId} />
       <div className="row player-counts" style={{ gap: 8, margin: '8px 0' }}>
         {hit && <span className="stat-chip damage-chip mono" style={{ background: 'var(--red-bright)', color: '#fff' }}>−{game.resolution?.damageDealt}</span>}
         <span className="stat-chip badge-fort mono" title="Fortitude Rating = suma de la casilla D (Daño) de tus cartas en Ring Area y Mid-match/Pre-match jugadas">

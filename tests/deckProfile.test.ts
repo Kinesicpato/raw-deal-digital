@@ -30,7 +30,7 @@ const getCard = (id: string): CardDef => {
 }
 
 describe('computeDeckProfile', () => {
-  it('cuenta alineación, marca y traits de construcción', () => {
+  it('cuenta alineación, marca y traits de construcción (sin Unique/Set-up)', () => {
     const face = put(card({ id: 'dp-face', traits: ['Face'] }))
     const heel = put(card({ id: 'dp-heel', traits: ['Heel'] }))
     const raw = put(card({ id: 'dp-raw', traits: ['Raw'] }))
@@ -38,15 +38,10 @@ describe('computeDeckProfile', () => {
     const cheater = put(card({ id: 'dp-cheater', traits: ['Cheater'] }))
     const fan = put(card({ id: 'dp-fan', traits: ['Fan Favorite!'] }))
     const bash = put(card({ id: 'dp-bash', traits: ['Bash'] }))
-    const unique = put(card({ id: 'dp-unique', traits: ['Unique'] }))
-    const setup = put(card({ id: 'dp-setup', traits: ['Set-up'] }))
     const neutra = put(card({ id: 'dp-neutra' }))
 
-    const p = computeDeckProfile(
-      [face, heel, raw, sd, cheater, fan, bash, unique, setup, neutra, neutra],
-      getCard,
-    )
-    expect(p.total).toBe(11)
+    const p = computeDeckProfile([face, heel, raw, sd, cheater, fan, bash, neutra, neutra], getCard)
+    expect(p.total).toBe(9)
     expect(p.face).toBe(1)
     expect(p.heel).toBe(1)
     expect(p.raw).toBe(1)
@@ -54,8 +49,9 @@ describe('computeDeckProfile', () => {
     expect(p.cheater).toBe(1)
     expect(p.fan).toBe(1)
     expect(p.bash).toBe(1)
-    expect(p.unique).toBe(1)
-    expect(p.setup).toBe(1)
+    // Solo reglas de construcción: no cuenta Unique ni Set-up.
+    expect(p).not.toHaveProperty('unique')
+    expect(p).not.toHaveProperty('setup')
   })
 
   it('una carta con Face y Heel cuenta en los dos (perfil, no validación)', () => {

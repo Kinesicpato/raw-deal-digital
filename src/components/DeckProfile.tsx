@@ -1,69 +1,93 @@
 import type { DeckProfile } from '../engine/deckProfile'
+import { canPackFaceAndHeel } from '../engine/rules'
 
 /**
  * Perfil de construcción del mazo de un jugador en la pantalla de juego:
- * marca (Raw / SmackDown!), alineación (Face / Heel), Cheater, Fan
- * Favorite!, BASH, Unique y Set-up, según cómo se armó el Arsenal.
+ * solo la IDENTIFICACIÓN del perfil (sin conteos), para ver de un vistazo si
+ * el mazo es coherente con las reglas de construcción:
+ *
+ *   "Heel/SmackDown!, Fan Favorite!"
+ *
+ * Alineación (Face/Heel), marca (Raw/SmackDown!) y los traits con regla
+ * (Cheater, Fan Favorite!, BASH). Lo que mezcla reglas se resalta en rojo —
+ * Face/Heel solo cuenta como violación si la Superstar no puede mezclar
+ * (solo Kurt Angle puede, por la errata del FAQ).
  *
  * Se muestra debajo de la carta de la Superstar en el panel de cada jugador,
  * así todos ven el perfil sin tener que abrir el mazo.
  */
-export function DeckProfileChips({ profile }: { profile?: DeckProfile }) {
+export function DeckProfileChips({
+  profile,
+  superstarId,
+}: {
+  profile?: DeckProfile
+  superstarId?: string
+}) {
   if (!profile || profile.total === 0) return null
 
   type Chip = { label: string; title: string; danger?: boolean; muted?: boolean }
   const chips: Chip[] = []
 
-  // Alineación del mazo (mezcla = regla violada al construir).
+  // Alineación y marca del mazo, en un solo chip ("Heel/SmackDown!").
   const bothAlign = profile.face > 0 && profile.heel > 0
-  if (bothAlign) {
-    chips.push({
-      label: `Face ${profile.face} / Heel ${profile.heel}`,
-      title: 'El mazo mezcla cartas Face y Heel',
-      danger: true,
-    })
-  } else if (profile.face > 0) {
-    chips.push({ label: `Face ${profile.face}`, title: 'Mazo Face (cartas con el trait Face)' })
-  } else if (profile.heel > 0) {
-    chips.push({ label: `Heel ${profile.heel}`, title: 'Mazo Heel (cartas con el trait Heel)' })
-  } else {
-    chips.push({ label: 'Sin alineación', title: 'El mazo no tiene cartas Face ni Heel', muted: true })
-  }
-
-  // Marca del mazo.
   const bothBrands = profile.raw > 0 && profile.smackdown > 0
-  if (bothBrands) {
+  const align = bothAlign ? 'Face/Heel' : profile.face > 0 ? 'Face' : profile.heel > 0 ? 'Heel' : null
+  const brand = bothBrands ? 'Raw/SmackDown!' : profile.raw > 0 ? 'Raw' : profile.smackdown > 0 ? 'SmackDown!' : null
+  const alignIllegal = bothAlign && !canPackFaceAndHeel({ id: superstarId })
+  const incoherente = alignIllegal || bothBrands
+
+  if (align && brand) {
     chips.push({
-      label: `Raw ${profile.raw} / SmackDown! ${profile.smackdown}`,
-      title: 'El mazo mezcla cartas Raw y SmackDown!',
-      danger: true,
+      label: `${align}/${brand}`,
+      title: incoherente
+        ? 'El mazo mezcla reglas de construcción (no cumple)'
+        : 'Alineación y marca del mazo',
+      danger: incoherente,
     })
-  } else if (profile.raw > 0) {
-    chips.push({ label: `Raw ${profile.raw}`, title: 'Mazo Raw' })
-  } else if (profile.smackdown > 0) {
-    chips.push({ label: `SmackDown! ${profile.smackdown}`, title: 'Mazo SmackDown!' })
   } else {
-    chips.push({ label: 'Sin marca', title: 'El mazo no tiene cartas Raw ni SmackDown!', muted: true })
+    if (align) {
+      chips.push({
+        label: align,
+        title: alignIllegal
+          ? 'El mazo mezcla Face y Heel y esta Superstar no puede (solo Kurt Angle, errata del FAQ)'
+          : `Alineación del mazo: ${align}`,
+        danger: alignIllegal,
+      })
+    }
+    if (brand) {
+      chips.push({
+        label: brand,
+        title: bothBrands ? 'El mazo mezcla Raw y SmackDown! (no cumple)' : `Marca del mazo: ${brand}`,
+        danger: bothBrands,
+      })
+    }
   }
 
-  if (profile.cheater > 0) {
-    chips.push({ label: `Cheater ${profile.cheater}`, title: 'Cartas con el trait Cheater' })
-  }
-  if (profile.fan > 0) {
-    chips.push({ label: `Fan Favorite! ${profile.fan}`, title: 'Cartas con el trait Fan Favorite!' })
+  // Traits con regla de construcción, sin conteos.
+  const cheaterFan = profile.cheater > 0 && profile.fan > 0
+  if (cheaterFan) {
+    chips.push({
+      label: 'Cheater + Fan Favorite!',
+      title: 'El mazo mezcla Cheater y Fan Favorite! (no cumple)',
+      danger: true,
+    })
+  } else {
+    if (profile.cheater > 0) chips.push({ label: 'Cheater', title: 'El mazo tiene cartas Cheater' })
+    if (profile.fan > 0) chips.push({ label: 'Fan Favorite!', title: 'El mazo tiene cartas Fan Favorite!' })
   }
   if (profile.bash > 0) {
-    chips.push({ label: `BASH ${profile.bash}`, title: 'Cartas con el trait BASH' })
+    chips.push({
+      label: 'BASH',
+      title: 'El mazo tiene cartas BASH (con ellas no se packean genéricas Face/Heel/Raw/SmackDown!/Chain/Heat/Volley)',
+    })
   }
-  if (profile.unique > 0) {
-    chips.push({ label: `Unique ${profile.unique}`, title: 'Cartas Unique / Universally Unique' })
-  }
-  if (profile.setup > 0) {
-    chips.push({ label: `Set-up ${profile.setup}`, title: 'Cartas con el trait Set-up' })
+
+  if (chips.length === 0) {
+    chips.push({ label: 'Sin reglas de construcción', title: 'El mazo no tiene traits ni marca con regla', muted: true })
   }
 
   return (
-    <div className="deck-profile" title={`Perfil de construcción del mazo · ${profile.total} cartas en el Arsenal inicial`}>
+    <div className="deck-profile" title="Perfil de construcción del mazo: alineación, marca, Cheater, Fan Favorite! y BASH">
       <span className="deck-profile-label">Perfil</span>
       {chips.map((c) => (
         <span
