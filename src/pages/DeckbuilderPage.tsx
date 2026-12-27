@@ -2,7 +2,15 @@ import { useMemo, useRef, useState } from 'react'
 import { useAppStore } from '../store/useAppStore'
 import { ALL_CARDS, getCard, getSuperstar } from '../data/cards'
 import type { CardDef } from '../data/types'
-import { validateBacklashDeck, validateDeck, getCopiesLimit, type ValidationIssue } from '../engine/rules'
+import {
+  validateBacklashDeck,
+  validateDeck,
+  getCopiesLimit,
+  motivoDeBloqueoArsenal,
+  motivoDeBloqueoBacklash,
+  IGNORAR_AVISOS,
+  type ValidationIssue,
+} from '../engine/rules'
 import { Toast } from '../components/Toast'
 import { CardFace, CardDetailModal, CardRemoveModal } from '../components/CardView'
 import {
@@ -20,20 +28,6 @@ import { importDeckBytes, uniqueDeckName } from '../export/deckImport'
 type Back = 'none' | 'Pre-match' | 'Mid-match'
 
 type RemoveTarget = { id: string; zone: 'arsenal' | 'pre' | 'mid' }
-
-/**
- * Códigos que NO se avisan: ya se ven en los contadores del panel
- * (tamaño del mazo, falta de Superstar, límites del Backlash).
- */
-const IGNORAR_AVISOS = new Set(['deck-size', 'no-superstar', 'backlash-size', 'backlash-pre', 'backlash-mid'])
-
-/** ¿Esta issue es nueva respecto de las anteriores y merece aviso? */
-function esAvisoNuevo(i: ValidationIssue, previas: ValidationIssue[]): boolean {
-  if (IGNORAR_AVISOS.has(i.code)) return false
-  // Por código, no por mensaje: algunos mensajes cambian según las cartas
-  // ofensoras (bash) y no queremos volver a avisar por la misma regla.
-  return !previas.some((j) => j.code === i.code)
-}
 
 /** Sort key: superstars first, then yellow Maneuvers, hybrids, Actions, Reversals. */
 function colorRank(c: CardDef): number {
@@ -120,16 +114,6 @@ export function DeckbuilderPage() {
     return out
   }, [validation, backlashValidation])
 
-  /** Diferencia de issues provocada por agregar `id` al Arsenal (para avisar). */
-  const nuevasIssuesDeArsenal = (id: string): ValidationIssue[] => {
-    if (!superstarId) return []
-    const nuevas = validateDeck([...arsenal, id], superstarId, getCard, (sid) => {
-      const s = getSuperstar(sid)
-      return { name: s.name, alignment: s.alignment, gender: s.gender, brand: s.brand, abilityText: s.abilityText }
-    }).issues
-    return nuevas.filter((i) => esAvisoNuevo(i, validation.issues))
-  }
-
   /** Base de la lista (y de los conteos facetados): solo búsqueda, sin filtros. */
   const searchPool = useMemo(() => {
     return ALL_CARDS.filter((c) => {
@@ -162,12 +146,18 @@ export function DeckbuilderPage() {
     return m
   }, [arsenal])
 
-  const canAddToArsenal = (c: CardDef): boolean => {
-    if (c.type === 'Superstar') return false
-    if (arsenal.length >= 60) return false
+  /** Motivo por el que NO se puede agregar esta carta al Arsenal (null = puede). */
+  const motivoDeBloqueo = (c: CardDef): string | null => {
+    if (arsenal.length >= 60) return 'el Arsenal ya tiene las 60 cartas.'
     const limit = getCopiesLimit(c)
-    return (counts.get(c.id) ?? 0) < limit
+    const n = counts.get(c.id) ?? 0
+    if (n >= limit) {
+      return `ya tenés ${n} copias de "${c.name}"; el límite es ${limit === Infinity ? 'sin límite' : limit}.`
+    }
+    return null
   }
+
+  const canAddToArsenal = (c: CardDef): boolean => c.type !== 'Superstar' && motivoDeBloqueo(c) === null
 
   const addToArsenal = (id: string) => {
     const c = getCard(id)
@@ -175,12 +165,29 @@ export function DeckbuilderPage() {
       setSuperstarId(c.superstar?.[0] ?? '')
       return
     }
-    if (!canAddToArsenal(c)) return
-    // Notificación al momento de construir: si esta carta rompe una regla de
-    // construcción que no se violaba antes, avisamos en el toast.
-    const nuevas = nuevasIssuesDeArsenal(id)
+    // Límites duros (60 cartas / copias): se bloquea y se explica.
+    const motivo = motivoDeBloqueo(c)
+    if (motivo) {
+      setNotice(`No se agregó: ${motivo}`)
+      return
+    }
+    // Reglas de construcción: si la carta participa en una violación (nueva
+    // o ya existente), se BLOQUEA el agregado y se avisa (aviso = bloqueo).
+    const motivoReglas = motivoDeBloqueoArsenal(
+      arsenal,
+      id,
+      superstarId,
+      getCard,
+      (sid) => {
+        const s = getSuperstar(sid)
+        return { name: s.name, alignment: s.alignment, gender: s.gender, brand: s.brand, abilityText: s.abilityText }
+      },
+    )
+    if (motivoReglas) {
+      setNotice(`No se agregó: ${motivoReglas}`)
+      return
+    }
     setArsenal((a) => [...a, id])
-    if (nuevas.length > 0) setNotice(nuevas.map((i) => i.message).join(' '))
   }
   const removeFromArsenal = (id: string) => {
     setArsenal((a) => {
@@ -203,23 +210,32 @@ export function DeckbuilderPage() {
     }
     const prev = where === 'Pre-match' ? pre : mid
     const limite = where === 'Pre-match' ? preMax : midMax
-    if (prev.length >= limite) return
+    if (prev.length >= limite) {
+      setNotice(
+        `No se agregó: tu Backlash ya tiene ${limite} cartas ${where === 'Pre-match' ? 'Pre-match' : 'Mid-match'}.`,
+      )
+      return
+    }
 
-    // Misma notificación que en el Arsenal: reglas nuevas que rompe esta carta.
+    // Reglas de construcción: mismo criterio que en el Arsenal — si la carta
+    // participa en una violación, se bloquea y se avisa.
     const nextPre = where === 'Pre-match' ? [...pre, id] : pre
     const nextMid = where === 'Mid-match' ? [...mid, id] : mid
-    const nuevas = validateBacklashDeck(nextPre, nextMid, getCard, {
+    const motivo = motivoDeBloqueoBacklash(nextPre, nextMid, id, getCard, {
       arsenal,
       superstarId: superstarId || undefined,
       getSuperstar: (sid) => {
         const s = getSuperstar(sid)
         return { name: s.name, abilityText: s.abilityText, backlashLimit: s.backlashLimit }
       },
-    }).issues.filter((i) => esAvisoNuevo(i, [...validation.issues, ...backlashValidation.issues]))
+    })
+    if (motivo) {
+      setNotice(`No se agregó: ${motivo}`)
+      return
+    }
 
     if (where === 'Pre-match') setPre((a) => [...a, id])
     else setMid((a) => [...a, id])
-    if (nuevas.length > 0) setNotice(nuevas.map((i) => i.message).join(' '))
   }
 
   const confirmRemove = () => {

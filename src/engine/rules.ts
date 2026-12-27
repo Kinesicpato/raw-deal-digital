@@ -36,6 +36,12 @@ export interface ValidationIssue {
 }
 
 /**
+ * Códigos que NO se bloquean ni se avisan: ya se ven en los contadores del
+ * panel (tamaño del mazo, falta de Superstar, límites del Backlash).
+ */
+export const IGNORAR_AVISOS = new Set(['deck-size', 'no-superstar', 'backlash-size', 'backlash-pre', 'backlash-mid'])
+
+/**
  * Copies limit (rulebook + FAQ omnifaq):
  *   - Unique / Universally Unique → 1 por Arsenal (aunque sean Set-up)
  *   - Set-up → sin límite
@@ -371,6 +377,113 @@ export function validateBacklashDeck(
   }
 
   return { valid: issues.length === 0, issues }
+}
+
+/**
+ * ¿La carta `id` PARTICIPA en la violación `i`? Se usa para BLOQUEAR el
+ * agregado: si la carta forma parte de una regla rota (nueva o ya existente),
+ * no se agrega y se devuelve el motivo. Las cartas que no participan siguen
+ * pudiendo agregarse mientras se arregla la violación (p. ej. una carta
+ * neutral en un mazo que ya mezcla Face/Heel).
+ */
+function participaEnViolacion(
+  i: ValidationIssue,
+  ids: string[],
+  id: string,
+  getCard: (id: string) => CardDef,
+  superstarId?: string,
+): boolean {
+  const c = getCard(id)
+  switch (i.code) {
+    case 'logo': {
+      const logos = c.superstar ?? []
+      return logos.length > 0 && !!superstarId && !logos.includes(superstarId)
+    }
+    case 'female-forbidden':
+      return c.packRestrictions?.female === 'forbidden'
+    case 'max-copies':
+      return ids.filter((x) => x === id).length > getCopiesLimit(c)
+    case 'unique-title': {
+      const key = c.name.trim().toLowerCase()
+      const grupo = ids.filter((x) => getCard(x).name.trim().toLowerCase() === key)
+      const esUnique = grupo.some((x) => {
+        const t = getCard(x).traits ?? []
+        return t.includes('Unique') || t.includes('Universally Unique')
+      })
+      return esUnique && grupo.length > 1
+    }
+    case 'face-heel':
+      return hasOnlyTrait(c, 'Face') || hasOnlyTrait(c, 'Heel')
+    case 'brand':
+      return cardBrand(c) !== null
+    case 'cheater-fan':
+      return (c.traits ?? []).includes('Cheater') || (c.traits ?? []).includes('Fan Favorite!')
+    case 'bash':
+      return (c.traits ?? []).includes('Bash') || isGenericBashBanned(c)
+    case 'backlash-type':
+      return c.backlash !== 'Pre-match' && c.backlash !== 'Mid-match'
+    default:
+      return true
+  }
+}
+
+/**
+ * Motivo por el que NO se puede agregar `id` al Arsenal, o null si se puede.
+ * Corre la validación completa con la carta ya incluida y devuelve el mensaje
+ * de la primera regla en la que la carta PARTICIPA (nueva o preexistente):
+ * notificar ⟺ bloquear.
+ */
+export function motivoDeBloqueoArsenal(
+  arsenal: string[],
+  id: string,
+  superstarId: string,
+  getCard: (id: string) => CardDef,
+  getSuperstar: (id: string) => {
+    name: string
+    alignment: 'Face' | 'Heel' | 'Both'
+    gender: string
+    brand: string | null
+    abilityText?: string
+  },
+): string | null {
+  if (!superstarId) return null // sin Superstar: ya lo avisa `no-superstar`
+  const ids = [...arsenal, id]
+  let issues: ValidationIssue[]
+  try {
+    issues = validateDeck(ids, superstarId, getCard, getSuperstar).issues
+  } catch {
+    return null
+  }
+  for (const i of issues) {
+    if (IGNORAR_AVISOS.has(i.code)) continue
+    if (participaEnViolacion(i, ids, id, getCard, superstarId)) return i.message
+  }
+  return null
+}
+
+/**
+ * Igual que `motivoDeBloqueoArsenal`, pero para el Backlash deck: `pre` y
+ * `mid` deben incluir ya la carta `id` (la lista completa con la candidata).
+ */
+export function motivoDeBloqueoBacklash(
+  pre: string[],
+  mid: string[],
+  id: string,
+  getCard: (id: string) => CardDef,
+  opts: BacklashValidationOptions = {},
+): string | null {
+  const ids = [...pre, ...mid]
+  let issues: ValidationIssue[]
+  try {
+    issues = validateBacklashDeck(pre, mid, getCard, opts).issues
+  } catch {
+    return null
+  }
+  for (const i of issues) {
+    if (IGNORAR_AVISOS.has(i.code)) continue
+    if (participaEnViolacion(i, ids, id, getCard, opts.superstarId)) return i.message
+  }
+  return null
 }
 
 export function removeCard(list: string[], idx: number): string[] {

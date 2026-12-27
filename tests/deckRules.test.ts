@@ -3,6 +3,8 @@ import {
   canPackFaceAndHeel,
   cardBrand,
   getCopiesLimit,
+  motivoDeBloqueoArsenal,
+  motivoDeBloqueoBacklash,
   validateBacklashDeck,
   validateDeck,
 } from '../src/engine/rules'
@@ -302,5 +304,122 @@ describe('regla BASH (FAQ: con BASH no se packean genéricas Face/Heel/Raw/Smack
       getSuperstar: () => ({ name: 'Mankind' }),
     })
     expect(res.issues.some((i) => i.code === 'bash')).toBe(false)
+  })
+})
+
+describe('bloqueo: si la notificación sale, la carta NO se agrega', () => {
+  const neutras = (n: number, prefix: string) =>
+    Array.from({ length: n }, (_, i) => put(card({ id: `${prefix}-${i}`, name: `${prefix} ${i}` })))
+
+  it('Face→Heel: la Heel se bloquea con Mankind, con Kurt Angle pasa', () => {
+    const face = put(card({ id: 'blk-face', traits: ['Face'] }))
+    const heel = put(card({ id: 'blk-heel', traits: ['Heel'] }))
+    const base = [face, ...neutras(59, 'blk-n')]
+
+    expect(validateDeck(base, 'mankind', getCard, getSuperstar).issues).toEqual([])
+    expect(motivoDeBloqueoArsenal(base, heel, 'mankind', getCard, getSuperstar)).toMatch(/mezclar cartas Face y Heel/)
+    expect(motivoDeBloqueoArsenal(base, heel, 'kurt-angle', getCard, getSuperstar)).toBeNull()
+  })
+
+  it('mazo ya violado: otra Heel se bloquea, una carta neutral pasa', () => {
+    const face = put(card({ id: 'blk-face-2', traits: ['Face'] }))
+    const heel = put(card({ id: 'blk-heel-2', traits: ['Heel'] }))
+    const otraHeel = put(card({ id: 'blk-heel-3', traits: ['Heel'] }))
+    const neutral = put(card({ id: 'blk-neutral', traits: ['Special'] }))
+    const base = [face, heel, ...neutras(58, 'blk-roto')]
+
+    expect(validateDeck(base, 'mankind', getCard, getSuperstar).issues.map((i) => i.code)).toEqual(['face-heel'])
+    // Otra Heel: participa en la violación → bloqueada.
+    expect(motivoDeBloqueoArsenal(base, otraHeel, 'mankind', getCard, getSuperstar)).toMatch(/Face y Heel/)
+    // La regla sigue rota, pero esta carta no participa → se puede agregar
+    // mientras se arregla el mazo.
+    expect(motivoDeBloqueoArsenal(base, neutral, 'mankind', getCard, getSuperstar)).toBeNull()
+  })
+
+  it('BASH: genérica Chain bloqueada, carta neutral pasa', () => {
+    const bash = put(card({ id: 'blk-bash', traits: ['Multi', 'Bash'] }))
+    const chainGen = put(card({ id: 'blk-chain-gen', traits: ['Chain'] }))
+    const heatGen = put(card({ id: 'blk-heat-gen', traits: ['Heat'] }))
+    const neutral = put(card({ id: 'blk-neutral-b', traits: ['Special'] }))
+    const base = [bash, ...neutras(59, 'blk-b')]
+
+    expect(validateDeck(base, 'mankind', getCard, getSuperstar).issues).toEqual([])
+    expect(motivoDeBloqueoArsenal(base, chainGen, 'mankind', getCard, getSuperstar)).toMatch(/BASH/)
+    expect(motivoDeBloqueoArsenal(base, neutral, 'mankind', getCard, getSuperstar)).toBeNull()
+
+    // Ya violado (BASH + Chain): otra genérica se bloquea, la neutral pasa.
+    const roto = [bash, chainGen, ...neutras(58, 'blk-br')]
+    expect(validateDeck(roto, 'mankind', getCard, getSuperstar).issues.map((i) => i.code)).toEqual(['bash'])
+    expect(motivoDeBloqueoArsenal(roto, heatGen, 'mankind', getCard, getSuperstar)).toMatch(/BASH/)
+    expect(motivoDeBloqueoArsenal(roto, neutral, 'mankind', getCard, getSuperstar)).toBeNull()
+  })
+
+  it('logo de otro Superstar: bloqueado; el propio pasa', () => {
+    const ajena = put(card({ id: 'blk-logo-ajena', superstar: ['edge'] }))
+    const base = neutras(60, 'blk-logo-n')
+    expect(motivoDeBloqueoArsenal(base, ajena, 'mankind', getCard, getSuperstar)).toMatch(/logo de un Superstar/)
+    expect(motivoDeBloqueoArsenal(base, ajena, 'edge', getCard, getSuperstar)).toBeNull()
+  })
+
+  it('sin Superstar elegido: no se bloquea por reglas (ya avisa no-superstar)', () => {
+    const heel = put(card({ id: 'blk-heel-ns', traits: ['Heel'] }))
+    expect(motivoDeBloqueoArsenal([], heel, '', getCard, getSuperstar)).toBeNull()
+  })
+
+  it('límite de copias: la 4ª copia se bloquea, otra carta pasa', () => {
+    const copia = put(card({ id: 'blk-copia', name: 'Copia Test' }))
+    const otra = put(card({ id: 'blk-otra', name: 'Otra Test' }))
+    const base = [copia, copia, copia, ...neutras(57, 'blk-c')]
+
+    expect(motivoDeBloqueoArsenal(base, copia, 'mankind', getCard, getSuperstar)).toMatch(/límite es 3/)
+    expect(motivoDeBloqueoArsenal(base, otra, 'mankind', getCard, getSuperstar)).toBeNull()
+  })
+
+  it('Cheater + Fan Favorite!: la segunda se bloquea', () => {
+    const cheater = put(card({ id: 'blk-cheater', traits: ['Cheater'] }))
+    const fan = put(card({ id: 'blk-fan', traits: ['Fan Favorite!'] }))
+    const neutral = put(card({ id: 'blk-neutral-cf', traits: ['Special'] }))
+    const base = [cheater, ...neutras(59, 'blk-ch')]
+
+    expect(motivoDeBloqueoArsenal(base, fan, 'mankind', getCard, getSuperstar)).toMatch(/Cheater y Fan/)
+    expect(motivoDeBloqueoArsenal(base, neutral, 'mankind', getCard, getSuperstar)).toBeNull()
+  })
+
+  it('Raw + SmackDown!: la segunda se bloquea', () => {
+    const raw = put(card({ id: 'blk-raw', traits: ['Raw'] }))
+    const sd = put(card({ id: 'blk-sd', traits: ['SmackDown'] }))
+    const base = [raw, ...neutras(59, 'blk-m')]
+
+    expect(motivoDeBloqueoArsenal(base, sd, 'mankind', getCard, getSuperstar)).toMatch(/Raw y SmackDown/)
+  })
+
+  it('Backlash: Heel sobre un Arsenal Face con Mankind se bloquea; neutral pasa', () => {
+    const faceArsenal = Array.from({ length: 60 }, (_, i) => put(card({ id: `blk-fa-${i}`, traits: ['Face'] })))
+    const heelBack = put(card({ id: 'blk-heel-bk', backlash: 'Mid-match', traits: ['Heel'] }))
+    const neutraBack = put(card({ id: 'blk-neu-bk', backlash: 'Mid-match', traits: ['Special'] }))
+    const opts = {
+      arsenal: faceArsenal,
+      superstarId: 'mankind',
+      getSuperstar: () => ({ name: 'Mankind' }),
+    }
+
+    expect(motivoDeBloqueoBacklash([], [heelBack], heelBack, getCard, opts)).toMatch(/Face y Heel/)
+    expect(motivoDeBloqueoBacklash([], [neutraBack], neutraBack, getCard, opts)).toBeNull()
+  })
+
+  it('Backlash BASH: con el Arsenal ya violado, genérica bloqueada y neutral pasa', () => {
+    const bash = put(card({ id: 'blk-bk-bash', traits: ['Multi', 'Bash'] }))
+    const chainArsenal = put(card({ id: 'blk-bk-chain-a', traits: ['Chain'] }))
+    const arsenal = [bash, chainArsenal, ...neutras(58, 'blk-bk-n')]
+    const heatBack = put(card({ id: 'blk-bk-heat', backlash: 'Mid-match', traits: ['Heat'] }))
+    const neutraBack = put(card({ id: 'blk-bk-neu', backlash: 'Mid-match', traits: ['Special'] }))
+    const opts = {
+      arsenal,
+      superstarId: 'mankind',
+      getSuperstar: () => ({ name: 'Mankind' }),
+    }
+
+    expect(motivoDeBloqueoBacklash([], [heatBack], heatBack, getCard, opts)).toMatch(/BASH/)
+    expect(motivoDeBloqueoBacklash([], [neutraBack], neutraBack, getCard, opts)).toBeNull()
   })
 })
