@@ -4693,7 +4693,6 @@ export const CHYNA_CARDS: CardDef[] = [
     id: 'hes-playing-possum',
     name: 'He\'s Playing Possum?',
     type: 'Action',
-    superstar: ['chyna'],
     fortitude: 1,
     damage: 0,
     text: 'Your opponent overturns 1 card. When this card is in your Ring area, whenever he successfully plays a maneuver, he overturns 1 card.',
