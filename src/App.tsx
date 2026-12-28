@@ -5,6 +5,7 @@ import { DeckbuilderPage } from './pages/DeckbuilderPage'
 import { GamePage } from './pages/GamePage'
 import { LobbyPage } from './pages/LobbyPage'
 import { StatsPage } from './pages/StatsPage'
+import { PLEPage } from './pages/PLEPage'
 
 export default function App() {
   const view = useAppStore((s) => s.view)
@@ -20,6 +21,8 @@ export default function App() {
       return <LobbyPage />
     case 'stats':
       return <StatsPage />
+    case 'ple':
+      return <PLEPage />
     default:
       return <MenuPage />
   }

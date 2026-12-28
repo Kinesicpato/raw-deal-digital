@@ -67,7 +67,7 @@ export interface DeckDraft {
   backlashMid: string[]
 }
 
-export type View = 'menu' | 'setup' | 'deck' | 'game' | 'lobby' | 'stats'
+export type View = 'menu' | 'setup' | 'deck' | 'game' | 'lobby' | 'stats' | 'ple'
 
 interface OnlineInfo {
   role: 'host' | 'client' | null
