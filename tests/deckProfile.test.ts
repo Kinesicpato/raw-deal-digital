@@ -116,6 +116,27 @@ describe('newGame calcula el perfil del mazo inicial', () => {
     expect(b!.heel).toBe(0)
   })
 
+  it('incluye las cartas del Backlash deck en el perfil (Arsenal + Backlash)', () => {
+    // Banned from Ringside es SmackDown! y Pre-match: sin el Backlash, el
+    // perfil diría "Sin marca".
+    const g = newGame({
+      players: [
+        {
+          name: 'Ana',
+          superstarId: 'kurt-angle',
+          arsenal: ['gen-spit-at-opponent'],
+          backlashPre: ['banned-from-ringside'],
+          backlashMid: [],
+        },
+      ],
+    })
+    const p = g.players[0]!.deckProfile!
+    expect(p.total).toBe(2) // Arsenal + Backlash
+    expect(p.smackdown).toBe(1) // viene del Backlash
+    expect(p.face).toBe(0)
+    expect(p.heel).toBe(0)
+  })
+
   it('el perfil no cambia a medida que se juega (es el mazo con el que se armó)', () => {
     const g = newGame({
       players: [

@@ -24,9 +24,9 @@ export interface PlayerState {
   /** Opening hand size this player was dealt (defaults to their superstar's). */
   handSize?: number
   /**
-   * Perfil de construcción del Arsenal con el que se armó el mazo (marca,
-   * alineación, Cheater/Fan/BASH, Unique, Set-up). Se calcula al crear la
-   * partida y lo ven todos los jugadores en la pantalla de juego.
+   * Perfil de construcción del mazo con el que se armó (Arsenal + Backlash:
+   * marca, alineación, Cheater/Fan/BASH). Se calcula al crear la partida y
+   * lo ven todos los jugadores en la pantalla de juego.
    */
   deckProfile?: DeckProfile
   /**

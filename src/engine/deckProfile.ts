@@ -1,9 +1,9 @@
 /**
  * Perfil de construcción del mazo de un jugador.
  *
- * Se calcula UNA VEZ con el Arsenal completo con el que se armó el mazo (en
- * `newGame`) y viaja en el estado del juego, para que todos los jugadores
- * vean en la pantalla de partida las características con reglas de
+ * Se calcula UNA VEZ con el mazo completo con el que se armó (Arsenal +
+ * Backlash, en `newGame`) y viaja en el estado del juego, para que todos los
+ * jugadores vean en la pantalla de partida las características con reglas de
  * construcción: alineación (Face / Heel), marca (Raw / SmackDown!), Cheater,
  * Fan Favorite! y BASH.
  */
