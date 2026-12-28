@@ -5791,6 +5791,18 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Mid-match Strike. Can only be played when your Fortitude Rating is less than your opponent's Fortitude Rating. Can only be played with a printed F:0 Grapple maneuver of printed 3D or less from your hand. He cannot play the card titled Over Sell Maneuver immediately after you play these cards. Unless both maneuvers are reversed when played, both are considered successfully played and both go into your Ring area. Unless both cards are reversed, your turn continues.",
     set: "Survivor Series 3",
   }),
+  card({
+    id: "fan-appreciation-day",
+    name: "Fan Appreciation Day!",
+    type: "Action",
+    subtypes: [],
+    traits: ["Face", "Survivor Series"],
+    backlash: "Mid-match",
+    fortitude: 0,
+    damage: 0,
+    text: "Mid-match Action: Face. Shuffle up to 2 cards from your Ringside pile into your Arsenal. Your next card played this turn is -#F, where # is equal to your Superstar Value.",
+    set: "Survivor Series 2",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
