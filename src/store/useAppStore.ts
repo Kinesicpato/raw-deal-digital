@@ -27,6 +27,7 @@ import {
 } from '../engine/game'
 import type { GameState } from '../engine/types'
 import type { ManualZone } from '../engine/game'
+import { deckProfileFromPlayer } from '../engine/deckProfile'
 import { buildDefaultDeck } from '../data/defaultDeck'
 import {
   broadcastState,
@@ -870,7 +871,23 @@ export const useAppStore = create<AppState>()(
         view: s.view === 'game' ? 'menu' : s.view === 'lobby' ? 'menu' : s.view === 'stats' ? 'menu' : s.view,
         game: s.game,
       }),
-      version: 1,
+      version: 2,
+      migrate: (persisted) => {
+        // v1 → v2: el perfil de construcción no existía o solo se calculaba
+        // con el Arsenal (sin el Backlash). Se recalcula con todas las zonas
+        // de cada jugador de la partida guardada.
+        const p = persisted as { game?: GameState | null } | null | undefined
+        if (p?.game) {
+          for (const pl of p.game.players) {
+            try {
+              pl.deckProfile = deckProfileFromPlayer(pl, getCard)
+            } catch {
+              /* cartas desconocidas: se queda sin perfil recalculado */
+            }
+          }
+        }
+        return persisted
+      },
     },
   ),
 )

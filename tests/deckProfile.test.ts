@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { computeDeckProfile, emptyDeckProfile } from '../src/engine/deckProfile'
+import { computeDeckProfile, deckProfileFromPlayer, emptyDeckProfile } from '../src/engine/deckProfile'
 import { newGame } from '../src/engine/game'
 import type { CardDef } from '../src/data/types'
 
@@ -77,6 +77,52 @@ describe('computeDeckProfile', () => {
 
   it('mazo vacío → perfil en ceros', () => {
     expect(computeDeckProfile([], getCard)).toEqual(emptyDeckProfile())
+  })
+})
+
+describe('deckProfileFromPlayer (recalcula con todas las zonas)', () => {
+  it('suma Arsenal, Backlash, mano, ring, ringside y mid-match', () => {
+    const raw = put(card({ id: 'dpz-raw', traits: ['Raw'] }))
+    const heel = put(card({ id: 'dpz-heel', traits: ['Heel'] }))
+    const fan = put(card({ id: 'dpz-fan', traits: ['Fan Favorite!'] }))
+
+    const p = deckProfileFromPlayer(
+      {
+        arsenal: [raw],
+        backlashPre: [heel],
+        backlashMid: [fan],
+        hand: [raw],
+        ringside: [heel],
+        ring: [],
+        outOfGame: [],
+        midmatchPlayed: [fan],
+      },
+      getCard,
+    )
+    expect(p.total).toBe(6)
+    expect(p.raw).toBe(2) // arsenal + mano
+    expect(p.heel).toBe(2) // backlash pre + ringside
+    expect(p.fan).toBe(2) // backlash mid + midmatchPlayed
+    expect(p.face).toBe(0)
+  })
+
+  it('cartas desconocidas no rompen el recálculo', () => {
+    const ok = put(card({ id: 'dpz-ok', traits: ['Cheater'] }))
+    const p = deckProfileFromPlayer(
+      {
+        arsenal: [ok, 'id-viejo-que-no-existe'],
+        backlashPre: [],
+        backlashMid: [],
+        hand: [],
+        ringside: [],
+        ring: [],
+        outOfGame: [],
+        midmatchPlayed: [],
+      },
+      getCard,
+    )
+    expect(p.total).toBe(2)
+    expect(p.cheater).toBe(1)
   })
 })
 

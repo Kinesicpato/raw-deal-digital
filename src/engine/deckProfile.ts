@@ -53,3 +53,38 @@ export function computeDeckProfile(ids: string[], getCard: (id: string) => CardD
   }
   return p
 }
+
+/** Zonas de un jugador que contienen sus cartas. */
+interface PlayerZones {
+  arsenal: string[]
+  ringside: string[]
+  ring: string[]
+  hand: string[]
+  outOfGame: string[]
+  midmatchPlayed: string[]
+  backlashPre: string[]
+  backlashMid: string[]
+}
+
+/**
+ * Recalcula el perfil con TODAS las zonas del jugador. Se usa para partidas
+ * creadas con un código anterior (el perfil no existía o solo contemplaba el
+ * Arsenal) y cuando el estado llega de un host que no tiene el campo: así el
+ * panel siempre identifica el mazo completo y su Backlash, sin importar la
+ * Superstar.
+ */
+export function deckProfileFromPlayer(p: PlayerZones, getCard: (id: string) => CardDef): DeckProfile {
+  return computeDeckProfile(
+    [
+      ...p.arsenal,
+      ...p.backlashPre,
+      ...p.backlashMid,
+      ...p.hand,
+      ...p.ringside,
+      ...p.ring,
+      ...p.outOfGame,
+      ...p.midmatchPlayed,
+    ],
+    getCard,
+  )
+}

@@ -1,8 +1,10 @@
 import { checkPlay } from '../engine/legality'
 import { RulesNotice } from '../components/RulesNotice'
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useMemo } from 'react'
 import { useAppStore, getCardSafe } from '../store/useAppStore'
 import type { GameState, PlayerState } from '../engine/types'
+import { getCard } from '../data/cards'
+import { deckProfileFromPlayer } from '../engine/deckProfile'
 import { CardFace, CardDetailModal, cardTypeLabel } from '../components/CardView'
 import { DeckProfileChips } from '../components/DeckProfile'
 import { CardZoomPreview } from '../components/CardZoom'
@@ -334,6 +336,10 @@ function PlayerPanel({
   const ringDrop = useDropZone(idx, 'ring')
   const ringsideDrop = useDropZone(idx, 'ringside')
   const backlashMidDrop = useDropZone(idx, 'backlashMid')
+  // Perfil de construcción del mazo (Arsenal + Backlash). Si el estado no lo
+  // trae (partida guardada con un código anterior, o de un host
+  // desactualizado), se recalcula con todas las zonas actuales del jugador.
+  const deckProfile = useMemo(() => p.deckProfile ?? deckProfileFromPlayer(p, getCard), [p])
   return (
     <div className={`panel ${isActive ? 'active' : ''} ${hit ? 'panel-hit' : ''} ${p.eliminated ? 'eliminated' : ''} ${compact ? 'compact' : ''}`} data-player={idx}>
       <div className="panel-head">
@@ -352,7 +358,7 @@ function PlayerPanel({
         {isTarget && <span className="stat-chip" style={{ background: 'var(--red-bright)' }}>Objetivo</span>}
       </div>
       {/* Perfil de construcción del mazo: lo ven todos los jugadores. */}
-      <DeckProfileChips profile={p.deckProfile} superstarId={p.superstarId} />
+      <DeckProfileChips profile={deckProfile} superstarId={p.superstarId} />
       <div className="row player-counts" style={{ gap: 8, margin: '8px 0' }}>
         {hit && <span className="stat-chip damage-chip mono" style={{ background: 'var(--red-bright)', color: '#fff' }}>−{game.resolution?.damageDealt}</span>}
         <span className="stat-chip badge-fort mono" title="Fortitude Rating = suma de la casilla D (Daño) de tus cartas en Ring Area y Mid-match/Pre-match jugadas">
