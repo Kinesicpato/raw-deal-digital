@@ -5393,7 +5393,7 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     name: "Just Bring It!",
     type: "Reversal",
     subtypes: [],
-    traits: ["Face"],
+    traits: ["Face", "Survivor Series"],
     fortitude: 0,
     damage: 0,
     reverses: { cardKinds: ["Action"] },
