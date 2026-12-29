@@ -31,7 +31,7 @@ export const MITB_EVENT: PLEEvent = {
   name: 'Money in the Bank',
   date: 'Torneo Money in the Bank · Belicosos',
   logo: '/ple/mitb-logo.jpg',
-  bracket: '/ple/mitb-bracket-v1.png',
+  bracket: '/ple/mitb-bracket-v2.png',
   participants: [
     // Lado izquierdo (de arriba hacia abajo)
     { superstarId: 'edge', side: 'left', slot: 1, bye: true },
@@ -43,8 +43,8 @@ export const MITB_EVENT: PLEEvent = {
     // Lado derecho (de arriba hacia abajo)
     { superstarId: 'cactus-jack', side: 'right', slot: 1, bye: true },
     { superstarId: 'kane', side: 'right', slot: 2, bye: false },
-    { superstarId: 'booker-t', side: 'right', slot: 3, bye: false },
-    { superstarId: 'jericho', side: 'right', slot: 4, bye: false },
+    { superstarId: 'jericho', side: 'right', slot: 3, bye: false },
+    { superstarId: 'booker-t', side: 'right', slot: 4, bye: false },
     { superstarId: 'the-rock', side: 'right', slot: 5, bye: false },
     { superstarId: 'chyna', side: 'right', slot: 6, bye: true },
   ],

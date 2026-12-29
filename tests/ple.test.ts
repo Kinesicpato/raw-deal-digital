@@ -39,8 +39,8 @@ describe('derivePLE — estado inicial', () => {
   it('resuelve la Ronda 1 con los luchadores de la columna inicial', () => {
     expect(match(view, 'left-r1-a')).toMatchObject({ a: 'triple-h', b: 'kurt-angle', ready: true })
     expect(match(view, 'left-r1-b')).toMatchObject({ a: 'rvd', b: 'mankind', ready: true })
-    expect(match(view, 'right-r1-a')).toMatchObject({ a: 'kane', b: 'booker-t', ready: true })
-    expect(match(view, 'right-r1-b')).toMatchObject({ a: 'jericho', b: 'the-rock', ready: true })
+    expect(match(view, 'right-r1-a')).toMatchObject({ a: 'kane', b: 'jericho', ready: true })
+    expect(match(view, 'right-r1-b')).toMatchObject({ a: 'booker-t', b: 'the-rock', ready: true })
   })
 
   it('deja la Ronda 2 con un pase libre y el rival por definir', () => {
