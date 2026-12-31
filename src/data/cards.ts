@@ -5803,6 +5803,18 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Mid-match Action: Face. Shuffle up to 2 cards from your Ringside pile into your Arsenal. Your next card played this turn is -#F, where # is equal to your Superstar Value.",
     set: "Survivor Series 2",
   }),
+  card({
+    id: "for-the-love-of-the-game",
+    name: "For the Love of The Game",
+    type: "Action",
+    subtypes: [],
+    traits: ["Event"],
+    backlash: "Mid-match",
+    fortitude: 0,
+    damage: 2,
+    text: "Pre-match Event / Mid-match Action. This card counts as either a Pre-match Event or a Mid-match Action in your Backlash deck for the purposes of deck construction. As a Pre-match Event, can only be played when your opponent has at least 2 cards in his Ring area that are Title Belts or have \"Title Belt\" in the text. As a Mid-match Action, can only be played when your Fortitude Rating is less than your opponent's Fortitude Rating and cannot be reversed by hybrid Reversal cards. If your next card played this turn is a printed F: 0 maneuver, he cannot play Reversal cards to it. If your opponent causes you to discard this card, draw 2 cards.",
+    set: "v20",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
