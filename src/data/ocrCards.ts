@@ -33,7 +33,6 @@ export const OCR_CARDS: CardDef[] = [
     name: 'Arm Breaker',
     type: 'Maneuver',
     traits: ["Throwback", "Survivor Series"],
-    packRestrictions: { female: "forbidden" },
     subtypes: ['Submission'],
     fortitude: 3,
     damage: 3,
