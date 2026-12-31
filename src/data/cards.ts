@@ -5815,6 +5815,18 @@ export const BACKLASH_WORD_CARDS: CardDef[] = [
     text: "Pre-match Event / Mid-match Action. This card counts as either a Pre-match Event or a Mid-match Action in your Backlash deck for the purposes of deck construction. As a Pre-match Event, can only be played when your opponent has at least 2 cards in his Ring area that are Title Belts or have \"Title Belt\" in the text. As a Mid-match Action, can only be played when your Fortitude Rating is less than your opponent's Fortitude Rating and cannot be reversed by hybrid Reversal cards. If your next card played this turn is a printed F: 0 maneuver, he cannot play Reversal cards to it. If your opponent causes you to discard this card, draw 2 cards.",
     set: "v20",
   }),
+  card({
+    id: "ready-to-fight",
+    name: "Ready to Fight",
+    type: "Action",
+    subtypes: [],
+    traits: ["Chain", "Ace"],
+    backlash: "Mid-match",
+    fortitude: 8,
+    damage: 0,
+    text: "Mid-match Action: Chain. This card is -8F when your Fortitude Rating is less than your opponent's Fortitude Rating. Shuffle up to 5 cards from your Ringside pile into your Arsenal. When this card is in your Ring area, during your turn you may put this card into your Ringside pile and then put 1 Maneuver card from your Ringside pile into your hand.",
+    set: "v18",
+  }),
 ]
 
 export const ALL_CARDS: CardDef[] = [...SUPERSTAR_CARDS, ...GENERIC_CARDS, ...KURT_CARDS, ...KURT_BACKLASH_CARDS, ...CACTUS_CARDS, ...JERICHO_CARDS, ...BOOKER_T_CARDS, ...HHH_CARDS, ...RVD_CARDS, ...CLASSIC_CARDS, ...REVERSAL_EXTRAS_CARDS, ...PEPE_V14_CARDS, ...SET24_08_CARDS, ...MIDMATCH_BACKLASH_CARDS, ...EXTRAS_CARDS, ...OCR_CARDS, ...MIDMATCH_VIRTUAL_CARDS, ...SET909_CARDS, ...MIDMATCH_VIRTUAL_NEW_CARDS, ...SET1109_CARDS, ...SHELTON_BENJAMIN_CARDS, ...SET1509_CARDS, ...VITOCO_CARDS, ...CHYNA_CARDS, ...BACKLASH_WORD_CARDS].map((c) => applyVerifiedStats(c))
