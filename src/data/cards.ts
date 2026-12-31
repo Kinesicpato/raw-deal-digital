@@ -3604,6 +3604,7 @@ export const MIDMATCH_VIRTUAL_NEW_CARDS: CardDef[] = [
     id: 'the-king-interferes',
     name: 'The King Interferes!',
     type: 'Reversal',
+    brand: "Raw",
     traits: ['Special', 'Run-in', 'Active'],
     fortitude: 10,
     damage: 3,
