@@ -8,6 +8,10 @@ import { CardFace } from '../components/CardView'
 import { Toast } from '../components/Toast'
 import { JoinRequestsPanel } from '../components/JoinRequestsPanel'
 import { PrematchPrompt } from '../components/PrematchPrompt'
+import { PLE_EVENTS } from '../data/ple/events'
+import { derivePLE } from '../data/ple/derive'
+import { mergePLEResults } from '../data/ple/record'
+import { getPLEResults } from '../online/ple'
 import type { GameMode } from '../online/types'
 
 function starName(id: string): string {
@@ -28,6 +32,18 @@ export function LobbyPage() {
   const [code, setCode] = useState('')
   const [gameMode, setGameMode] = useState<GameMode>('rumble')
   const [ownersLoaded, setOwnersLoaded] = useState(false)
+  // Evento PLE que alimenta esta sala ('' = amistosa, no registra nada).
+  // Viene preseleccionado si se llegó desde "Crear sala de este PLE".
+  const [pleChoice, setPleChoice] = useState(() => useAppStore.getState().pleDraft ?? '')
+  useEffect(() => {
+    // Se consume una sola vez: la próxima apertura del lobby arranca limpio.
+    if (useAppStore.getState().pleDraft) useAppStore.getState().setPLEDraft(null)
+  }, [])
+  // Resultados remotos del evento (null = aún sin cargar).
+  const [pleResults, setPleResults] = useState<Record<string, string> | null>(null)
+  // Selector de lucha de la llave antes de arrancar cada partida.
+  const [plePick, setPlePick] = useState(false)
+  const [pickId, setPickId] = useState<string | null>(null)
   // The room creator is asked whether to play the Pre-match phase before the
   // match starts (only shown when they press "Comenzar partida").
   const [askPrematch, setAskPrematch] = useState(false)
@@ -40,6 +56,22 @@ export function LobbyPage() {
       })
       .catch(() => setOwnersLoaded(true))
   }, [setBeltOwners])
+
+  // La sala con PLE necesita los resultados remotos para mostrar solo las
+  // luchas de la llave que están listas para jugarse.
+  useEffect(() => {
+    if (!online.pleId) {
+      setPleResults(null)
+      return
+    }
+    let alive = true
+    getPLEResults(online.pleId).then((r) => {
+      if (alive) setPleResults(r)
+    })
+    return () => {
+      alive = false
+    }
+  }, [online.pleId])
 
   if (!online.role) {
     return (
@@ -82,6 +114,18 @@ export function LobbyPage() {
               </div>
             </>
           )}
+          <label style={{ marginTop: 10 }}>Evento PLE (opcional)</label>
+          <select value={pleChoice} onChange={(e) => setPleChoice(e.target.value)}>
+            <option value="">Ninguno — partida amistosa</option>
+            {PLE_EVENTS.map((ev) => (
+              <option key={ev.id} value={ev.id}>{ev.name}</option>
+            ))}
+          </select>
+          <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
+            {pleChoice
+              ? 'Las luchas de esta sala se registran en la llave del evento: elegís qué lucha se juega antes de cada partida.'
+              : 'La partida solo suma estadísticas: no toca ninguna llave.'}
+          </div>
           <div className="row" style={{ marginTop: 14, gap: 8, justifyContent: 'flex-end' }}>
             <button className="ghost" onClick={() => store.setView('menu')}>Volver</button>
             <button
@@ -89,7 +133,7 @@ export function LobbyPage() {
               disabled={!name.trim()}
               onClick={() => {
                 store.setGameMode(gameMode)
-                store.createRoom(name.trim(), seats)
+                store.createRoom(name.trim(), seats, pleChoice || null)
               }}
             >
               Crear sala
@@ -147,6 +191,14 @@ export function LobbyPage() {
     : null
   const iAmChampion = championSeat !== null && championSeat.idx === online.myIdx
   const defensePending = belt !== null && beltOwner !== null && championSeat !== null && online.beltDefending === null
+  const pleEvent = online.pleId ? PLE_EVENTS.find((e) => e.id === online.pleId) ?? null : null
+  // Luchas de la llave con los dos luchadores definidos y sin jugar aún.
+  const readyMatches =
+    pleEvent && pleResults !== null
+      ? derivePLE({ ...pleEvent, results: mergePLEResults(pleEvent.results, pleResults) }).matches.filter(
+          (m) => m.ready,
+        )
+      : []
   const canStart =
     online.role === 'host' &&
     connectedPlayers.length >= 2 &&
@@ -383,6 +435,38 @@ export function LobbyPage() {
           </div>
         )}
 
+        {(online.role === 'host' || pleEvent) && (
+          <div
+            style={{
+              marginTop: 16,
+              padding: 10,
+              borderRadius: 6,
+              border: pleEvent ? '1px solid var(--gold, #ffd700)' : '1px solid var(--line, #333)',
+              background: pleEvent ? 'rgba(255,215,0,0.06)' : 'transparent',
+            }}
+          >
+            <div style={{ fontWeight: 600, fontSize: 13 }}>
+              {pleEvent ? `🏟️ Esta sala cuenta para: ${pleEvent.name}` : '🏟️ Sala sin evento PLE'}
+            </div>
+            <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
+              {pleEvent
+                ? 'Antes de cada partida elegís la lucha de la llave y, al terminar, el resultado se registra solo en ese evento.'
+                : 'Elegí un evento para que las luchas de esta sala se registren en su llave.'}
+            </div>
+            {online.role === 'host' && (
+              <div className="row" style={{ gap: 8, marginTop: 8, alignItems: 'center' }}>
+                <span className="muted" style={{ fontSize: 12 }}>Evento:</span>
+                <select value={online.pleId ?? ''} onChange={(e) => store.setPLE(e.target.value || null)}>
+                  <option value="">Ninguno — amistosa</option>
+                  {PLE_EVENTS.map((ev) => (
+                    <option key={ev.id} value={ev.id}>{ev.name}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+        )}
+
         {online.role === 'host' && (
           <div style={{ marginTop: 16 }}>
             <div className="big-label">Título (opcional)</div>
@@ -483,7 +567,18 @@ export function LobbyPage() {
               className="primary"
               style={{ fontSize: 16, padding: '10px 22px' }}
               disabled={!canStart}
-              onClick={() => setAskPrematch(true)}
+              onClick={() => {
+                if (online.pleId) {
+                  const pre =
+                    online.pleMatchId && readyMatches.some((m) => m.id === online.pleMatchId)
+                      ? online.pleMatchId
+                      : null
+                  setPickId(pre)
+                  setPlePick(true)
+                } else {
+                  setAskPrematch(true)
+                }
+              }}
             >
               Comenzar partida
             </button>
@@ -509,6 +604,72 @@ export function LobbyPage() {
               store.startOnlineGame(skipPrematch)
             }}
           />
+        )}
+
+        {plePick && online.role === 'host' && (
+          <div className="card" style={{ marginTop: 14 }}>
+            <h3>¿Qué lucha del PLE se juega?</h3>
+            <div className="muted" style={{ fontSize: 12, marginBottom: 8 }}>
+              {pleEvent?.name ?? 'El evento'}: elegí la lucha de la llave. Solo aparecen las que están
+              listas (los dos luchadores definidos y sin jugar).
+            </div>
+            {pleResults === null ? (
+              <div className="muted">Cargando la llave…</div>
+            ) : readyMatches.length === 0 ? (
+              <div className="muted">
+                No hay luchas listas en la llave: todas están sin definir o ya jugadas.
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gap: 6 }}>
+                {readyMatches.map((m) => {
+                  const selected = pickId === m.id
+                  return (
+                    <div
+                      key={m.id}
+                      onClick={() => setPickId(m.id)}
+                      style={{
+                        cursor: 'pointer',
+                        padding: '8px 10px',
+                        borderRadius: 6,
+                        border: selected ? '2px solid var(--gold, #d8a92f)' : '1px solid var(--line, #333)',
+                        background: selected ? 'rgba(216,169,47,0.08)' : 'transparent',
+                      }}
+                    >
+                      <div style={{ fontWeight: 600, fontSize: 13 }}>{m.label}</div>
+                      <div className="muted" style={{ fontSize: 12 }}>
+                        {m.a ? starName(m.a) : '—'} vs {m.b ? starName(m.b) : '—'}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+            <div className="row" style={{ gap: 8, marginTop: 12, justifyContent: 'flex-end' }}>
+              <button className="ghost" onClick={() => setPlePick(false)}>Cancelar</button>
+              <button
+                className="ghost"
+                onClick={() => {
+                  store.setPLEMatch(null)
+                  setPlePick(false)
+                  setAskPrematch(true)
+                }}
+              >
+                Jugar sin registrar
+              </button>
+              <button
+                className="primary"
+                disabled={!pickId}
+                onClick={() => {
+                  if (!pickId) return
+                  store.setPLEMatch(pickId)
+                  setPlePick(false)
+                  setAskPrematch(true)
+                }}
+              >
+                Registrar esta lucha
+              </button>
+            </div>
+          </div>
         )}
       </div>
 

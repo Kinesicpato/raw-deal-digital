@@ -54,6 +54,8 @@ export interface ClientHooks {
   onClosed: () => void
   /** Host announced (or re-announced) the belt in play for the room. */
   onBelt?: (beltId: string | null, defending: boolean | null) => void
+  /** Host announced (or re-announced) the PLE event this room feeds. */
+  onPLE?: (pleId: string | null) => void
   /** The host queued our join request: wait for approval before entering. */
   onJoinPending?: () => void
   /** The host rejected our join request. */
@@ -70,6 +72,8 @@ let hostHooksRef: HostHooks | null = null
 let hostSharedDecks: SharedDeck[] = []
 /** Belt chosen for the room, kept on the host so late joiners receive it. */
 let hostBelt: { beltId: string | null; defending: boolean | null } = { beltId: null, defending: null }
+/** PLE event this room feeds (null = friendly), kept on the host for late joiners. */
+let hostPleId: string | null = null
 /** Join requests waiting for the host's answer (senderId -> requested name). */
 const pendingJoins = new Map<string, string>()
 /**
@@ -141,6 +145,7 @@ export function stopOnline(): void {
   hostHooksRef = null
   hostSharedDecks = []
   hostBelt = { beltId: null, defending: null }
+  hostPleId = null
   pendingJoins.clear()
   seatByClient.clear()
   hostGameStarted = false
@@ -344,6 +349,7 @@ function admitClient(
   // spectator — only mid-game approvals set that flag, before admission.
   sendToClient(idx, { type: 'welcome', idx, roster: currentRoster() })
   sendToClient(idx, { type: 'belt', beltId: hostBelt.beltId, defending: hostBelt.defending })
+  sendToClient(idx, { type: 'ple', pleId: hostPleId })
   if (hostSharedDecks.length > 0) {
     sendToClient(idx, { type: 'decks', decks: hostSharedDecks })
   }
@@ -456,6 +462,12 @@ export function hostShareDecks(decks: SharedDeck[]): void {
 export function hostSetBelt(beltId: string | null, defending: boolean | null): void {
   hostBelt = { beltId, defending }
   sendToAll({ msg: { type: 'belt', beltId, defending } satisfies HostMsg })
+}
+
+/** Announces the PLE event this room feeds to every client. */
+export function hostSetPLE(pleId: string | null): void {
+  hostPleId = pleId
+  sendToAll({ msg: { type: 'ple', pleId } satisfies HostMsg })
 }
 
 /** Broadcasts a redacted state snapshot to every connected client. */
@@ -613,6 +625,8 @@ export async function startClient(code: string, name: string, hooks: ClientHooks
       hooks.onDecks(msg.decks)
     } else if (msg.type === 'belt') {
       hooks.onBelt?.(msg.beltId, msg.defending)
+    } else if (msg.type === 'ple') {
+      hooks.onPLE?.(msg.pleId)
     } else if (msg.type === 'state') {
       hooks.onState(msg.game)
     } else if (msg.type === 'error') {

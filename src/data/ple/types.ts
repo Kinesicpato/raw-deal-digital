@@ -1,10 +1,11 @@
 /**
  * Datos crudos de un evento PLE (torneo de lujo).
  *
- * El estado vive en el código (no en localStorage): cada deploy publica la
- * última actualización y todos los jugadores ven lo mismo. Cuando llega una
- * imagen nueva de la llave, se agrega una versión de imagen (v2, v3…) y se
- * cargan los ganadores en `results`.
+ * La estructura vive en el código para que todos la vean igual tras cada
+ * deploy; `results` es un fallback offline. Los resultados reales de las
+ * salas se guardan en Supabase (`ple_match_results`) y la página PLE hace
+ * merge de ambos (los remotos mandan). Cuando llega una imagen nueva de la
+ * llave, se agrega una versión de imagen (v2, v3…).
  */
 
 export type PLESide = 'left' | 'right'

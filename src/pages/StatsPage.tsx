@@ -20,10 +20,20 @@ import {
   type SuperstarMatchDetail,
   type BeltDefenseStat,
 } from '../online/stats'
+import { listPLEResults, deletePLEResult, type PLEResultRow } from '../online/ple'
+import { PLE_EVENTS } from '../data/ple/events'
+import { derivePLE } from '../data/ple/derive'
 
 function superstarsName(id: string | null): string {
   if (!id) return '—'
   return SUPERSTARS.find((s) => s.id === id)?.name ?? id
+}
+
+/** Etiqueta legible de una lucha del PLE (p. ej. "Ronda 1 · Izquierda 1"). */
+function pleMatchLabel(pleId: string, matchId: string): string {
+  const ev = PLE_EVENTS.find((e) => e.id === pleId)
+  if (!ev) return matchId
+  return derivePLE(ev).matches.find((m) => m.id === matchId)?.label ?? matchId
 }
 
 /** Belts currently held by a superstar (owner map is belt -> superstar, inverted here). */
@@ -89,6 +99,12 @@ export function StatsPage() {
   /** Belt id whose new champion is being written, so the row can't be double-sent. */
   const [savingTitle, setSavingTitle] = useState<string | null>(null)
   const [titleError, setTitleError] = useState<string | null>(null)
+  /** Registered PLE bracket results (correction panel). */
+  const [pleRows, setPleRows] = useState<PLEResultRow[]>([])
+
+  const reloadPLE = useCallback(() => {
+    listPLEResults().then(setPleRows)
+  }, [])
 
   const reload = useCallback(() => {
     setLoading(true)
@@ -105,6 +121,7 @@ export function StatsPage() {
   }, [])
 
   useEffect(() => { reload() }, [reload])
+  useEffect(() => { reloadPLE() }, [reloadPLE])
 
   useEffect(() => {
     if (selectedStar) {
@@ -118,6 +135,12 @@ export function StatsPage() {
     if (!confirm('¿Eliminar este resultado? Se recalcularán las estadísticas.')) return
     await deleteGameResult(id)
     reload()
+  }
+
+  async function handleDeletePLEResult(id: string) {
+    if (!confirm('¿Eliminar este resultado PLE? La lucha volverá a quedar pendiente.')) return
+    await deletePLEResult(id)
+    reloadPLE()
   }
 
   async function handleDeleteAll() {
@@ -452,6 +475,76 @@ export function StatsPage() {
                     </div>
                   ))
                 )}
+
+                {/* ─── RESULTADOS PLE (corrección) ─── */}
+                <div className="card" style={{ marginTop: 14, padding: '12px 14px' }}>
+                  <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ fontWeight: 700, fontSize: 14 }}>🏟️ Resultados PLE</div>
+                    <button
+                      className="ghost"
+                      style={{ fontSize: 11, padding: '2px 8px' }}
+                      onClick={reloadPLE}
+                    >
+                      Actualizar
+                    </button>
+                  </div>
+                  <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
+                    Luchas registradas por las salas del evento. Si algo se registró por error, borralo
+                    acá: la primera registrada gana, así que la lucha queda pendiente de nuevo.
+                  </div>
+                  {pleRows.length === 0 ? (
+                    <div className="muted" style={{ fontSize: 13, marginTop: 8 }}>
+                      Todavía no hay luchas del PLE registradas.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
+                      {pleRows.map((r) => (
+                        <div
+                          key={r.id}
+                          className="row"
+                          style={{
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            gap: 10,
+                            border: '1px solid var(--line, #333)',
+                            borderRadius: 6,
+                            padding: '6px 10px',
+                          }}
+                        >
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: 13, fontWeight: 600 }}>
+                              {PLE_EVENTS.find((e) => e.id === r.ple_id)?.name ?? r.ple_id} ·{' '}
+                              {pleMatchLabel(r.ple_id, r.match_id)}
+                            </div>
+                            <div className="muted" style={{ fontSize: 12 }}>
+                              Ganador: {superstarsName(r.winner_superstar)}
+                              {r.winner_name ? ` (${r.winner_name})` : ''}
+                              {r.room_code ? ` · sala ${r.room_code}` : ''}
+                            </div>
+                          </div>
+                          <div className="row" style={{ gap: 8, alignItems: 'center', flexShrink: 0 }}>
+                            <span className="muted" style={{ fontSize: 11 }}>
+                              {formatDate(r.created_at)}
+                            </span>
+                            {admin && (
+                              <button
+                                className="ghost"
+                                onClick={() => handleDeletePLEResult(r.id)}
+                                style={{
+                                  fontSize: 11,
+                                  color: 'var(--red-bright, #f44336)',
+                                  padding: '2px 8px',
+                                }}
+                              >
+                                Eliminar
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </>
             )}
 

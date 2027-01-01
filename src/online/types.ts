@@ -74,6 +74,7 @@ export type HostMsg =
   | { type: 'lobby'; roster: RosterEntry[] }
   | { type: 'decks'; decks: SharedDeck[] }
   | { type: 'belt'; beltId: string | null; defending: boolean | null }
+  | { type: 'ple'; pleId: string | null }
   | { type: 'state'; game: GameState }
   | { type: 'error'; message: string }
   | { type: 'joinPending' }

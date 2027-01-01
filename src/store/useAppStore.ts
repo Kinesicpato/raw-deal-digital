@@ -37,6 +37,7 @@ import {
   hostSetSuperstar,
   hostSetHandSize,
   hostSetBelt,
+  hostSetPLE,
   hostShareDecks,
   hostApproveJoin,
   hostRejectJoin,
@@ -58,6 +59,7 @@ import {
   type GameMode,
 } from '../online/types'
 import { saveGameResult } from '../online/stats'
+import { recordGameForPLE } from '../online/ple'
 
 export interface DeckDraft {
   name: string
@@ -85,6 +87,10 @@ interface OnlineInfo {
   joinRequests: JoinRequest[]
   /** Client side: our join request is queued, waiting for the host's answer. */
   pendingApproval: boolean
+  /** PLE event this room feeds (null = friendly, results never recorded). */
+  pleId: string | null
+  /** Bracket match chosen for the next game (host side); null = not recording. */
+  pleMatchId: string | null
 }
 
 interface AppState {
@@ -101,6 +107,12 @@ interface AppState {
   setPendingArsenalMove: (pending: { playerIdx: number; from: ManualZone; cardIds: string[] } | null) => void
 
   setView: (v: View) => void
+  /**
+   * Evento PLE preseleccionado al tocar "Crear sala de este PLE" desde la
+   * página PLE: el lobby lo usa como valor inicial del selector y lo limpia.
+   */
+  pleDraft: string | null
+  setPLEDraft: (pleId: string | null) => void
   saveDeck: (deck: DeckDraft) => string | null
   deleteDeck: (id: string) => void
   setActiveDeck: (id: string | null) => void
@@ -136,9 +148,13 @@ interface AppState {
   setLastError: (msg: string | null) => void
 
   reshareDecks: () => void
-  createRoom: (name: string, seats: number) => void
+  createRoom: (name: string, seats: number, pleId?: string | null) => void
   joinRoom: (code: string, name: string) => void
   leaveOnline: () => void
+  /** Host: choose (or clear) the PLE event this room feeds. */
+  setPLE: (pleId: string | null) => void
+  /** Host: choose (or clear) the bracket match the next game will record. */
+  setPLEMatch: (matchId: string | null) => void
   onlineSetRoster: (roster: RosterEntry[]) => void
   onlineSetMyIdx: (idx: number) => void
   setOnlineRole: (role: 'player' | 'spectator') => void
@@ -175,6 +191,8 @@ const defaultOnline: OnlineInfo = {
   beltDefending: null,
   joinRequests: [],
   pendingApproval: false,
+  pleId: null,
+  pleMatchId: null,
 }
 
 /** Which superstar holds the belt in play and which seat (if any) plays it. */
@@ -206,6 +224,7 @@ export const useAppStore = create<AppState>()(
 
       return {
         view: 'menu',
+        pleDraft: null,
         decks: [],
         activeDeckId: null,
         game: null,
@@ -217,6 +236,7 @@ export const useAppStore = create<AppState>()(
         setPendingArsenalMove: (pending) => set({ pendingArsenalMove: pending }),
 
         setView: (v) => set({ view: v }),
+        setPLEDraft: (pleId) => set({ pleDraft: pleId }),
 
         saveDeck: (deck) => {
           const s = get()
@@ -529,7 +549,7 @@ export const useAppStore = create<AppState>()(
           hostShareDecks(decks)
         },
 
-        createRoom: async (name, seats) => {
+        createRoom: async (name, seats, pleId = null) => {
           stopOnline()
           const code = randomCode()
           const prevMode = get().online.gameMode
@@ -543,7 +563,7 @@ export const useAppStore = create<AppState>()(
             connected: i === 0,
           }))
           set({
-            online: { role: 'host', code, myIdx: 0, roster, sharedDecks: get().decks.map((d) => ({ ...d })), connected: false, gameMode: prevMode, beltId: prevBelt, beltDefending: null, joinRequests: [], pendingApproval: false },
+            online: { role: 'host', code, myIdx: 0, roster, sharedDecks: get().decks.map((d) => ({ ...d })), connected: false, gameMode: prevMode, beltId: prevBelt, beltDefending: null, joinRequests: [], pendingApproval: false, pleId, pleMatchId: null },
             view: 'lobby',
             lastError: null,
           })
@@ -606,13 +626,14 @@ export const useAppStore = create<AppState>()(
           // startHost() clears the module-level room state first, so the belt
           // and the shared decks have to be announced after that call.
           hostSetBelt(prevBelt, null)
+          hostSetPLE(pleId)
           hostShareDecks(get().decks.map((d) => ({ ...d })))
         },
 
         joinRoom: async (code, name) => {
           stopOnline()
           set({
-            online: { role: 'client', code: code.toUpperCase(), myIdx: null, roster: [], sharedDecks: [], connected: false, gameMode: 'rumble', beltId: null, beltDefending: null, joinRequests: [], pendingApproval: false },
+            online: { role: 'client', code: code.toUpperCase(), myIdx: null, roster: [], sharedDecks: [], connected: false, gameMode: 'rumble', beltId: null, beltDefending: null, joinRequests: [], pendingApproval: false, pleId: null, pleMatchId: null },
             view: 'lobby',
             lastError: null,
           })
@@ -644,6 +665,10 @@ export const useAppStore = create<AppState>()(
               onBelt: (beltId, defending) => {
                 const st = get()
                 set({ online: { ...st.online, beltId, beltDefending: defending } })
+              },
+              onPLE: (pleId) => {
+                const st = get()
+                set({ online: { ...st.online, pleId } })
               },
               onState: (game) => {
                 const st = get()
@@ -757,6 +782,19 @@ export const useAppStore = create<AppState>()(
           const st = get()
           set({ online: { ...st.online, beltId, beltDefending: null } })
           if (st.online.role === 'host') hostSetBelt(beltId, null)
+        },
+
+        setPLE: (pleId) => {
+          const st = get()
+          if (st.online.role !== 'host') return
+          set({ online: { ...st.online, pleId, pleMatchId: null } })
+          hostSetPLE(pleId)
+        },
+
+        setPLEMatch: (matchId) => {
+          const st = get()
+          if (st.online.role !== 'host') return
+          set({ online: { ...st.online, pleMatchId: matchId } })
         },
 
         setBeltOwners: (owners) => {
@@ -897,6 +935,7 @@ export const useAppStore = create<AppState>()(
  * anymore: every player is controlled by a human.
  */
 let statsSavedForGame = false
+let pleSavedForGame = false
 
 function refreshGame(
   set: (partial: Partial<AppState> | ((s: AppState) => Partial<AppState>)) => void,
@@ -909,9 +948,23 @@ function refreshGame(
   if (st.online.role === 'host' && st.game && st.game.phase === 'gameover' && !statsSavedForGame) {
     statsSavedForGame = true
     saveGameResult(st.game).catch(() => {})
+    // Salas ligadas a un PLE: registrar la lucha elegida. Las salas amistosas
+    // (pleId null) y las partidas locales nunca escriben en la llave.
+    const { pleId, pleMatchId, code } = st.online
+    if (pleId && pleMatchId && !pleSavedForGame) {
+      pleSavedForGame = true
+      recordGameForPLE(st.game, pleId, pleMatchId, code)
+        .then((outcome) => {
+          if (outcome === 'invalid') {
+            set({ lastError: 'El resultado no coincide con la lucha del PLE elegida: no se registró.' })
+          }
+        })
+        .catch(() => set({ lastError: 'No pude registrar el resultado del PLE. Revisá la conexión.' }))
+    }
   }
   if (st.game && st.game.phase !== 'gameover') {
     statsSavedForGame = false
+    pleSavedForGame = false
   }
 }
 

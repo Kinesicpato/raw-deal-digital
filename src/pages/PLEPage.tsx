@@ -1,8 +1,11 @@
+import { useCallback, useEffect, useState } from 'react'
 import { useAppStore } from '../store/useAppStore'
 import { AppBanner } from '../components/Branding'
 import { SUPERSTARS } from '../data/cards'
 import { CURRENT_PLE } from '../data/ple/events'
 import { derivePLE, roundLabel, type PLEMatchView, type PLEParticipantView } from '../data/ple/derive'
+import { mergePLEResults, type PLERemoteResults } from '../data/ple/record'
+import { getPLEResults } from '../online/ple'
 
 function nameOf(id: string | null): string {
   if (!id) return '—'
@@ -65,8 +68,24 @@ function ParticipantRow({ p }: { p: PLEParticipantView }) {
 
 export function PLEPage() {
   const setView = useAppStore((s) => s.setView)
+  const setPLEDraft = useAppStore((s) => s.setPLEDraft)
   const event = CURRENT_PLE
-  const view = derivePLE(event)
+  // Resultados que registraron las salas en línea (null = aún sin cargar).
+  const [remote, setRemote] = useState<PLERemoteResults | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
+
+  const loadRemote = useCallback(() => {
+    setRefreshing(true)
+    getPLEResults(event.id)
+      .then((r) => setRemote(r))
+      .finally(() => setRefreshing(false))
+  }, [event.id])
+
+  useEffect(() => {
+    loadRemote()
+  }, [loadRemote])
+
+  const view = derivePLE({ ...event, results: mergePLEResults(event.results, remote ?? {}) })
 
   const rounds: Array<1 | 2 | 3 | 4> = [1, 2, 3, 4]
   const eliminated = view.participants.filter((p) => p.status === 'eliminated').length
@@ -89,6 +108,16 @@ export function PLEPage() {
               </span>
             )}
           </div>
+          <button
+            style={{ marginTop: 8, alignSelf: 'flex-start' }}
+            onClick={() => {
+              setPLEDraft(event.id)
+              setView('lobby')
+            }}
+            title="Abre el lobby con este evento ya seleccionado: la sala que crees registra sus resultados en esta llave"
+          >
+            🏠 Crear sala de este PLE
+          </button>
         </div>
       </div>
 
@@ -118,6 +147,21 @@ export function PLEPage() {
             <div className="muted">
               {view.playedCount} de {view.totalMatches} luchas jugadas · {eliminated} de{' '}
               {view.participants.length} eliminados
+            </div>
+            <div className="row" style={{ gap: 8, marginTop: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button
+                className="ghost"
+                style={{ fontSize: 12, padding: '4px 10px' }}
+                onClick={loadRemote}
+                disabled={refreshing}
+              >
+                {refreshing ? 'Actualizando…' : '🔄 Actualizar resultados'}
+              </button>
+              <span className="muted" style={{ fontSize: 12 }}>
+                {remote === null
+                  ? 'Cargando resultados de las salas…'
+                  : 'Resultados en vivo de las salas del evento'}
+              </span>
             </div>
             <div className="ple-prize">
               {event.prize ? (
