@@ -17,6 +17,12 @@ function playAll(event: PLEEvent, winners: Record<string, string>): PLEEvent {
   return { ...event, results: { ...event.results, ...winners } }
 }
 
+/**
+ * Llave en estado limpio (sin resultados) para los escenarios: MITB_EVENT ya
+ * trae el resultado real registrado (Triple H sobre Kurt Angle en left-r1-a).
+ */
+const CLEAN: PLEEvent = { ...MITB_EVENT, results: {} }
+
 const match = (view: ReturnType<typeof derivePLE>, id: string): PLEMatchView => {
   const m = view.matches.find((x) => x.id === id)
   if (!m) throw new Error(`lucha ${id} no encontrada`)
@@ -27,7 +33,7 @@ const statusOf = (view: ReturnType<typeof derivePLE>, superstarId: string) =>
   view.participants.find((p) => p.superstarId === superstarId)?.status
 
 describe('derivePLE — estado inicial', () => {
-  const view = derivePLE(MITB_EVENT)
+  const view = derivePLE(CLEAN)
 
   it('cuenta 11 luchas y ninguna jugada', () => {
     expect(view.totalMatches).toBe(11)
@@ -78,7 +84,7 @@ describe('derivePLE — estado inicial', () => {
 
 describe('derivePLE — avance del torneo', () => {
   it('al jugar una lucha de la Ronda 1 elimina al perdedor y abre la Ronda 2', () => {
-    const view = derivePLE(play(MITB_EVENT, 'left-r1-a', 'triple-h'))
+    const view = derivePLE(play(CLEAN, 'left-r1-a', 'triple-h'))
 
     expect(view.playedCount).toBe(1)
     expect(statusOf(view, 'kurt-angle')).toBe('eliminated')
@@ -94,7 +100,7 @@ describe('derivePLE — avance del torneo', () => {
   })
 
   it('una lucha sin jugar sigue bloqueando las siguientes', () => {
-    const view = derivePLE(play(MITB_EVENT, 'left-r1-a', 'triple-h'))
+    const view = derivePLE(play(CLEAN, 'left-r1-a', 'triple-h'))
     expect(match(view, 'left-r2-b').ready).toBe(false)
     expect(match(view, 'left-sf').ready).toBe(false)
     expect(match(view, 'final').ready).toBe(false)
@@ -102,7 +108,7 @@ describe('derivePLE — avance del torneo', () => {
 
   it('al terminar la Ronda 1 pasa a la Ronda 2 con 4 eliminados', () => {
     const view = derivePLE(
-      playAll(MITB_EVENT, {
+      playAll(CLEAN, {
         'left-r1-a': 'triple-h',
         'left-r1-b': 'rvd',
         'right-r1-a': 'kane',
@@ -121,7 +127,7 @@ describe('derivePLE — avance del torneo', () => {
   })
 
   it('ignora un resultado cuyo ganador no está en la lucha', () => {
-    const view = derivePLE(play(MITB_EVENT, 'left-r1-a', 'chyna'))
+    const view = derivePLE(play(CLEAN, 'left-r1-a', 'chyna'))
     expect(view.playedCount).toBe(0)
     expect(match(view, 'left-r1-a').played).toBe(false)
     expect(statusOf(view, 'kurt-angle')).toBe('playing')
@@ -130,7 +136,7 @@ describe('derivePLE — avance del torneo', () => {
 })
 
 describe('derivePLE — campeón', () => {
-  const full = playAll(MITB_EVENT, {
+  const full = playAll(CLEAN, {
     'left-r1-a': 'triple-h',
     'left-r1-b': 'rvd',
     'right-r1-a': 'kane',
@@ -155,7 +161,7 @@ describe('derivePLE — campeón', () => {
   })
 
   it('la final espera a ambas semifinales', () => {
-    const sinFinal = playAll(MITB_EVENT, {
+    const sinFinal = playAll(CLEAN, {
       // Lado izquierdo completo hasta la semifinal.
       'left-r1-a': 'triple-h',
       'left-r1-b': 'rvd',

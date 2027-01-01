@@ -10,6 +10,14 @@ import type { GameState } from '../src/engine/types'
 
 const remote1 = { 'left-r1-a': 'triple-h' }
 
+// La llave real ya trae el resultado registrado (Triple H sobre Kurt Angle);
+// estos tests prueban las reglas sobre una llave limpia, sin resultados.
+vi.mock('../src/data/ple/events', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('../src/data/ple/events')>()
+  const clean = { ...orig.MITB_EVENT, results: {} }
+  return { ...orig, MITB_EVENT: clean, PLE_EVENTS: [clean], CURRENT_PLE: clean }
+})
+
 // ─── recordGameForPLE con un Supabase falso (sin red) ───
 const db = vi.hoisted(() => ({
   remote: [] as { ple_id: string; match_id: string; winner_superstar: string }[],

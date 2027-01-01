@@ -58,8 +58,8 @@ export const MITB_EVENT: PLEEvent = {
       sources: [winner('left-sf'), winner('right-sf')],
     },
   ],
-  // Sin luchas jugadas todavía: la Ronda 1 está por comenzar.
-  results: {},
+  // Resultado registrado: Ronda 1, lado izquierdo — Triple H derrotó a Kurt Angle.
+  results: { 'left-r1-a': 'triple-h' },
 }
 
 /** Eventos en orden cronológico; el primero es el que se muestra. */
