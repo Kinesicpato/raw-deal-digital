@@ -59,7 +59,7 @@ export const MITB_EVENT: PLEEvent = {
     },
   ],
   // Resultados registrados (Ronda 1): Triple H sobre Kurt Angle (lado izq.)
-  // y Kane sobre Chris Jericho (lado der., partida del 1/1/2027).
+  // y Jericho (Y2J) sobre Kane (lado der., partida del 1/1/2027).
   results: { 'left-r1-a': 'triple-h', 'right-r1-a': 'jericho' },
 }
 
