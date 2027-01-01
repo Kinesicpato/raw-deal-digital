@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MITB_EVENT } from '../src/data/ple/events'
 import { canRecordPLEResult, mergePLEResults, pleRecordRejection } from '../src/data/ple/record'
 import type { GameState } from '../src/engine/types'
@@ -22,22 +22,36 @@ vi.mock('../src/data/ple/events', async (importOriginal) => {
 const db = vi.hoisted(() => ({
   remote: [] as { ple_id: string; match_id: string; winner_superstar: string }[],
   inserted: [] as Record<string, unknown>[],
+  /** Simula la tabla ple_match_results ausente en Supabase. */
+  fail: false,
 }))
 
 vi.mock('../src/online/supabase', () => ({
   getSupabase: async () => ({
     from: () => ({
       select: () => ({
-        eq: async () => ({
-          data: db.remote.map((r) => ({
-            match_id: r.match_id,
-            winner_superstar: r.winner_superstar,
-          })),
-          error: null,
-        }),
+        eq: async () =>
+          db.fail
+            ? {
+                data: null,
+                error: { message: 'relation "public.ple_match_results" does not exist' },
+              }
+            : {
+                data: db.remote.map((r) => ({
+                  match_id: r.match_id,
+                  winner_superstar: r.winner_superstar,
+                })),
+                error: null,
+              },
       }),
       upsert: (row: Record<string, unknown>) => ({
         select: async () => {
+          if (db.fail) {
+            return {
+              data: null,
+              error: { message: 'relation "public.ple_match_results" does not exist' },
+            }
+          }
           const dup = db.remote.some(
             (r) => r.ple_id === row.ple_id && r.match_id === row.match_id,
           )
@@ -51,7 +65,9 @@ vi.mock('../src/online/supabase', () => ({
   }),
 }))
 
-const { recordGameForPLE } = await import('../src/online/ple')
+const { recordGameForPLE, getPLEResults, listPLEResults, deletePLEResult } = await import(
+  '../src/online/ple'
+)
 
 function fakeGame(winnerSuperstar: string | null): GameState {
   return {
@@ -66,6 +82,19 @@ function fakeGame(winnerSuperstar: string | null): GameState {
 beforeEach(() => {
   db.remote.length = 0
   db.inserted.length = 0
+  db.fail = false
+  // localStorage en memoria: el respaldo local se prueba de verdad.
+  const mem = new Map<string, string>()
+  vi.stubGlobal('localStorage', {
+    getItem: (k: string) => mem.get(k) ?? null,
+    setItem: (k: string, v: string) => void mem.set(k, v),
+    removeItem: (k: string) => void mem.delete(k),
+    clear: () => mem.clear(),
+  })
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
 })
 
 describe('mergePLEResults', () => {
@@ -162,5 +191,53 @@ describe('recordGameForPLE — gancho del fin de partida', () => {
     const outcome = await recordGameForPLE(fakeGame('kurt-angle'), 'mitb-2026', 'left-r1-a', 'XPU67')
     expect(outcome).toBe('ignored')
     expect(db.inserted).toHaveLength(0)
+  })
+})
+
+describe('respaldo local cuando falta la tabla en Supabase', () => {
+  it('registra en localStorage y la llave lo ve igual', async () => {
+    db.fail = true
+    const outcome = await recordGameForPLE(fakeGame('kane'), 'mitb-2026', 'right-r1-a', 'XPU67')
+    expect(outcome).toBe('saved')
+    expect(db.inserted).toHaveLength(0) // nada llegó a Supabase
+    expect(await getPLEResults('mitb-2026')).toEqual({ 'right-r1-a': 'kane' })
+  })
+
+  it('la primera registrada gana también en el respaldo', async () => {
+    db.fail = true
+    await recordGameForPLE(fakeGame('kane'), 'mitb-2026', 'right-r1-a', 'XPU67')
+    const again = await recordGameForPLE(fakeGame('jericho'), 'mitb-2026', 'right-r1-a', 'XPU67')
+    expect(again).toBe('ignored')
+    expect(await getPLEResults('mitb-2026')).toEqual({ 'right-r1-a': 'kane' })
+  })
+
+  it('lista y borra los resultados locales (panel de Estadísticas)', async () => {
+    db.fail = true
+    await recordGameForPLE(fakeGame('kane'), 'mitb-2026', 'right-r1-a', 'XPU67')
+    const rows = await listPLEResults()
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      ple_id: 'mitb-2026',
+      match_id: 'right-r1-a',
+      winner_superstar: 'kane',
+    })
+    await deletePLEResult(rows[0].id)
+    expect(await listPLEResults()).toHaveLength(0)
+    expect(await getPLEResults('mitb-2026')).toEqual({})
+  })
+
+  it('con Supabase disponible no escribe respaldo local', async () => {
+    const outcome = await recordGameForPLE(fakeGame('kane'), 'mitb-2026', 'right-r1-a', 'XPU67')
+    expect(outcome).toBe('saved')
+    expect(db.inserted).toHaveLength(1)
+    expect(await listPLEResults()).toHaveLength(0)
+  })
+
+  it('un resultado remoto pisa al local al leer', async () => {
+    db.fail = true
+    await recordGameForPLE(fakeGame('kane'), 'mitb-2026', 'right-r1-a', 'XPU67')
+    db.fail = false
+    db.remote.push({ ple_id: 'mitb-2026', match_id: 'right-r1-a', winner_superstar: 'jericho' })
+    expect(await getPLEResults('mitb-2026')).toEqual({ 'right-r1-a': 'jericho' })
   })
 })

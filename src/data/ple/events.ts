@@ -58,8 +58,9 @@ export const MITB_EVENT: PLEEvent = {
       sources: [winner('left-sf'), winner('right-sf')],
     },
   ],
-  // Resultado registrado: Ronda 1, lado izquierdo — Triple H derrotó a Kurt Angle.
-  results: { 'left-r1-a': 'triple-h' },
+  // Resultados registrados (Ronda 1): Triple H sobre Kurt Angle (lado izq.)
+  // y Kane sobre Chris Jericho (lado der., partida del 1/1/2027).
+  results: { 'left-r1-a': 'triple-h', 'right-r1-a': 'kane' },
 }
 
 /** Eventos en orden cronológico; el primero es el que se muestra. */
