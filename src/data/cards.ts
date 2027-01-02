@@ -185,6 +185,17 @@ abilityText:
     abilityText: "When you play a Superstar-specific card, you may discard 1 card to ignore the \"Can only be played...\" text on it. Your non-Superstar-specific High Risk maneuver can only be reversed from your opponent's Arsenal. When you successfully play a High Risk maneuver and damage has been applied, end your turn. You may pack cards with the Rob Van Dam logo, but you do not count as that Superstar.",
     backlashLimit: { preMatch: 10, midMatch: 10 },
   },
+  {
+    id: "andre-the-giant",
+    name: "Andre the Giant",
+    value: 8,
+    handSize: 8,
+    brand: null,
+    alignment: "Both",
+    gender: "male",
+    abilityText: "Legend Superstar Ability: You cannot pack Pre-match cards, Mid-match cards, or High Risk maneuvers. You may pack up to an additional 40 cards in your Arsenal. During each of your turns, you cannot play more than 1 Set-up card. During your opponent's turn, when he ends his turn before playing a second card or successfully plays a second card and damage has been applied, you may put 1 card from your hand on the bottom of your Arsenal, draw 1 card, he randomly discards 2 cards, and end his turn.",
+    backlashLimit: { preMatch: 10, midMatch: 10 },
+  },
 ]
 
 export const GENERIC_CARDS: CardDef[] = [
