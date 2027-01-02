@@ -28,18 +28,6 @@ abilityText:
       'Your cards titled Chair Shot are not Heel cards. Once during each of your turns, you may discard 1 Strike or High Risk Maneuver card and if your next card played this turn is a Strike or High Risk maneuver, it is -#F. The maximum number of Mid-match cards you may have in your Ring area is increased by 2. (Habilidad sin automatizar en v1.)',
     backlashLimit: { preMatch: 10, midMatch: 12 },
   },
-   {
-    id: 'your-freaking-hero',
-    name: 'Your Freaking Hero',
-    value: 5,
-    handSize: 8,
-    brand: null,
-    alignment: 'Both',
-    gender: 'male',
-abilityText:
-      'When you successfully play a Chain card, you may draw 1 card. You may pack any cards with the Kurt Angle logo, but you do not count as Kurt Angle. Your card titled It’s True! It’s True! is not a Face card or a Heel card.',
-    backlashLimit: { preMatch: 10, midMatch: 12 },
-  },
   {
     id: 'mankind',
     name: 'Mankind',
