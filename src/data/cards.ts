@@ -441,6 +441,7 @@ export const KURT_CARDS: CardDef[] = [
     id: 'kurt-olympic-slam',
     name: 'Olympic Slam',
     type: 'Maneuver',
+    superstar: ["kurt-angle"],
     subtypes: ['Trademark Finisher'],
     fortitude: 25,
     damage: 10,
